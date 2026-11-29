@@ -6,16 +6,19 @@
 |---|---|---|
 | 2026-11-29 | v0.1 | Generator-Varianten getestet, Blindtest mit 4 Bewertern, ca. 320 Ideen, 4 von 8 Thesen hielten |
 | 2026-11-29 | v0.2 | Neuausrichtung: KI als Sensor über viele Branchen + Erfahrungsgedächtnis. Hirnforschung und Profis dokumentiert. Verworfene Generator-Varianten entfernt. |
+| 2026-11-29 | v0.3 | Entscheidungen O1/O3/O4 getroffen. Gegenmittel gegen Einstellung-Effekt, Kartograf, Datenquellen, 3D-Gehirn (viz/gehirn). |
 
 ## Getroffene Entscheidungen
 
-- **E1:** Keine Liste bekannter Edge-Strategien im Kontext der KI (Jonah, 28.11.). Grund: sonst Wiederholung bekannter Muster.
-- **E2:** Erzeugen und Bewerten immer getrennte Agenten. Beleg: eigener Test + Gehirnmodell.
-- **E3:** Ideen zählen erst nach Test auf echten Daten. Beleg: Si et al. 2025.
+- **E1:** Keine Liste bekannter Edge-Strategien im Kontext der KI. Grund: sonst Wiederholung bekannter Muster.
+- **E2:** Erzeugen und Bewerten immer getrennte Agenten.
+- **E3:** Ideen zählen erst nach Test auf echten Daten (Si et al. 2025).
+- **E4 (Jonah, 29.11.):** Zuerst Detektoren + Irrtumsliste.
+- **E5 (Jonah, 29.11.):** System läuft auf dem Mac Mini.
+- **E6 (Jonah, 29.11.):** Turnier-Bewertung erst später.
 
-## Offen (Jonah entscheidet)
+## Offen
 
-- **O1:** Startpaket: Detektoren + Erfahrungsgedächtnis zuerst (Empfehlung) oder zuerst Generator ausbauen?
-- **O2:** Welche 3 Datenquellen zuerst?
-- **O3:** Turnier (Co-Scientist) jetzt oder erst ab >50 Hypothesen pro Woche?
-- **O4:** Wo läuft es: Mac Mini lokal oder Cloud?
+- **O2:** Welche 3 Datenquellen zuerst? Vorschlag in docs/05.
+- **O5:** Wie viele Inseln, wie groß das Erkundungsbudget? Vorschlag: 4 Inseln, 25 % Erkundung.
+- **O6:** Naive Insel mit kleinem lokalem Modell testen?

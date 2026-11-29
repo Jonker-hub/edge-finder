@@ -81,6 +81,13 @@ Passung = wie gut der Ansatz zu **unserem** Problem passt: neue Informations-Edg
 **Unabhängige Prüfung (Beel, Kan, Baumgart 2025):** kritische Mängel, u. a. unzureichende Literaturrecherche, Experimente auf einem einzigen kleinen Datensatz, Reviews ohne Tiefe. Oberflächlich kaum von Menschen zu unterscheiden.
 **Lehre:** Glatte Texte täuschen. Ohne harte externe Prüfung entsteht plausibler Unsinn.
 
+## 10. Weitere Labs (v0.3)
+
+- **FunSearch (DeepMind, Nature 2024):** LLM + Bewerter + Inselmodell; die Hälfte der schwächsten Inseln wird regelmäßig gelöscht und mit dem besten Programm einer starken Insel neu gestartet. Übertraf bekannte Bestwerte bei offenen Mathe-Problemen. Passung hoch: Inseln gegen Mustermonotonie.
+- **Lila Sciences (Stanley, Lehman, Nov 2026):** These: Skalieren allein macht KI nicht kreativ. „Value of Not Knowing“: Modelle, die ein Gebiet gezielt vergessen, erzeugen Ideen weit außerhalb der Basis; ein nur per Prompt „naives“ Modell weicht kaum ab. Bisher nur qualitative Ergebnisse. „Creative Priming“: aus dem Prozess lernen statt aus fertigen Ergebnissen. Passung hoch, aber echtes Vergessen braucht Training.
+- **Sakana RSI Lab / Darwin Gödel Machine (mit Clune, ICLR 2026):** Archiv sich selbst umschreibender Agenten, empirisch statt beweisbar verbessert. Passung mittel: Archiv-Idee ja, Selbstumbau später.
+- **Einstellung-Effekt (Bilalić et al. 2008):** Vertraute Lösung senkte Schachmeister auf das Niveau von Spielern drei Standardabweichungen schwächer. Grund, warum Erfahrung allein nicht reicht.
+
 ---
 
 ## Gesamtbild

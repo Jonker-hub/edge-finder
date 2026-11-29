@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3 – 2026-11-29
+### Neu
+- `viz/gehirn/`: 3D-Gehirn, Schleife in 7 Schritten animiert (Basis Brain Project, CC BY-SA 4.0)
+- `docs/05-datenquellen.md`: Kandidaten und Startempfehlung
+- `docs/03`: Gegenmittel gegen Einstellung-Effekt (Inseln, frische Augen, Prozess-Lernen, Erkundungsbudget), Element 0 Kartograf
+- `docs/02`: FunSearch, Lila Sciences, Darwin Gödel Machine, Einstellung-Effekt
+### Geändert
+- `docs/04`: Entscheidungen E4–E6 (Detektoren + Irrtumsliste zuerst, Mac Mini, Turnier später)
+
 ## v0.2 – 2026-11-29
 ### Neu
 - `docs/01-gehirn-kreativitaet.md`: 5-Baustein-Modell mit Beweislage und Gegenargumenten

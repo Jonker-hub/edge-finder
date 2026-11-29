@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge-Finder Gehirn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* VOICE: präparierter Laborbefund, ruhig, präzise, keine Effekthascherei
+   IDEA: ein Gehirn-Präparat auf dunkler Bühne, an dem die Edge-Finder-Schleife Schritt für Schritt aufleuchtet
+   PICTURE: echtes 3D-Modell (Z-Anatomy), aktive Areale in Koralle, Signale laufen als Funken zwischen ihnen
+   COLOUR and TYPE: Graphitbühne, Gewebe sandfarben, ein Signalton Koralle; Instrument Serif für Titel, Instrument Sans für Text
+   LAYOUT: Bühne links groß, Schrittkarte rechts; unter 900px gestapelt: Titel, Bühne, Schritte */
+:root{color-scheme:light dark;--bg:light-dark(#efece6,#121214);--panel:light-dark(#ffffff,#1b1b1f);--ink:light-dark(#1d1b19,#ece8e1);--soft:light-dark(#5e5a54,#a9a49b);--line:light-dark(#d9d4cb,#2c2c31);--sig:#ff5f4a;--sigsoft:light-dark(#ffe3dd,#3a1d19);--stage:#0f0f12;--night:#05060c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1{font:400 clamp(32px,4.4vw,48px)/1.05 "Instrument Serif",Georgia,serif;margin:0;text-wrap:balance}
+.top{padding:22px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+.top p{margin:0;color:var(--soft);max-width:56ch}
+.wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+.fig{position:relative;min-height:560px;height:calc(100vh - 120px);max-height:820px;background:var(--stage);transition:background .8s}
+.fig.night{background:var(--night)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.hud{position:absolute;left:14px;bottom:14px;right:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+.hud>*{pointer-events:auto}
+.pick{color:#ece8e1;background:rgba(20,20,24,.78);border:1px solid #33333a;border-radius:8px;padding:6px 10px;font-size:13px;max-width:100%}
+.pick:empty{display:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#a9a49b;font-size:14px}
+.ctl{position:absolute;top:12px;right:12px;display:flex;gap:6px}
+.ctl button,.steps button,.nav button{font:inherit;font-size:14px;min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.ctl button{background:rgba(20,20,24,.78);color:#ece8e1;border-color:#33333a}
+button:focus-visible,input:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.side{padding:20px max(3vw,16px) 28px;display:flex;flex-direction:column;gap:14px;border-left:1px solid var(--line)}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.steps button[aria-current=true]{background:var(--sig);border-color:var(--sig);color:#fff}
+.kick{font-size:13px;color:var(--soft);margin:0}
+.st{font:400 30px/1.1 "Instrument Serif",Georgia,serif;margin:0}
+.duo{display:grid;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card h3{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--soft)}
+.card p{margin:0;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.chip{border-radius:999px;padding:3px 10px;background:var(--sigsoft);color:light-dark(#8a2a1d,#ffb3a6);white-space:nowrap}
+.chip.g{background:transparent;border:1px solid var(--line);color:var(--soft)}
+.areas{font-size:13px;color:var(--soft);margin:0}
+.nav{display:flex;gap:8px}
+.nav button{flex:1}
+.row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft)}
+.row input{flex:1;accent-color:var(--sig)}
+.legal{padding:18px max(4vw,16px) 30px;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+.legal a{color:inherit}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.fig{height:58vh;min-height:360px}.side{border-left:0;border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){.fig{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>So denkt der Edge-Finder</h1>
+<p>Echtes 3D-Gehirn. Jeder Schritt unserer Schleife leuchtet dort auf, wo das Gehirn die vergleichbare Arbeit macht. Die Zuordnung ist eine Analogie, keine Hirnkarte.</p>
+</header>
+<main class="wrap">
+<section class="fig" id="fig" aria-label="3D-Gehirn">
+<canvas id="cv"></canvas>
+<div class="load" id="load">Gehirn wird geladen …</div>
+<div class="ctl">
+<button id="play" aria-label="Automatisch abspielen">▶</button>
+<button id="rot" aria-label="Drehen an oder aus">⟳</button>
+</div>
+<div class="hud"><div class="pick" id="pick" aria-live="polite"></div></div>
+</section>
+<aside class="side">
+<div class="steps" id="steps" role="tablist" aria-label="Schritte"></div>
+<div>
+<p class="kick" id="kick"></p>
+<p class="st" id="st"></p>
+</div>
+<div class="duo">
+<div class="card"><h3>Im Gehirn</h3><p id="brain"></p></div>
+<div class="card"><h3>Im Edge-Finder</h3><p id="ours"></p></div>
+</div>
+<div class="meta"><span class="chip" id="ev"></span><span class="chip g" id="stat"></span></div>
+<p class="areas" id="areas"></p>
+<div class="nav"><button id="prev">Zurück</button><button id="next">Weiter</button></div>
+<label class="row">Hirnrinde <input type="range" id="op" min="0" max="60" step="1" value="6"></label>
+<label class="row"><input type="checkbox" id="iso" style="flex:none;width:20px;height:20px"> Nur aktive Areale zeigen</label>
+<p class="kick">Ziehen zum Drehen, Mausrad oder zwei Finger zum Zoomen, Tippen auf ein Areal zeigt den Namen.</p>
+</aside>
+</main>
+<footer class="legal">
+3D-Modell: <a href="https://github.com/itayinbarr/brainproject">Brain Project</a> von Itay Inbar (Code Apache-2.0), Anatomie © Z-Anatomy und BodyParts3D / DBCLS, CC BY-SA 4.0. Registrierte Kerne und Bahnen aus CIT168 (Pauli et al. 2018), Najdenovska et al. 2018, Neudorfer et al. 2020, HCP1065, jeweils CC BY oder CC BY-SA 4.0; ca. 7 mm genau, nur zur Anschauung. Für diese Seite vereinfacht, Gefäße, Hirnnerven und Hirnhäute entfernt; das veränderte Modell steht ebenfalls unter CC BY-SA 4.0. Belege zu den Schritten: docs/01-gehirn-kreativitaet.md im Repo edge-finder.
+</footer>
+<script src="https://unpkg.com/three@0.137.0/build/three.min.js"></script>
+<script src="https://unpkg.com/three@0.137.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+const STEPS=[
+{t:"Beobachten",k:"Element 1 · Rohdaten",
+ brain:"Sinnesdaten laufen über den Thalamus (Umschaltstation) in die primären Rinden für Sehen und Hören.",
+ ours:"Sammler holen täglich frische Daten aus vielen Branchen: Pegel, Strom, Ausschreibungen, Register, Spielemärkte.",
+ ev:"Anatomie gesichert",st:"geplant",
+ m:["pulvinar","lateral geniculate","medial geniculate","calcarine","transverse temporal","optic radiation","acoustic radiation"],
+ p:[["lateral geniculate","calcarine"],["medial geniculate","transverse temporal"],["pulvinar","calcarine"]]},
+{t:"Überraschung",k:"Element 2 · Detektoren",
+ brain:"Das Salienznetz (Insula, vorderer Gürtel) meldet: Das passt nicht zur Erwartung. Die Amygdala markiert Wichtiges.",
+ ours:"Vier Detektoren rechnen das Bauchgefühl aus: Bruch, Entkopplung, neuer Vorlauf, neuer Text.",
+ ev:"Belege mittel",st:"geplant",
+ m:["insula","circular sulcus of insula","middle anterior part","amygdal"],
+ p:[["insula","middle anterior part"],["amygdal","middle anterior part"],["amygdal","insula"]]},
+{t:"Merken",k:"Element 3 · Anomalie-Archiv",
+ brain:"Der Hippocampus speichert einzelne Episoden mit Kontext. Ohne ihn sinkt Kreativität messbar (Duff 2013).",
+ ours:"Jede Auffälligkeit wird als Episode gespeichert: was, wann, wo, Umfeld. Nicht nur als Zusammenfassung.",
+ ev:"Belege stark",st:"geplant",
+ m:["hippocampus","parahippocampal","fornix","mamillary","anterior nuclei of thalamus"],
+ p:[["hippocampus","fornix"],["fornix","mamillary"],["mamillary","anterior nuclei of thalamus"],["parahippocampal","hippocampus"]]},
+{t:"Erklären",k:"Element 4 · KI erklärt",
+ brain:"Das Ruhenetz (hinterer Gürtel, Precuneus, Gyrus angularis, mediale Stirn) kombiniert Erinnerungen zu neuen Szenarien.",
+ ours:"Der Erklär-Agent baut Ursachenketten und schreibt eine Vorhersage mit Datum und Zahl fest.",
+ ev:"Belege mittel, Bildgebung umstritten",st:"getestet v0.1",
+ m:["precuneus","posteroventral","posterior dorsal part","angular gyrus","superior frontal gyrus","hippocampus"],
+ p:[["hippocampus","posteroventral"],["posteroventral","superior frontal gyrus"],["angular gyrus","precuneus"],["precuneus","superior frontal gyrus"]]},
+{t:"Prüfen",k:"Element 5 · Prüfer",
+ brain:"Das Kontrollnetz (seitliche Stirn, Scheitel) prüft Ideen gegen Ziele und Regeln. Kreative koppeln es enger an das Ruhenetz.",
+ ours:"Backtest auf echten Daten: erst Vorlauf, dann Rendite mit strenger Statistik. Getrennt vom Erklär-Agenten.",
+ ev:"Belege mittel",st:"spezifiziert",
+ m:["middle frontal gyrus","inferior frontal sulcus","supramarginal","superior longitudinal fasciculus","frontal aslant"],
+ p:[["supramarginal","middle frontal gyrus"],["precuneus","middle frontal gyrus"],["middle frontal gyrus","superior frontal gyrus"]]},
+{t:"Irrtum lernen",k:"Element 6 · Irrtumsliste",
+ brain:"Dopamin aus der Substantia nigra meldet Vorhersagefehler ans Striatum. Die Habenula feuert bei Enttäuschung.",
+ ours:"Jeder Fehlschlag wird ein Eintrag mit Kettenstufe und Grund. Paare aus Treffer und Fehlschlag werden zu Regeln.",
+ ev:"Belege stark (Vorhersagefehler)",st:"geplant",
+ m:["substantia nigra","nucleus accumbens","caudate","putamen","habenula","corticostriatal"],
+ p:[["substantia nigra","nucleus accumbens"],["substantia nigra","caudate"],["habenula","substantia nigra"],["caudate","middle frontal gyrus"]]},
+{t:"Nachts neu mischen",k:"Element 7 · Replay",night:true,
+ brain:"Im Schlaf spielt der Hippocampus Episoden erneut ab und verknüpft sie mit der Rinde. Einschlafen half in einer Studie stark (83 % zu 30 %).",
+ ours:"Nachtlauf mischt ungeklärte Anomalien aus verschiedenen Branchen und sucht gemeinsame Ursachen.",
+ ev:"Belege mittel, teils widersprochen",st:"geplant",
+ m:["hippocampus","parahippocampal","precuneus","superior frontal gyrus","angular gyrus"],
+ p:[["hippocampus","precuneus"],["hippocampus","superior frontal gyrus"],["hippocampus","angular gyrus"],["parahippocampal","angular gyrus"]]}
+];
+const $=id=>document.getElementById(id);
+const fig=$("fig"),cv=$("cv");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const T=THREE;
+const renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=T.sRGBEncoding;
+const scene=new T.Scene();
+const camera=new T.PerspectiveCamera(32,1,0.05,100);
+const hemi=new T.HemisphereLight(0xfff4ea,0x1a1a22,0.9);scene.add(hemi);
+const key=new T.DirectionalLight(0xffffff,0.9);key.position.set(3,4,5);scene.add(key);
+const rim=new T.DirectionalLight(0x9fb4ff,0.35);rim.position.set(-4,1,-3);scene.add(rim);
+const model=new T.Group();scene.add(model);
+const fx=new T.Group();scene.add(fx);
+const TISSUE=new T.Color(0xa89d8c),DEEP=new T.Color(0x8d857a),TRACT=new T.Color(0x6f7d8c),SIG=new T.Color(0xff5f4a);
+let meshes=[],loaded=false,cur=0,cortexOp=0.06,iso=false,auto=!reduce,playing=false,playT=0;
+function size(){const r=fig.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/Math.max(r.height,1);camera.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(fig);
+const R0=innerWidth<600?6.4:5.2;const sph={r:R0,th:0.55,ph:1.25},goal={r:R0,th:0.55,ph:1.25};
+function cam(){camera.position.set(sph.r*Math.sin(sph.ph)*Math.sin(sph.th),sph.r*Math.cos(sph.ph),sph.r*Math.sin(sph.ph)*Math.cos(sph.th));camera.lookAt(0,0,0)}
+const pts=new Map();let down=null,moved=0,pinch=0;
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);down=[e.clientX,e.clientY];moved=0;auto=false});
+cv.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===2){const a=[...pts.values()];const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinch)goal.r=Math.min(9,Math.max(2.2,goal.r*pinch/d));pinch=d;return}
+ moved+=Math.abs(dx)+Math.abs(dy);goal.th-=dx*0.008;goal.ph=Math.min(2.9,Math.max(0.25,goal.ph-dy*0.008))});
+function up(e){pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(down&&moved<6&&pts.size===0)pick(e);down=null}
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+cv.addEventListener("wheel",e=>{e.preventDefault();goal.r=Math.min(9,Math.max(2.2,goal.r*(1+Math.sign(e.deltaY)*0.08)))},{passive:false});
+const ray=new T.Raycaster(),ndc=new T.Vector2();
+function pick(e){if(!loaded)return;const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
+ const hits=ray.intersectObjects(meshes.filter(m=>m.visible&&m.material.opacity>0.04),false);
+ const h=hits.find(x=>x.object.material.opacity>0.3)||hits[0];
+ $("pick").textContent=h?h.object.userData.label+(h.object.userData.side&&h.object.userData.side!=="median"?(h.object.userData.side==="left"?" (links)":" (rechts)"):""):""}
+const match=(m,s)=>m.userData.lab.includes(s);
+function centroid(s){const b=new T.Box3();let n=0;const out={};for(const side of["left","right","median"]){b.makeEmpty();n=0;for(const m of meshes)if(m.userData.side===side&&match(m,s)){b.expandByObject(m);n++}if(n)out[side]=b.getCenter(new T.Vector3())}return out}
+let sparks=[];
+const dotTex=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d");const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,"rgba(255,255,255,1)");r.addColorStop(.25,"rgba(255,140,120,.9)");r.addColorStop(1,"rgba(255,95,74,0)");g.fillStyle=r;g.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
+function clearFx(){for(const o of [...fx.children]){fx.remove(o);o.geometry&&o.geometry.dispose()}sparks=[]}
+function buildFx(step){clearFx();model.updateMatrixWorld(true);
+ for(const [a,b] of step.p){const A=centroid(a),B=centroid(b);
+  for(const side of["left","right","median"]){const pa=A[side]||A.median||A.left,pb=B[side]||B.median||B.left;if(!pa||!pb)continue;if(side==="median"&&!(A.median||B.median))continue;
+   const mid=pa.clone().add(pb).multiplyScalar(.5);const lift=mid.clone().normalize().multiplyScalar(pa.distanceTo(pb)*0.35+0.05);
+   const curve=new T.QuadraticBezierCurve3(pa,mid.add(lift),pb);
+   const line=new T.Line(new T.BufferGeometry().setFromPoints(curve.getPoints(40)),new T.LineBasicMaterial({color:SIG,transparent:true,opacity:.35,depthTest:false}));line.renderOrder=10;fx.add(line);
+   const N=6,g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(new Float32Array(N*3),3));
+   const p=new T.Points(g,new T.PointsMaterial({map:dotTex,size:.085,transparent:true,depthTest:false,blending:T.AdditiveBlending,color:0xffd2c8}));p.renderOrder=11;fx.add(p);
+   sparks.push({curve,g,N,off:Math.random()})}}}
+function paint(step){for(const m of meshes){const u=m.userData;const on=step.m.some(s=>match(m,s));u.on=on;
+ let col,op,emi=0;
+ if(on){col=SIG;op=u.cat==="tracts"?0.85:0.95;emi=0.35}
+ else if(u.cat==="cortex"){col=TISSUE;op=iso?0:cortexOp}
+ else if(u.cat==="tracts"){col=TRACT;op=iso?0:0.0}
+ else if(u.cat==="cerebellum"||u.cat==="brainstem"){col=TISSUE;op=iso?0:Math.min(0.5,cortexOp*2+0.1)}
+ else{col=DEEP;op=iso?0:0.18}
+ u.tc=col;u.to=op;u.te=emi}}
+function setStep(i){cur=(i+STEPS.length)%STEPS.length;const s=STEPS[cur];
+ $("kick").textContent=s.k;$("st").textContent=(cur+1)+". "+s.t;$("brain").textContent=s.brain;$("ours").textContent=s.ours;$("ev").textContent=s.ev;$("stat").textContent="Status: "+s.st;
+ for(const [j,b] of [...$("steps").children].entries())b.setAttribute("aria-current",j===cur?"true":"false");
+ fig.classList.toggle("night",!!s.night);
+ if(loaded){paint(s);buildFx(s);const names=[...new Set(meshes.filter(m=>m.userData.on).map(m=>m.userData.label))];$("areas").textContent="Aktiv: "+names.join(", ")}}
+$("steps").innerHTML=STEPS.map((s,i)=>`<button role="tab" aria-label="Schritt ${i+1}: ${s.t}">${i+1}</button>`).join("");
+[...$("steps").children].forEach((b,i)=>b.addEventListener("click",()=>{stop();setStep(i)}));
+$("prev").addEventListener("click",()=>{stop();setStep(cur-1)});$("next").addEventListener("click",()=>{stop();setStep(cur+1)});
+function stop(){playing=false;$("play").textContent="▶";$("play").setAttribute("aria-label","Automatisch abspielen")}
+$("play").addEventListener("click",()=>{playing=!playing;playT=0;$("play").textContent=playing?"❚❚":"▶";$("play").setAttribute("aria-label",playing?"Pause":"Automatisch abspielen")});
+$("rot").addEventListener("click",()=>{auto=!auto});
+$("op").addEventListener("input",e=>{cortexOp=e.target.value/100;paint(STEPS[cur])});
+$("iso").addEventListener("change",e=>{iso=e.target.checked;paint(STEPS[cur])});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowRight"){stop();setStep(cur+1)}if(e.key==="ArrowLeft"){stop();setStep(cur-1)}});
+function toGlb(j){const u=j.buffers[0].uri;const b64=u.slice(u.indexOf(",")+1);const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));delete j.buffers[0].uri;
+ let js=new TextEncoder().encode(JSON.stringify(j));const jp=(4-js.length%4)%4,bp=(4-bin.length%4)%4;
+ const total=12+8+js.length+jp+8+bin.length+bp;const out=new ArrayBuffer(total),dv=new DataView(out),u8=new Uint8Array(out);
+ dv.setUint32(0,0x46546C67,true);dv.setUint32(4,2,true);dv.setUint32(8,total,true);dv.setUint32(12,js.length+jp,true);dv.setUint32(16,0x4E4F534A,true);
+ u8.set(js,20);for(let i=0;i<jp;i++)u8[20+js.length+i]=32;let o=20+js.length+jp;dv.setUint32(o,bin.length+bp,true);dv.setUint32(o+4,0x004E4942,true);u8.set(bin,o+8);return out}
+async function loadBrain(){const res=await fetch("brain.json");const total=+res.headers.get("content-length")||9207767;const rd=res.body.getReader();let got=0,parts=[];
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$("load").textContent="Gehirn wird geladen … "+Math.min(99,Math.round(got/total*100))+" %"}
+ const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
+ return toGlb(JSON.parse(new TextDecoder().decode(all)))}
+loadBrain().then(buf=>new T.GLTFLoader().parse(buf,"",g=>{
+ g.scene.traverse(o=>{if(!o.isMesh)return;let q=o;while(q&&!(q.userData&&q.userData.bx_label))q=q.parent;const ex=(q&&q.userData)||{};
+  o.material=new T.MeshStandardMaterial({color:TISSUE.clone(),roughness:.8,metalness:0,transparent:true,opacity:0,depthWrite:false,emissive:new T.Color(0)});
+  o.userData={cat:ex.bx_cat||"other",side:ex.bx_side||"median",label:ex.bx_label||o.name,lab:(ex.bx_label||o.name).toLowerCase(),tc:TISSUE,to:0,te:0};
+  o.renderOrder=o.userData.cat==="cortex"?2:1;meshes.push(o)});
+ g.scene.updateMatrixWorld(true);const box=new T.Box3();for(const m of meshes)if(["cortex","cerebellum","brainstem"].includes(m.userData.cat))box.expandByObject(m);
+ const c=box.getCenter(new T.Vector3());g.scene.position.sub(c);const r=box.getBoundingSphere(new T.Sphere()).radius||1;
+ model.scale.setScalar(1.6/r);model.rotation.y=Math.PI;model.add(g.scene);
+ loaded=true;$("load").remove();setStep(cur)},
+ e=>{throw e})).catch(()=>{$("load").textContent="Das 3D-Modell konnte nicht geladen werden. Seite neu laden."});
+const clock=new T.Clock();
+function frame(){const dt=Math.min(clock.getDelta(),.05);
+ if(auto)goal.th+=dt*0.12;
+ sph.th+=(goal.th-sph.th)*.12;sph.ph+=(goal.ph-sph.ph)*.12;sph.r+=(goal.r-sph.r)*.12;cam();
+ const night=!!STEPS[cur].night;hemi.intensity+=((night?.35:.9)-hemi.intensity)*.05;key.intensity+=((night?.3:.9)-key.intensity)*.05;
+ const k=1-Math.pow(.001,dt);
+ for(const m of meshes){const u=m.userData,mt=m.material;mt.color.lerp(u.tc,k);mt.opacity+=(u.to-mt.opacity)*k;
+  const pulse=u.on&&!reduce?u.te*(0.75+0.25*Math.sin(clock.elapsedTime*3)):u.te;mt.emissive.copy(mt.color).multiplyScalar(pulse);
+  m.visible=mt.opacity>0.01;mt.depthWrite=mt.opacity>0.9;mt.depthTest=!u.on;m.renderOrder=u.on?5:(u.cat==="cortex"?2:1)}
+ const t=clock.elapsedTime;
+ for(const s of sparks){const a=s.g.attributes.position.array;for(let i=0;i<s.N;i++){const f=reduce?i/s.N:((t*0.35+s.off+i/s.N)%1);const p=s.curve.getPoint(f);a[i*3]=p.x;a[i*3+1]=p.y;a[i*3+2]=p.z}s.g.attributes.position.needsUpdate=true}
+ if(playing){playT+=dt;if(playT>7){playT=0;setStep(cur+1)}}
+ renderer.render(scene,camera);requestAnimationFrame(frame)}
+size();setStep(0);requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

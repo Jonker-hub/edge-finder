@@ -25,6 +25,22 @@ Gehirn-Analogie (siehe docs/01): 2 = Salienz/Überraschung, 3 = Hippocampus-Epis
 | 6 | Erfahrungsgedächtnis (Irrtumsliste → Regeln) | geplant | Reflexion, ExpeL |
 | 7 | Nächtlicher Replay ungeklärter Anomalien | geplant | Sio & Ormerod, Lacaux |
 
+## Neu in v0.3: Gegen Faulheit durch Erfahrung
+
+Risiko: Erfahrung führt zum Einstellung-Effekt. Eine vertraute Lösung blockiert die bessere, selbst bei Schachmeistern (Bilalić et al. 2008). Eine Irrtumsliste allein könnte das System dazu bringen, alte Muster zu kopieren.
+
+| Gegenmittel | Herkunft | Umsetzung bei uns |
+|---|---|---|
+| Inseln | FunSearch (Nature 2024): mehrere getrennte Populationen, die schwächere Hälfte wird regelmäßig neu gestartet | 4–6 Erklär-„Gehirne“ mit eigenem Gedächtnis, gemeinsamer Sensor und gemeinsames Archiv |
+| Frische Augen | Lila Sciences 2026: Modelle, die ein Fachgebiet wirklich vergessen haben, liefern Ideen weit außerhalb der Basis; nur „sei naiv“ im Prompt bringt kaum etwas | Eine Insel ohne Zugriff auf Regeln/Irrtumsliste; Test mit kleinem lokalen Modell als Ideengeber + großem Modell als Mentor |
+| Prozess statt Produkt lernen | Lila „Creative Priming“ 2026: Lernen aus fertigen Ergebnissen verankert, Lernen aus dem Prozess nicht | Irrtumsliste speichert *wo die Kette bricht*, keine fertigen Strategien |
+| Erkundungsbudget | Novelty Search (Stanley) | Fester Anteil Rechenzeit nur für noch nie untersuchte Kombinationen |
+
+## Neu in v0.3: Element 0 – Kartograf (Überblick)
+
+Nicht nur Daten sammeln, sondern zuerst wissen, **wo überhaupt etwas möglich ist**: Welche Arenen gibt es, in denen Preise, Mengen oder Wartezeiten schwanken? Wer setzt den Preis, wie oft, mit welcher Verzögerung? Beispiel: Spiele-Items in Roblox oder Steam haben Preise, die schwanken, und das weiß man nur, wenn man sich einen Überblick verschafft hat.
+Der Kartograf pflegt eine Karte der Arenen mit ihren Mechaniken. Er schlägt neue Datenquellen vor; die Detektoren laufen dann darauf.
+
 ## Element 6 genau: „Erfahrung = Liste, wo man sich geirrt hat“
 
 Erfahrung entsteht nur, wo eine **Vorhersage** auf ein **Ergebnis** trifft. Ohne vorher festgeschriebene Vorhersage gibt es keinen Irrtum, nur nachträgliches Erzählen.

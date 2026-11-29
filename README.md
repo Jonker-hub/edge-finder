@@ -2,7 +2,7 @@
 
 KI-System, das neue Informationsvorteile findet: Es beobachtet frische Rohdaten aus vielen Branchen, entdeckt Ausreißer, erklärt sie, prüft die Erklärung an echten Daten und lernt aus jedem Irrtum.
 
-**Aktuelle Version: v0.2** (Neuausrichtung, Bauentscheidung offen)
+**Aktuelle Version: v0.3** · läuft auf dem Mac Mini · nächster Bauschritt: Detektoren + Irrtumsliste
 
 ## Inhalt
 
@@ -12,6 +12,8 @@ KI-System, das neue Informationsvorteile findet: Es beobachtet frische Rohdaten 
 | `docs/02-profis-und-passung.md` | Profi-Ansätze, ihre veröffentlichten Ergebnisse, Kritik und Passung zu uns |
 | `docs/03-architektur.md` | Bausteine, Status, Erfahrungsgedächtnis im Detail |
 | `docs/04-entscheidungen.md` | Fortschritt, getroffene und offene Entscheidungen |
+| `docs/05-datenquellen.md` | Datenquellen und Startauswahl |
+| `viz/gehirn/` | 3D-Gehirn mit animierter Schleife |
 | `prompts/generator_v1.md` | Aktueller Erklär-Generator (Stufen-Grammatik), Bewerter, Prüfer-Reihenfolge |
 | `experiments/` | Abgeschlossene Tests mit Ergebnissen |
 | `data/ideen_archiv.md` | Alle bisher erzeugten Ideen |
