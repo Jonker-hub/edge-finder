@@ -1,0 +1,59 @@
+# Architektur v0.2 (Vorschlag, Entscheidung durch Jonah offen)
+
+## Gesamtbild
+
+```
+[1 Rohdaten]  →  [2 Detektoren]  →  [3 Anomalie-Archiv]  →  [4 KI erklärt]  →  [5 Prüfer]  →  [6 Erfahrung]
+ frische Daten     Sensor/Salienz      Episoden-Gedächtnis    Hypothesen           Backtest       Irrtumsliste
+ viele Branchen    „hier stimmt was     ungeklärte Fälle        + Vorhersage          echte Daten   → Regeln
+                   nicht“                ↑                                                         │
+                                         └──── nächtlicher Replay ←────────────────────────────────┘
+```
+
+Gehirn-Analogie (siehe docs/01): 2 = Salienz/Überraschung, 3 = Hippocampus-Episoden, 4 = Erzeugen (DMN-Analog), 5 = Kontrollnetz, 6 = Lernen aus Vorhersagefehler, Replay = Inkubation/Schlaf.
+
+## Elemente und Status
+
+| # | Element | Status | Beleg |
+|---|---|---|---|
+| 1 | Rohdaten-Sammler (Destatis, ENTSO-E, Pegelonline, DWD, Wikipedia-Aufrufe, TED, Handelsregister, EDGAR, …) | geplant | – |
+| 2 | Detektoren: saisonbereinigter Bruch, Entkopplung, neuer Vorlauf, Textneuheit | geplant | Lazy Prices (Textneuheit) |
+| 3 | Anomalie-Archiv (Episoden mit Kontext) | geplant | Duff 2013, Madore 2015 |
+| 4 | Erklär-Agent mit Stufen-Grammatik | **getestet v0.1** | eigener Blindtest: höchste Neuheit |
+| 4b | Turnier zur Rangfolge | optional | Co-Scientist |
+| 5 | Prüfer: erst Vorlauftest, dann Rendite mit deflated Sharpe / Out-of-Sample | spezifiziert | Si et al.: nur Ausführung zählt |
+| 6 | Erfahrungsgedächtnis (Irrtumsliste → Regeln) | geplant | Reflexion, ExpeL |
+| 7 | Nächtlicher Replay ungeklärter Anomalien | geplant | Sio & Ormerod, Lacaux |
+
+## Element 6 genau: „Erfahrung = Liste, wo man sich geirrt hat“
+
+Erfahrung entsteht nur, wo eine **Vorhersage** auf ein **Ergebnis** trifft. Ohne vorher festgeschriebene Vorhersage gibt es keinen Irrtum, nur nachträgliches Erzählen.
+
+Ein Eintrag:
+
+```yaml
+id: E-2026-12-03-017
+anomalie: Pegel Rhein-Kaub 40 % unter Saisonnorm, 9 Tage
+erklaerung: Binnenschiffe fahren mit Teillast → Frachtpreise steigen → Chemiewerk X liefert verzögert
+vorhersage: Frachtindex +8 % binnen 14 Tagen; Aktie X schwächer als Sektor binnen 30 Tagen
+festgeschrieben_am: 2026-12-03   # vor dem Ergebnis, unveränderbar
+ergebnis: Frachtindex +11 % ✔; Aktie X kein Unterschied ✘
+fehlerart: Kette bricht bei Stufe Zugang→Preis (Markt kannte Pegel schon)
+lektion: Öffentliche, tägliche Daten mit großem Medienecho sind meist eingepreist
+gewicht: hoch (Vorhersagefehler groß)
+```
+
+Aus vielen Einträgen destilliert ein getrennter Agent regelmäßig **Regeln** (ExpeL-Stufe 2), indem er Paare vergleicht: ähnliche Anomalie, einmal Treffer, einmal Fehlschlag. Regeln landen als Text im Prompt des Erklär-Agenten (Karpathys System-Prompt-Learning). Wiederholte Fehler werden zu festen Code-Checks (Tan).
+
+Abruf beim nächsten Fall: Relevanz (Ähnlichkeit) × Wichtigkeit (Größe des Vorhersagefehlers, nicht KI-Schätzung) × Aktualität (Generative Agents).
+
+## Was in v0.2 verworfen ist (nur noch in Git-Historie, Tag v0.1)
+
+| Verworfen | Grund |
+|---|---|
+| Zielzerlegung (out_v3) | weniger neu als Grammatik |
+| Mehr Linsen (out_v4) | Overfitting auf die Testfälle |
+| Archiv-Neuheitssuche (out_novelty) | lieferte keine verwertbaren Neuheiten |
+| Baseline-Prompt | nur Vergleichsgruppe |
+
+Abrufen: `git show v0.1:experiments/2026-11-29-generator-test/raw/out_v4.md`
