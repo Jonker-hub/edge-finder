@@ -20,4 +20,4 @@ KI-System, das neue Informationsvorteile findet: Es beobachtet frische Rohdaten 
 
 ## Versionsregel
 
-Im aktuellen Stand liegt nur, was gilt. Überholte Systeme werden gelöscht und sind über Git-Tags abrufbar (`git show v0.1:<pfad>`). Jede Version steht in `CHANGELOG.md`.
+Im aktuellen Stand liegt nur, was gilt. Überholte Systeme werden gelöscht und sind über Git-Tags abrufbar (`git show 66339e1:<pfad>`). Jede Version steht in `CHANGELOG.md`.

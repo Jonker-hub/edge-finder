@@ -63,7 +63,7 @@ Aus vielen Einträgen destilliert ein getrennter Agent regelmäßig **Regeln** (
 
 Abruf beim nächsten Fall: Relevanz (Ähnlichkeit) × Wichtigkeit (Größe des Vorhersagefehlers, nicht KI-Schätzung) × Aktualität (Generative Agents).
 
-## Was in v0.2 verworfen ist (nur noch in Git-Historie, Tag v0.1)
+## Was in v0.2 verworfen ist (nur noch in Git-Historie, Commit 66339e1)
 
 | Verworfen | Grund |
 |---|---|
@@ -72,4 +72,4 @@ Abruf beim nächsten Fall: Relevanz (Ähnlichkeit) × Wichtigkeit (Größe des V
 | Archiv-Neuheitssuche (out_novelty) | lieferte keine verwertbaren Neuheiten |
 | Baseline-Prompt | nur Vergleichsgruppe |
 
-Abrufen: `git show v0.1:experiments/2026-11-29-generator-test/raw/out_v4.md`
+Abrufen: `git show 66339e1:experiments/2026-11-29-generator-test/raw/out_v4.md`
