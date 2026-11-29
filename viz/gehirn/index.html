@@ -91,8 +91,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--sig);outline-of
 <footer class="legal">
 3D-Modell: <a href="https://github.com/itayinbarr/brainproject">Brain Project</a> von Itay Inbar (Code Apache-2.0), Anatomie © Z-Anatomy und BodyParts3D / DBCLS, CC BY-SA 4.0. Registrierte Kerne und Bahnen aus CIT168 (Pauli et al. 2018), Najdenovska et al. 2018, Neudorfer et al. 2020, HCP1065, jeweils CC BY oder CC BY-SA 4.0; ca. 7 mm genau, nur zur Anschauung. Für diese Seite vereinfacht, Gefäße, Hirnnerven und Hirnhäute entfernt; das veränderte Modell steht ebenfalls unter CC BY-SA 4.0. Belege zu den Schritten: docs/01-gehirn-kreativitaet.md im Repo edge-finder.
 </footer>
-<script src="https://unpkg.com/three@0.137.0/build/three.min.js"></script>
-<script src="https://unpkg.com/three@0.137.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>window.__err=[];addEventListener("error",e=>{const m=(e.message||"Ressource fehlt")+(e.filename?" @ "+e.filename.split("/").pop()+":"+e.lineno:"");__err.push(m);const l=document.getElementById("load");if(l)l.textContent="Fehler: "+m},true);</script>
+<script src="three.min.js"></script>
+<script src="GLTFLoader.js"></script>
 <script>
 {
 const STEPS=[
@@ -142,8 +143,9 @@ const STEPS=[
 const $=id=>document.getElementById(id);
 const fig=$("fig"),cv=$("cv");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!window.THREE){document.getElementById("load").textContent="Fehler: 3D-Bibliothek nicht geladen";throw new Error("no THREE")}
 const T=THREE;
-const renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+let renderer;try{renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){$("load").textContent="Dein Gerät erlaubt hier kein WebGL (3D). Öffne die Seite im Browser am Computer.";throw e}
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputEncoding=T.sRGBEncoding;
 const scene=new T.Scene();
@@ -208,15 +210,19 @@ $("rot").addEventListener("click",()=>{auto=!auto});
 $("op").addEventListener("input",e=>{cortexOp=e.target.value/100;paint(STEPS[cur])});
 $("iso").addEventListener("change",e=>{iso=e.target.checked;paint(STEPS[cur])});
 document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowRight"){stop();setStep(cur+1)}if(e.key==="ArrowLeft"){stop();setStep(cur-1)}});
-function toGlb(j){const u=j.buffers[0].uri;const b64=u.slice(u.indexOf(",")+1);const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));delete j.buffers[0].uri;
- let js=new TextEncoder().encode(JSON.stringify(j));const jp=(4-js.length%4)%4,bp=(4-bin.length%4)%4;
+const B64=new Uint8Array(128);"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split("").forEach((c,i)=>B64[c.charCodeAt(0)]=i);
+function unb64(t){let n=t.length;while(t.charCodeAt(n-1)===61)n--;const out=new Uint8Array((n*3)>>2);let o=0;
+ for(let i=0;i<n;i+=4){const a=B64[t.charCodeAt(i)],b=B64[t.charCodeAt(i+1)],c=B64[t.charCodeAt(i+2)],d=B64[t.charCodeAt(i+3)];
+  out[o++]=(a<<2)|(b>>4);if(o<out.length)out[o++]=((b&15)<<4)|(c>>2);if(o<out.length)out[o++]=((c&3)<<6)|d}return out}
+function toGlb(j,bin){const js=new TextEncoder().encode(JSON.stringify(j));const jp=(4-js.length%4)%4,bp=(4-bin.length%4)%4;
  const total=12+8+js.length+jp+8+bin.length+bp;const out=new ArrayBuffer(total),dv=new DataView(out),u8=new Uint8Array(out);
  dv.setUint32(0,0x46546C67,true);dv.setUint32(4,2,true);dv.setUint32(8,total,true);dv.setUint32(12,js.length+jp,true);dv.setUint32(16,0x4E4F534A,true);
- u8.set(js,20);for(let i=0;i<jp;i++)u8[20+js.length+i]=32;let o=20+js.length+jp;dv.setUint32(o,bin.length+bp,true);dv.setUint32(o+4,0x004E4942,true);u8.set(bin,o+8);return out}
-async function loadBrain(){const res=await fetch("brain.json");const total=+res.headers.get("content-length")||9207767;const rd=res.body.getReader();let got=0,parts=[];
- for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$("load").textContent="Gehirn wird geladen … "+Math.min(99,Math.round(got/total*100))+" %"}
- const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
- return toGlb(JSON.parse(new TextDecoder().decode(all)))}
+ u8.set(js,20);for(let i=0;i<jp;i++)u8[20+js.length+i]=32;const o=20+js.length+jp;dv.setUint32(o,bin.length+bp,true);dv.setUint32(o+4,0x004E4942,true);u8.set(bin,o+8);return out}
+async function grab(url){const r=await fetch(url);if(!r.ok)throw new Error(url+" HTTP "+r.status);return r.text()}
+async function loadBrain(){$("load").textContent="Gehirn wird geladen …";
+ const [j,b]=await Promise.all([grab("brain.json").then(JSON.parse),grab("brain-bin.txt")]);
+ $("load").textContent="Gehirn wird aufgebaut …";await new Promise(r=>setTimeout(r,30));
+ return toGlb(j,unb64(b.trim()))}
 loadBrain().then(buf=>new T.GLTFLoader().parse(buf,"",g=>{
  g.scene.traverse(o=>{if(!o.isMesh)return;let q=o;while(q&&!(q.userData&&q.userData.bx_label))q=q.parent;const ex=(q&&q.userData)||{};
   o.material=new T.MeshStandardMaterial({color:TISSUE.clone(),roughness:.8,metalness:0,transparent:true,opacity:0,depthWrite:false,emissive:new T.Color(0)});
@@ -226,7 +232,7 @@ loadBrain().then(buf=>new T.GLTFLoader().parse(buf,"",g=>{
  const c=box.getCenter(new T.Vector3());g.scene.position.sub(c);const r=box.getBoundingSphere(new T.Sphere()).radius||1;
  model.scale.setScalar(1.6/r);model.rotation.y=Math.PI;model.add(g.scene);
  loaded=true;$("load").remove();setStep(cur)},
- e=>{throw e})).catch(()=>{$("load").textContent="Das 3D-Modell konnte nicht geladen werden. Seite neu laden."});
+ e=>{$("load").textContent="Fehler beim Aufbau: "+(e&&e.message||e)})).catch(e=>{$("load").textContent="Fehler beim Laden: "+(e&&e.message||e)});
 const clock=new T.Clock();
 function frame(){const dt=Math.min(clock.getDelta(),.05);
  if(auto)goal.th+=dt*0.12;
