@@ -26,4 +26,6 @@
 
 ## Später
 
+- Gehirn-Varianten nachbilden: mildes Asperger/Autismus, ADS, ADHS und andere neurodivergente Profile (Evidenz wird in M12 schon gesammelt).
+
 - 3D-Gehirn: jedes Areal in eigener Farbe, alle gleichzeitig sichtbar; Informationsflüsse detailliert zeigen (welche Information, welche Richtung).

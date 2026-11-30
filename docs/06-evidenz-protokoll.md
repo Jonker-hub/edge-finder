@@ -31,6 +31,7 @@ Die Hirnforschung liefert Hypothesen. Ob ein Baustein in die KI kommt, entscheid
 | M9 | Bewegung | Oppezzo & Schwartz 2014 |
 | M10 | Expertise und Einstellung-Effekt | Bilalić 2008, Weisberg |
 | M11 | Frische Augen, Außenseiter | Jeppesen & Lakhani 2010 |
+| M12 | Neurodivergenz (ADHS, ADS, Autismus/Asperger) und Kreativität – nur sammeln, Bau später | Metaanalysen zu ADHS und divergentem Denken |
 
 ## Ablauf
 
@@ -56,6 +57,16 @@ Die Hirnforschung liefert Hypothesen. Ob ein Baustein in die KI kommt, entscheid
 Variante 1: Claude Science auf dem Mac. Es durchsucht die Literatur, prüft Zitate mit einem eigenen Prüf-Agenten und hält jede Zahl rückverfolgbar.
 Variante 2: Claude im Chat mit Websuche, gleiche Tabelle, Prüfung durch einen getrennten Agenten.
 
+### Ablauf in Claude Science
+
+1. Repo auf den Mac klonen (`git clone https://github.com/Jonker-hub/edge-finder` in `~/AI_Applicatons`).
+2. Claude Science öffnen, neue Session, Ordner `edge-finder` mit „Read & write“ freigeben.
+3. Auto-Review in den Session-Einstellungen einschalten.
+4. Startauftrag unten einfügen.
+5. Danach `git add research && git commit -m "Evidenz-Auswertung" && git push`. Claude im Chat liest die Ergebnisse und überarbeitet docs/01.
+
 ### Startauftrag für Claude Science
 
-> Führe eine systematische Literaturauswertung zur Neurowissenschaft und Psychologie der Kreativität durch, nach dem Protokoll in `docs/06-evidenz-protokoll.md` im Ordner edge-finder. Arbeite die Mechanismen M1 bis M11 ab. Suche je Mechanismus zuerst Metaanalysen und systematische Reviews, dann große oder vorregistrierte Studien, dann Replikationen und Gegenbefunde. Lege `research/evidenz.csv` an mit den Spalten: mechanismus, aussage, studie, jahr, doi, design, n, effektgroesse, vorregistriert, repliziert, gegenbefund, note. Vergib je Aussage eine Note A bis D nach dem Protokoll. Schreibe `research/mechanismen.md` mit einer Zusammenfassung je Mechanismus und je einem Vorschlag, wie man den Mechanismus in einem KI-System nachbauen und testen kann. Markiere alles, was du nicht prüfen konntest.
+> Führe eine systematische Literaturauswertung zur Neurowissenschaft und Psychologie der Kreativität durch, nach dem Protokoll in `docs/06-evidenz-protokoll.md` im Ordner edge-finder. Arbeite die Mechanismen M1 bis M12 ab. Suche je Mechanismus zuerst Metaanalysen und systematische Reviews, dann große oder vorregistrierte Studien, dann Replikationen und Gegenbefunde. Lege `research/evidenz.csv` an mit den Spalten: mechanismus, aussage, studie, jahr, doi, design, n, effektgroesse, vorregistriert, repliziert, gegenbefund, note. Vergib je Aussage eine Note A bis D nach dem Protokoll. Schreibe `research/mechanismen.md` mit einer Zusammenfassung je Mechanismus und je einem Vorschlag, wie man den Mechanismus in einem KI-System nachbauen und testen kann. Markiere alles, was du nicht prüfen konntest.
+>
+> Teil B: Suche zusätzlich Arbeiten, die einen dieser Mechanismen in einem Rechenmodell oder KI-System nachgebaut und gemessen haben (z. B. Replay, Inkubation, Neugier/Vorhersagefehler, Erkunden vs. Ausnutzen, Inselmodelle). Lege `research/ki-umsetzungen.csv` an mit: mechanismus, arbeit, jahr, doi, was_nachgebaut, messgroesse, ergebnis, note. Gleiche nicht doppelt mit `docs/07-vorbilder.md`.
