@@ -17,6 +17,10 @@
 - **E4 (Jonah, 29.11.):** Zuerst Detektoren + Irrtumsliste.
 - **E5 (Jonah, 29.11.):** System läuft auf dem Mac Mini.
 - **E6 (Jonah, 29.11.):** Turnier-Bewertung erst später.
+- **E7 (Jonah, 30.11.):** Ziel ist ein gehirn-inspiriertes Stationen-System, kein 1:1-Nachbau. Information läuft durch Stationen (Eingang → Überraschung → Erinnerung → Verbinden → Bewerten → Ergebnis → Lernen).
+- **E8 (Jonah, 30.11.):** Eigener Agent mit eigenem Gedächtnis je Station.
+- **E9 (Jonah, 30.11.):** Verbinden = Mischung aus gezieltem Abruf und Zufall aus anderen Branchen.
+- **E10 (Jonah, 30.11.):** Jede Station schreibt jeden Schritt in ein Ereignis-Log; das 3D-Gehirn zeigt die Flüsse live und als Wiederholung.
 
 ## Offen
 

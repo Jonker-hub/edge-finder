@@ -12,6 +12,25 @@
 
 Gehirn-Analogie (siehe docs/01): 2 = Salienz/Überraschung, 3 = Hippocampus-Episoden, 4 = Erzeugen (DMN-Analog), 5 = Kontrollnetz, 6 = Lernen aus Vorhersagefehler, Replay = Inkubation/Schlaf.
 
+## Stationen und Ereignis-Log (v0.7, Entscheidungen E7–E10)
+
+Jede Station ist ein eigener Agent mit eigenem Gedächtnis. Stationen tauschen nur Nachrichten aus; jede Nachricht landet als Ereignis im Log:
+
+```json
+{"t":"2026-12-03T06:12:04Z","von":"ueberraschung","nach":"erinnerung","fall":"F-0412","art":"anomalie","inhalt":"Pegel Kaub −40 %","bezug":["E-2026-11-17-003"]}
+```
+
+| Station | Agent | Hirn-Vorbild | 3D-Areale |
+|---|---|---|---|
+| Eingang | Sammler + Normalisierer | Thalamus | Thalamus, primäre Rinden |
+| Überraschung | Detektoren + Priorisierer (M7) | Salienznetz | Insula, vorderer Gürtel, Amygdala |
+| Erinnerung | Archiv-Agent (Episoden, Irrtumsliste) | Hippocampus | Hippocampus, Fornix |
+| Verbinden | Verbinder: gezielter Abruf + Zufall aus anderen Branchen (E9) | Ruhenetz | Precuneus, hinterer Gürtel, Gyrus angularis |
+| Bewerten | Kritiker (M2) + blinder Backtest-Prüfer | Kontrollnetz | seitliche Stirn |
+| Lernen | Irrtumsliste → Regeln | Dopamin/Striatum | Substantia nigra, Striatum |
+
+Das Log ist die Quelle für das 3D-Gehirn: live (Ereignisse streamen) und als Wiederholung (Log abspielen).
+
 ## Elemente und Status
 
 | # | Element | Status | Beleg |
