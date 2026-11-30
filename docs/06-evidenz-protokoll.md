@@ -31,7 +31,7 @@ Die Hirnforschung liefert Hypothesen. Ob ein Baustein in die KI kommt, entscheid
 | M9 | Bewegung | Oppezzo & Schwartz 2014 |
 | M10 | Expertise und Einstellung-Effekt | Bilalić 2008, Weisberg |
 | M11 | Frische Augen, Außenseiter | Jeppesen & Lakhani 2010 |
-| M12 | Neurodivergenz (ADHS, ADS, Autismus/Asperger) und Kreativität – nur sammeln, Bau später | Metaanalysen zu ADHS und divergentem Denken |
+| M12 | Fünf Gehirntypen getrennt: neurotypisch, Asperger (Autismus-Diagnose), mildes Asperger (autistische Züge ohne Diagnose), ADHS (kombiniert), ADS (vorwiegend unaufmerksam) – Kreativität und Gründungserfolg | Best 2015, Hoogman 2020/2022, Yu & Wiklund 2021, siehe docs/08 |
 
 ## Ablauf
 
