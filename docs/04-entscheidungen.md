@@ -22,3 +22,8 @@
 - **O2:** Welche 3 Datenquellen zuerst? Vorschlag in docs/05.
 - **O5:** Wie viele Inseln, wie groß das Erkundungsbudget? Vorschlag: 4 Inseln, 25 % Erkundung.
 - **O6:** Naive Insel mit kleinem lokalem Modell testen?
+- **O7:** Evidenz-Auswertung (docs/06): in Claude Science oder im Chat?
+
+## Später
+
+- 3D-Gehirn: jedes Areal in eigener Farbe, alle gleichzeitig sichtbar; Informationsflüsse detailliert zeigen (welche Information, welche Richtung).
