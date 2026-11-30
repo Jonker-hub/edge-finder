@@ -8,6 +8,7 @@ KI-System, das neue Informationsvorteile findet: Es beobachtet frische Rohdaten 
 
 | Pfad | Was |
 |---|---|
+| `research/mechanismen.md` | **Maßgeblich:** systematische Auswertung, 12 Mechanismen mit Note, KI-Baustein und A/B-Test |
 | `docs/01-gehirn-kreativitaet.md` | Studienlage Kreativität im Gehirn, mit Gegenargumenten und Übertragung |
 | `docs/02-profis-und-passung.md` | Profi-Ansätze, ihre veröffentlichten Ergebnisse, Kritik und Passung zu uns |
 | `docs/03-architektur.md` | Bausteine, Status, Erfahrungsgedächtnis im Detail |

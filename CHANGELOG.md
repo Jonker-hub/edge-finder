@@ -2,6 +2,13 @@
 
 Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experiments/2026-11-29-generator-test/raw/out_v4.md`.
 
+## v0.6 – 2026-11-30
+### Neu
+- `research/`: systematische Auswertung durch Claude Science (evidenz.csv 196 Zeilen, ki-umsetzungen.csv 36 Zeilen, mechanismen.md mit KI-Baustein und A/B-Test je Mechanismus)
+### Korrigiert
+- docs/01: Baustein A von ●●● auf ●●○ (Madore-Effekt nicht robust), Inkubation d = 0,29 und Null-Befund McDaniel 2025, Schlaf nur C
+- docs/08: T3 mildes Asperger von B– auf D; Zitierfehler (Stolte statt Hoogman 2022; Tran statt Wiklund 2025)
+
 ## v0.3 – 2026-11-29 · Commit 8cd0958
 ### Neu
 - `viz/gehirn/`: 3D-Gehirn, Schleife in 7 Schritten animiert (Basis Brain Project, CC BY-SA 4.0)

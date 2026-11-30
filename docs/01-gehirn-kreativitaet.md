@@ -1,6 +1,6 @@
 # Wie das Gehirn wahrscheinlich kreativ ist – Studienlage mit Gegenargumenten
 
-Stand: 29.11.2026 · Version v0.2
+Stand: 30.11.2026 · Version v0.6 · **Maßgeblich ist jetzt `research/mechanismen.md` (systematische Auswertung, 196 Studien).** Diese Datei ist die erste, unsystematische Fassung; Korrekturen unten markiert.
 Zweck: Wir bauen Teile davon nach. Darum steht hier pro Aussage, **wie gut sie belegt ist** und **was dagegen spricht**.
 
 Bewertung der Beweislage:
@@ -23,10 +23,10 @@ Bewertung der Beweislage:
 
 ## 1. Das wahrscheinlichste Modell (5 Bausteine)
 
-### Baustein A – Rohstoff: viele konkrete Erinnerungen, flexibel vernetzt ●●●
+### Baustein A – Rohstoff: viele konkrete Erinnerungen, flexibel vernetzt ●●○ (korrigiert, research: M1 = B)
 
 - **Läsionsdaten (stark):** Patienten mit beidseitig geschädigtem Hippocampus schnitten in verbalen und bildlichen Kreativitätstests deutlich schlechter ab als passende Gesunde (Duff et al. 2013, Hippocampus). Auch freie Wortassoziation ist bei solchen Patienten eingeschränkt (Hippocampus 2013, 23:405).
-- **Experiment (mittel–stark):** Ein kurzes Training, sich an Details eines konkreten Erlebnisses zu erinnern („episodic specificity induction“), steigerte gezielt das divergente Denken, aber nicht eine Assoziationsaufgabe ohne Divergenz (Madore, Addis & Schacter 2015, Psychological Science). Repliziert mit anderer Kontrollbedingung und bei älteren Erwachsenen (Madore et al. 2016).
+- **Experiment (mittel–stark):** Ein kurzes Training, sich an Details eines konkreten Erlebnisses zu erinnern („episodic specificity induction“), steigerte gezielt das divergente Denken, aber nicht eine Assoziationsaufgabe ohne Divergenz (Madore, Addis & Schacter 2015, Psychological Science). **Korrektur v0.6:** Nicht robust. Metaanalyse Tomás et al. 2026: g = 0,20, nach Bias-Korrektur ≈ 0, kein Effekt auf Originalität; direkte Replikation gescheitert. Läsionsbasis nur n = 5.
 - **Netzwerkstruktur (mittel):** Das semantische Netz kreativerer Menschen ist weniger in Teile zerfallen und robuster gegen „Angriffe“ auf Knoten, also flexibler (Kenett et al. 2014, 2018).
 - **Gegenargument:** Kenett-Befunde sind gruppenbasiert und korrelativ; flexible Netze hängen auch mit Intelligenz und Wissen zusammen (Li, Beaty, Kenett 2024). Henne-Ei ist offen.
 
@@ -41,12 +41,12 @@ Bewertung der Beweislage:
 
 **Übertragung:** Erzeugen und Bewerten trennen (eigene Agenten). Das tun wir bereits und es hat sich im Test bewährt.
 
-### Baustein C – Offline-Umbau: Pause, Einschlafen, Schlaf ●●○
+### Baustein C – Offline-Umbau: Pause, Einschlafen, Schlaf ●○○ bis ●●○ (research: Pause B, Schlaf C)
 
-- **Inkubation (Metaanalyse):** Sio & Ormerod 2009 finden einen positiven Inkubationseffekt. Divergente Aufgaben profitieren mehr als Einsichtsaufgaben. Längere Vorbereitung vorher = größerer Effekt. Eine leichte Nebenbeschäftigung in der Pause hilft mehr als eine anstrengende.
+- **Inkubation (Metaanalyse):** Sio & Ormerod 2009 finden einen positiven Inkubationseffekt (gewichtet d = 0,29, heterogen). **Korrektur v0.6:** Vorregistrierte Studie McDaniel 2025 (n = 200) findet keinen Effekt; Vorteil leichter Nebenbeschäftigung nicht repliziert. Divergente Aufgaben profitieren mehr als Einsichtsaufgaben. Längere Vorbereitung vorher = größerer Effekt. Eine leichte Nebenbeschäftigung in der Pause hilft mehr als eine anstrengende.
 - **Einschlafphase N1:** Lacaux et al. 2021 (Science Advances, N = 103): Wer mindestens 15 s in N1 verbrachte, fand eine versteckte Regel in 83 % der Fälle statt 30 % bei Wachbleibenden; wer tiefer einschlief, verlor den Effekt.
 - **REM-Schlaf:** Cai et al. 2009 (PNAS): REM-Nickerchen verbesserte Remote-Associates-Leistung, Ruhe und Nicht-REM nicht.
-- **Gegenargumente:** Landmann et al. 2016 (SLEEP): Schlaf stärkt Gedächtnisspuren, **reorganisiert** sie aber in einer verbalen Kreativaufgabe nicht. Ob Träume selbst kausal kreativ machen, ist offen (Picard-Deland 2023, Mallett 2024). Lacaux ist eine einzelne Studie mit einer Aufgabe.
+- **Gegenargumente:** Landmann et al. 2016 (SLEEP): Schlaf stärkt Gedächtnisspuren, **reorganisiert** sie aber in einer verbalen Kreativaufgabe nicht. Ob Träume selbst kausal kreativ machen, ist offen (Picard-Deland 2023, Mallett 2024). Lacaux ist eine einzelne Studie mit einer Aufgabe, nicht unabhängig repliziert, Schlafstadien nicht randomisiert (research: M5 = C).
 
 **Übertragung:** Nächtlicher „Replay“-Lauf über ungeklärte Anomalien ist gut begründet als *Vorbereitung + Abstand + lockere Neukombination*. Wichtig laut Metaanalyse: vorher intensiv vorbereiten (Fall gründlich beschreiben), dann locker kombinieren, nicht „hart nachdenken“.
 

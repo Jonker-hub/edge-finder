@@ -6,6 +6,7 @@
 |---|---|---|
 | 2026-11-29 | v0.1 | Generator-Varianten getestet, Blindtest mit 4 Bewertern, ca. 320 Ideen, 4 von 8 Thesen hielten |
 | 2026-11-29 | v0.2 | Neuausrichtung: KI als Sensor über viele Branchen + Erfahrungsgedächtnis. Hirnforschung und Profis dokumentiert. Verworfene Generator-Varianten entfernt. |
+| 2026-11-30 | v0.6 | Systematische Evidenz-Auswertung (Claude Science): 196 Studien, 36 KI-Umsetzungen, research/. Keine Aussage mit Note A. Korrekturen in docs/01 und docs/08. |
 | 2026-11-29 | v0.3 | Entscheidungen O1/O3/O4 getroffen. Gegenmittel gegen Einstellung-Effekt, Kartograf, Datenquellen, 3D-Gehirn (viz/gehirn). |
 
 ## Getroffene Entscheidungen
