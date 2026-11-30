@@ -36,6 +36,7 @@ Bewertung der Beweislage:
 
 - Ruhezustands-/Default-Netzwerk (DMN) + Hippocampus erzeugen, Kontrollnetz (exekutiv) prüft; bei kreativen Leuten koppeln beide stärker (Beaty et al. 2018, PNAS, aus früherer Recherche).
 - Grobe semantische Kodierung und ein Gamma-Ausbruch kurz vor dem Aha (Jung-Beeman et al. 2004, aus früherer Recherche).
+- **Neu (v0.4):** Erster kausaler Hinweis: Training der Kopplung per verdecktem Neurofeedback steigerte die kreative Leistung (Luchini, Beaty et al. 2025, Cerebral Cortex; kleine Stichprobe).
 - **Gegenargument:** Genau dieser Bereich ist von der Grundsatzkritik oben betroffen (kleine Stichproben, Reverse Inference). Das „DMN erzeugt, Kontrollnetz bewertet“-Bild ist plausibel, aber nicht bewiesen.
 
 **Übertragung:** Erzeugen und Bewerten trennen (eigene Agenten). Das tun wir bereits und es hat sich im Test bewährt.

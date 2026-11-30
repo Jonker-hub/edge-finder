@@ -14,6 +14,7 @@ KI-System, das neue Informationsvorteile findet: Es beobachtet frische Rohdaten 
 | `docs/04-entscheidungen.md` | Fortschritt, getroffene und offene Entscheidungen |
 | `docs/05-datenquellen.md` | Datenquellen und Startauswahl |
 | `docs/06-evidenz-protokoll.md` | Protokoll für die systematische Auswertung der Kreativitätsforschung |
+| `docs/07-vorbilder.md` | Wer hat Kreativität oder Gehirn schon mit KI nachgebaut, und was passt |
 | `viz/gehirn/` | 3D-Gehirn mit animierter Schleife |
 | `prompts/generator_v1.md` | Aktueller Erklär-Generator (Stufen-Grammatik), Bewerter, Prüfer-Reihenfolge |
 | `experiments/` | Abgeschlossene Tests mit Ergebnissen |
