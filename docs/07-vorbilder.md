@@ -17,6 +17,29 @@ Ergänzt docs/02 (Profis für KI-Forschungsagenten). Hier geht es um Versuche, d
 | „The Artificial Brain“ 2026 (Preprint) | kleine Modelle als Sinnesrinden, Konfliktdetektor als ACC, großes Modell als PFC nur bei Bedarf, Episoden-Gedächtnis, Schlaf-Feintuning | nur Entwurf | mittel: sehr ähnlich zu uns, aber ohne Ergebnisse |
 | LLM-Gehirn-Abgleich 2026 (arXiv 2604.03480) | Vergleich von LLM-Repräsentationen mit Gehirn bei kreativen Aufgaben | Übereinstimmung mit Ruhenetz steigt mit Modellgröße und Originalität | niedrig für den Bau, interessant als Hintergrund |
 
+
+## Historische und aktuelle Versuche im Detail (v0.5)
+
+| Jahr | Projekt | Was nachgebaut | Wie | Ergebnis | Geklappt? | Lehre für uns |
+|---|---|---|---|---|---|---|
+| 1976 | AM (Lenat) | mathematische Entdeckung | Heuristiken erzeugen neue Begriffe, „Interessantheit“ bewertet sie | fand Primzahlen, Goldbach-Vermutung; Kritik (Ritchie & Hanna 1984): Ergebnisse überinterpretiert | teils | scheiterte daran, **neue** Heuristiken zu finden – genau unsere Irrtumsliste→Regel-Stufe |
+| 1979 | BACON (Langley, Simon) | Entdeckung von Naturgesetzen aus Daten | Suche nach Konstanten und Verhältnissen in Messreihen | fand Kepler III, Ohm, ideales Gas, Coulomb wieder | ja, eng | Daten→Gesetz funktioniert, aber nur mit vorsortierten, sauberen Variablen |
+| 1981– | EMI (Cope) | Stil großer Komponisten | Musik zerlegen, Muster finden, neu kombinieren | Publikum hielt EMI-Bach teils für echten Bach | ja für Stil, nein für Neues | Neukombination erzeugt Stil, keine neue Richtung |
+| 1988 | Copycat (Hofstadter, Mitchell) | menschliche Analogiebildung | viele kleine parallele Prozesse; „Temperatur“ misst Ordnung und steuert Zufall rückgekoppelt | menschenähnliche Antworten in Buchstaben-Analogien | ja, Mikrowelt | Temperatur als Rückkopplung = unser Regler; parallele Suche mit Tiefe nach Aussicht = Inseln |
+| 2010 | CLARION/EII (Hélie & Sun) | 4 Phasen inkl. Inkubation | explizites + implizites Wissen parallel | trifft menschliche Versuchsdaten | ja, Rätsel | Inkubation als eigener Prozess |
+| 2017 | Spiking-RAT (Eliasmith-Labor) | Wortassoziation | Neuronenmodell | Erzeugen + Filtern nötig | ja, Rätsel | bestätigt Trennung |
+| 2017 | DQN-Replay (DeepMind) | Hippocampus-Replay | Erfahrungen speichern, offline neu durchspielen | Standard in RL | ja | Replay lohnt |
+| 2019– | DABUS (Thaler) | „Erfinder-Maschine“ | Rauschen + Mentor | Patentstreit; Mensch wählt aus | nein (umstritten) | Mensch im Loop ≠ Maschine kreativ |
+| 2022 | Schlaf-Replay (Tadros, Bazhenov) | Schlaf | Offline-Phase mit Rauschen, Hebb-Lernen | weniger Vergessen | ja | Nachtlauf |
+| 2024 | Doshi & Hauser (Science Advances) | LLM als Ideengeber für Menschen | Experiment mit Kurzgeschichten | einzeln kreativer, gemeinsam ähnlicher | teils | Homogenisierung → Inseln, frische Augen |
+| 2025 | AlphaEvolve, Co-Scientist | wissenschaftliche Entdeckung | erzeugen + harter Prüfer | neue Mathe-Rekorde, Laborbefunde | ja | harter Prüfer entscheidet |
+| 2025 | Generative System 3 | DMN + Exekutiv + Regler | nur Konzept | – | offen | Regler-Idee |
+| 2026 | Lila „Value of Not Knowing“ | Außenseiter-Blick | Modelle vergessen gezielt | Ideen weit außerhalb, nur qualitativ | erste Hinweise | naive Insel |
+
+**Muster:** Es klappt in engen Welten mit klarem Bewerter (BACON, Copycat, AlphaEvolve). Es scheitert oder wird überschätzt, wo Menschen die Ausgabe deuten (AM, DABUS) oder wo nur Stil kopiert wird (EMI). Allgemeine menschenähnliche Kreativität hat niemand gebaut.
+
+Quellen: Langley 1979 IJCAI; Lenat & Brown 1984 AI Journal; Ritchie & Hanna 1984 AI 23(3):249; Mitchell & Hofstadter 1990 (Copycat Temperatur), escholarship.org/uc/item/67q1n5nz; Hofstadter „Sounds like Bach“; Doshi & Hauser 2024 Sci Adv 10:eadn5290.
+
 ## Neuer Hirnbefund für docs/01
 
 Luchini, Beaty et al. 2025 (Cerebral Cortex): Mit verdecktem Neurofeedback wurde die Kopplung zwischen Ruhenetz (mediale Stirn) und Kontrollnetz (seitliche Stirn) trainiert. Ergebnis: erster kausaler Beleg, dass diese Kopplung die kreative Leistung steigert. Stichprobe klein (n = 15 in der Hauptgruppe). Beweislage für Baustein B steigt damit von „nur Korrelation“ auf „erste kausale Hinweise“.
