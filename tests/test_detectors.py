@@ -83,6 +83,24 @@ class TestPairs(unittest.TestCase):
         self.assertTrue(r["treffer"], r)
         self.assertEqual(r["vorlauf_h"], 5)
 
+    def test_quiet_trend_no_decoupling(self):
+        # beide fallen ruhig und gleichmäßig, nur Messrauschen: keine Meldung
+        rnd = random.Random(8)
+        n = 40 * 24
+        a, b = [], []
+        for i in range(n):
+            base = 300 + (20 * math.sin(i / 30) if i < n - 72 else -0.5 * (i - (n - 72)))
+            a.append((T0 + i * H, base + rnd.gauss(0, 0.6)))
+            b.append((T0 + i * H, base + 100 + rnd.gauss(0, 0.6)))
+        self.assertFalse(D.detect_decoupling(a, b)["treffer"])
+
+    def test_slow_week_decline_found(self):
+        n = 30 * 24
+        pts = series(n, lambda i: 300 + 10 * math.sin(i / 50) if i < n - 7 * 24 else 300 - 0.8 * (i - (n - 7 * 24)),
+                     noise=0.5, seed=9)
+        r = D.detect_break(pts, seasonal="none")
+        self.assertLess(r["z"], -4, r)
+
     def test_priority(self):
         self.assertGreater(D.priority(8, 0), D.priority(8, 5))
         self.assertGreater(D.priority(9, 0), D.priority(5, 0))

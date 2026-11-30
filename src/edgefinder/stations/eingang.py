@@ -39,6 +39,10 @@ class Eingang:
                 self.store.remember(NAME, f"fehler:{key}", errs)
                 self.log.emit(NAME, NAME, "fehler", f"Abruf fehlgeschlagen: {key}", daten={"fehler": str(e)[:200], "anzahl": errs})
                 continue
+            if isinstance(res, dict) and res.get("leer"):
+                stats["fehler"][key] = "Antwort ohne Daten (success=false)"
+                self.log.emit(NAME, NAME, "fehler", f"Keine Daten: {key}", daten={"grund": "success=false"})
+                continue
             if isinstance(res, dict):  # Steam: Preis und Volumen
                 parts = [(sds[0], res.get("price", [])), (sds[1], res.get("vol", []))]
             else:

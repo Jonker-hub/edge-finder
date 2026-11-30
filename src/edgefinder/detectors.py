@@ -63,13 +63,19 @@ def detect_break(points: list[tuple[int, float]], seasonal: str = "none", horizo
     diffs = [hourly[t] - hourly[t - horizon_h * H] for t in ts if (t - horizon_h * H) in hourly]
     z_change = robust_z(diffs[-1], diffs[:-horizon_h]) if len(diffs) > horizon_h + 12 else None
 
-    cands = [(abs(z), z, kind) for z, kind in ((z_level, "niveau"), (z_change, "änderung")) if z is not None]
+    trend_h = 7 * 24
+    tdiffs = [hourly[t] - hourly[t - trend_h * H] for t in ts if (t - trend_h * H) in hourly]
+    z_trend = robust_z(tdiffs[-1], tdiffs[:-24]) if len(tdiffs) > 24 + 12 else None
+
+    cands = [(abs(z), z, kind) for z, kind in ((z_level, "niveau"), (z_change, "änderung"), (z_trend, "trend_7_tage"))
+             if z is not None]
     if not cands:
         return None
     _, z, kind = max(cands)
     return {"z": round(z, 2), "art": kind, "ts": t_last, "wert": x,
             "z_niveau": None if z_level is None else round(z_level, 2),
-            "z_änderung": None if z_change is None else round(z_change, 2)}
+            "z_änderung": None if z_change is None else round(z_change, 2),
+            "z_trend": None if z_trend is None else round(z_trend, 2)}
 
 
 def _corr(a: list[float], b: list[float]) -> float | None:
@@ -84,22 +90,32 @@ def _corr(a: list[float], b: list[float]) -> float | None:
     return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / (sa * sb)
 
 
-def _aligned_diffs(pa, pb, lag_h: int = 0) -> tuple[list[int], list[float], list[float]]:
-    """Stündliche Änderungen beider Reihen auf gemeinsamen Zeitpunkten; b um lag_h Stunden verschoben."""
+def _aligned_diffs(pa, pb, lag_h: int = 0, step_h: int = 1) -> tuple[list[int], list[float], list[float]]:
+    """Änderungen über step_h Stunden beider Reihen auf gemeinsamen Zeitpunkten; b um lag_h Stunden verschoben."""
     ha, hb = to_hourly(pa), to_hourly(pb)
     ts, da, db = [], [], []
+    st = step_h * H
     for t in sorted(ha):
         tb = t + lag_h * H
-        if t - H in ha and tb in hb and tb - H in hb:
+        if t - st in ha and tb in hb and tb - st in hb:
             ts.append(t)
-            da.append(ha[t] - ha[t - H])
-            db.append(hb[tb] - hb[tb - H])
+            da.append(ha[t] - ha[t - st])
+            db.append(hb[tb] - hb[tb - st])
     return ts, da, db
 
 
+def _sd(x: list[float]) -> float:
+    if len(x) < 2:
+        return 0.0
+    m = sum(x) / len(x)
+    return math.sqrt(sum((v - m) ** 2 for v in x) / len(x))
+
+
 def detect_decoupling(pa, pb, recent_h: int = 72, long_h: int = 30 * 24, min_long: float = 0.5,
-                      drop: float = 0.6) -> dict | None:
-    ts, da, db = _aligned_diffs(pa, pb)
+                      drop: float = 0.6, step_h: int = 3, min_activity: float = 0.5) -> dict | None:
+    """step_h: Änderungen über mehrere Stunden, damit Messrauschen nicht dominiert.
+    min_activity: kurzes Fenster braucht mindestens diesen Anteil der üblichen Schwankung, sonst ist es nur Ruhe."""
+    ts, da, db = _aligned_diffs(pa, pb, step_h=step_h)
     if len(ts) < 48:
         return None
     t_end = ts[-1]
@@ -112,9 +128,13 @@ def detect_decoupling(pa, pb, recent_h: int = 72, long_h: int = 30 * 24, min_lon
     if r_long is None or r_rec is None:
         return None
     gap = r_rec - r_long
-    hit = abs(r_long) >= min_long and abs(gap) >= drop
+    act_a = _sd([da[i] for i in rec]) / (_sd([da[i] for i in lng]) or 1e-9)
+    act_b = _sd([db[i] for i in rec]) / (_sd([db[i] for i in lng]) or 1e-9)
+    active = min(act_a, act_b) >= min_activity
+    hit = abs(r_long) >= min_long and abs(gap) >= drop and active
     return {"treffer": hit, "r_lang": round(r_long, 2), "r_kurz": round(r_rec, 2), "abstand": round(gap, 2),
-            "ts": t_end, "n_kurz": len(rec), "n_lang": len(lng)}
+            "ts": t_end, "n_kurz": len(rec), "n_lang": len(lng),
+            "aktivitaet": round(min(act_a, act_b), 2), "schritt_h": step_h}
 
 
 def detect_new_lead(pa, pb, max_lag_h: int = 24, recent_h: int = 7 * 24, long_h: int = 30 * 24,
@@ -145,6 +165,9 @@ def detect_new_lead(pa, pb, max_lag_h: int = 24, recent_h: int = 7 * 24, long_h:
 def detect_text_novelty(*_args, **_kwargs) -> None:
     """Platzhalter: aktiv, sobald eine Textquelle (z. B. Ausschreibungen, Register) angeschlossen ist."""
     return None
+
+
+SCALE = {"bruch": 10.0, "entkopplung": 1.2, "vorlauf": 10.0}
 
 
 def priority(score: float, recent_count: int, scale: float = 10.0) -> float:

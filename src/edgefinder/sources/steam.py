@@ -53,7 +53,7 @@ def fetch():
                 time.sleep(STEAM_PAUSE_S)
             d = get_json(url)
             if not d.get("success"):
-                return {}
+                return {"leer": True}
             p = parse_price(d.get("median_price") or d.get("lowest_price"))
             v = parse_volume(d.get("volume"))
             return {"price": [(now, p)] if p is not None else [], "vol": [(now, v)] if v is not None else []}

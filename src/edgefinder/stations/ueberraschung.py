@@ -11,7 +11,7 @@ import json
 import time
 
 from .. import config as C
-from ..detectors import detect_break, detect_decoupling, detect_new_lead, priority
+from ..detectors import SCALE, detect_break, detect_decoupling, detect_new_lead, priority
 from ..events import EventLog
 from ..store import Store
 
@@ -34,7 +34,7 @@ class Ueberraschung:
         # Abklingzeit: gleiche Meldung nicht wiederholen, außer sie wird deutlich stärker
         if now - last_ts < C.COOLDOWN_H * 3600 and abs(score) < 1.5 * abs(last_score):
             return None
-        prio = priority(score, len(recent))
+        prio = priority(score, len(recent), SCALE.get(detector, 10.0))
         aid = hashlib.sha1(f"{detector}|{series}|{details.get('ts')}".encode()).hexdigest()[:12]
         self.store.add_anomaly(aid, now, detector, series, float(score), prio, details)
         return self.log.emit(NAME, "erinnerung", "anomalie", text,
