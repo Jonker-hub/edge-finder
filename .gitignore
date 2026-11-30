@@ -1,0 +1,5 @@
+data/edgefinder.db
+data/events/
+data/logs/
+__pycache__/
+*.pyc

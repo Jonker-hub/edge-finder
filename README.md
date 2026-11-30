@@ -2,7 +2,18 @@
 
 KI-System, das neue Informationsvorteile findet: Es beobachtet frische Rohdaten aus vielen Branchen, entdeckt Ausreißer, erklärt sie, prüft die Erklärung an echten Daten und lernt aus jedem Irrtum.
 
-**Aktuelle Version: v0.3** · läuft auf dem Mac Mini · nächster Bauschritt: Detektoren + Irrtumsliste
+**Aktuelle Version: v0.8** · Stationen Eingang + Überraschung laufen, Ereignis-Log aktiv · nächster Schritt: Station Erinnerung (Archiv + Irrtumsliste)
+
+## Starten (Mac Mini)
+
+```
+cd ~/AI_Applicatons/edge-finder
+bash deploy/install_mac.sh        # Tests, Geschichte laden, Dauerbetrieb alle 15 Min.
+cd src && python3 -m edgefinder status    # Datenbestand und letzte Meldungen
+python3 -m edgefinder events -n 20        # letzte Ereignisse
+```
+
+Nur Python-Standardbibliothek, keine Installation nötig. Daten liegen in `data/` (nicht im Git).
 
 ## Inhalt
 

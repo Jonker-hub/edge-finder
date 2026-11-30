@@ -35,8 +35,8 @@ Das Log ist die Quelle für das 3D-Gehirn: live (Ereignisse streamen) und als Wi
 
 | # | Element | Status | Beleg |
 |---|---|---|---|
-| 1 | Rohdaten-Sammler (Destatis, ENTSO-E, Pegelonline, DWD, Wikipedia-Aufrufe, TED, Handelsregister, EDGAR, …) | geplant | – |
-| 2 | Detektoren: saisonbereinigter Bruch, Entkopplung, neuer Vorlauf, Textneuheit | geplant | Lazy Prices (Textneuheit) |
+| 1 | Rohdaten-Sammler: Pegelonline (7 Pegel), SMARD (6 Reihen), Steam (8 Items, Preis + Volumen) | **gebaut v0.8** | Tests mit echten Formaten |
+| 2 | Detektoren: Bruch (Niveau + Änderung, robuster z), Entkopplung, neuer Vorlauf, Überraschungs-Priorisierer (M7); Textneuheit vorbereitet ohne Textquelle | **gebaut v0.8** | Tests mit künstlichen Effekten |
 | 3 | Anomalie-Archiv (Episoden mit Kontext) | geplant | Duff 2013, Madore 2015 |
 | 4 | Erklär-Agent mit Stufen-Grammatik | **getestet v0.1** | eigener Blindtest: höchste Neuheit |
 | 4b | Turnier zur Rangfolge | optional | Co-Scientist |

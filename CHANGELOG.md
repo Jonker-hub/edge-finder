@@ -2,6 +2,15 @@
 
 Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experiments/2026-11-29-generator-test/raw/out_v4.md`.
 
+## v0.8 – 2026-11-30
+### Neu
+- `src/edgefinder/`: Stationen **Eingang** (Pegelonline, SMARD, Steam) und **Überraschung** (Bruch, Entkopplung, neuer Vorlauf, Überraschungs-Priorisierer), Ereignis-Log `data/events/*.jsonl`, SQLite-Speicher mit Gedächtnis je Station
+- `tests/`: 12 Tests (Detektoren mit eingebauten Effekten, Parser mit echten API-Formaten, Ende-zu-Ende ohne Netz)
+- `deploy/install_mac.sh`: Einrichtung auf dem Mac Mini mit launchd (alle 15 Minuten)
+
+## v0.7 – 2026-11-30
+- Entscheidungen E7–E10: Stationen-Agenten, Verbinden gemischt, Ereignis-Log für 3D-Gehirn
+
 ## v0.6 – 2026-11-30
 ### Neu
 - `research/`: systematische Auswertung durch Claude Science (evidenz.csv 196 Zeilen, ki-umsetzungen.csv 36 Zeilen, mechanismen.md mit KI-Baustein und A/B-Test je Mechanismus)
