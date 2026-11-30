@@ -40,6 +40,29 @@ Ergänzt docs/02 (Profis für KI-Forschungsagenten). Hier geht es um Versuche, d
 
 Quellen: Langley 1979 IJCAI; Lenat & Brown 1984 AI Journal; Ritchie & Hanna 1984 AI 23(3):249; Mitchell & Hofstadter 1990 (Copycat Temperatur), escholarship.org/uc/item/67q1n5nz; Hofstadter „Sounds like Bach“; Doshi & Hauser 2024 Sci Adv 10:eadn5290.
 
+
+## Fertige Tools und Code-Projekte: „Gehirn aus LLMs“ (v0.6)
+
+### Gemessen und veröffentlicht
+
+| Projekt | Was | Gehirn-Vorbild | Ergebnis | Code | Passt zu Element |
+|---|---|---|---|---|---|
+| MAP (Microsoft Research, Nature Communications 2025) | Planung aus mehreren LLM-Modulen: Zerleger, Akteur, Monitor, Vorhersager, Bewerter, Orchestrator | Teilregionen des präfrontalen Kortex (z. B. ACC = Konflikt-Monitor) | deutlich besser als CoT, Debatte, Tree-of-Thought; Turm von Hanoi 74 % statt ~11 % zero-shot; klappt auch mit kleineren Modellen | Paper offen | 4 Erklären + 5 Prüfen |
+| HippoRAG (Ohio State, NeurIPS 2024) | Langzeitgedächtnis: LLM baut Wissensgraph, Personalized PageRank findet Verbindungen | Hippocampus-Index-Theorie | besser bei Mehrschritt-Fragen; 10–20× billiger, 6–13× schneller als iteratives Suchen | github.com/OSU-NLP-Group/HippoRAG | 3 Anomalie-Archiv (Verbindungen über Branchen) |
+| Letta Sleep-time Agents (Letta/MemGPT, UC Berkeley 2025) | Hauptagent + Schlaf-Agent teilen Gedächtnis; Schlaf-Agent ordnet im Hintergrund um | Schlaf / Konsolidierung | ~5× weniger Rechenaufwand bei gleicher Genauigkeit | github.com/letta-ai/sleep-time-compute | 7 Nachtlauf |
+| Generative Agents (Stanford 2023) | Gedächtnisstrom + Reflexion | episodisches Gedächtnis | glaubwürdigeres Verhalten (nicht Richtigkeit) | offen | 6 Abruf-Formel |
+| Thousand Brains / Monty (Numenta-Stiftung) | sensomotorisches Lernen wie im Neokortex | kortikale Säulen | frühes Stadium, Objekterkennung | MIT, github.com/thousandbrainsproject/tbp.monty | kaum (kein LLM, Robotik) |
+
+### Hobby- und Indie-Projekte (keine Messungen, nur Ideenquelle)
+
+- Agent-Brain-Hub: 13 Hirnregionen als Gedächtnis für Agenten, Wach/Schlaf-Schleifen, Live-Visualisierung, MCP-Anschluss.
+- DMN-Agent: Dreifach-Netz (Ruhenetz, Exekutivnetz, Salienz), Schlaf-Konsolidierung.
+- Lethe (Rust): Kortex, Hippocampus, Hirnstamm und Ruhenetz als kooperierende Prozesse, bemerkt Dinge selbst.
+- ACMS / Agent Brain: Wahrnehmung, Vorhersage, Traum-Konsolidierung.
+- Bionic Brain Chain: 5 Regionen-Agenten als Kette mit Faktenprüfer.
+
+**Fazit:** Bausteine gibt es fertig (Gedächtnis, Schlaf, Planungs-Module). Ein System, das diese Bausteine für **Kreativität und neue Ideen** kombiniert und an echten Ergebnissen misst, gibt es nicht.
+
 ## Neuer Hirnbefund für docs/01
 
 Luchini, Beaty et al. 2025 (Cerebral Cortex): Mit verdecktem Neurofeedback wurde die Kopplung zwischen Ruhenetz (mediale Stirn) und Kontrollnetz (seitliche Stirn) trainiert. Ergebnis: erster kausaler Beleg, dass diese Kopplung die kreative Leistung steigert. Stichprobe klein (n = 15 in der Hauptgruppe). Beweislage für Baustein B steigt damit von „nur Korrelation“ auf „erste kausale Hinweise“.
