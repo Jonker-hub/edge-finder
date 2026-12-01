@@ -2,6 +2,17 @@
 
 Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experiments/2026-11-29-generator-test/raw/out_v4.md`.
 
+## v0.9 – 2026-12-01
+### Neu
+- `research/runde-2/`: zweite Prüfrunde durch Claude Science (evidenz.csv 458 Zeilen, ki-systeme.csv 24 Systeme, mechanismen.md, empfehlung.md). DOIs gegen CrossRef/arXiv geprüft; 74 bzw. 12 Zeilen tragen noch „[nicht geprüft]“.
+- Kernbefund: zuerst ein strenger, unbeeinflussbarer Prüfer (Registrierung, versiegelter Hold-out, max-T-Vorlauftest, Zufallsarm), dann Kreativität als A/B-Test.
+### Offen (Entscheidung Jonah)
+- Note C2 (Text-/Embedding-Abstand): D oder C
+- Vier Abweichungen von docs/03 (siehe Ende von mechanismen.md); docs/ noch unverändert
+
+## v0.8.1 – 2026-11-30
+- Bruch-Detektor prüft zusätzlich den 7-Tage-Trend; Entkopplung robust gegen ruhige Phasen (3-h-Änderungen, Aktivitätsschutz); Priorität je Detektor skaliert; leere Steam-Antworten werden als Fehler geloggt
+
 ## v0.8 – 2026-11-30
 ### Neu
 - `src/edgefinder/`: Stationen **Eingang** (Pegelonline, SMARD, Steam) und **Überraschung** (Bruch, Entkopplung, neuer Vorlauf, Überraschungs-Priorisierer), Ereignis-Log `data/events/*.jsonl`, SQLite-Speicher mit Gedächtnis je Station
