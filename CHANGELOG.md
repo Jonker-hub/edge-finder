@@ -2,6 +2,11 @@
 
 Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experiments/2026-11-29-generator-test/raw/out_v4.md`.
 
+## v0.10 – 2026-12-01
+### Neu
+- `docs/09-bauplan.md`: das System 1:1 wie besprochen (Grundsätze G1–G10, Weg eines Funds durch 6 Stationen, Gehirntypen an ihren Stationen, Gedächtnisse, offene Punkte)
+- `viz/fluss/`: neue Darstellung „Wie ein Fund durch den Edge-Finder läuft“ (Strecke + wachsende Fallakte, drei Beispiele) – live unter https://claude.ai/artifact/AHaudRq3TMj5aZ5EnHZ1CC
+
 ## v0.9 – 2026-12-01
 ### Neu
 - `research/runde-2/`: zweite Prüfrunde durch Claude Science (evidenz.csv 458 Zeilen, ki-systeme.csv 24 Systeme, mechanismen.md, empfehlung.md). DOIs gegen CrossRef/arXiv geprüft; 74 bzw. 12 Zeilen tragen noch „[nicht geprüft]“.
