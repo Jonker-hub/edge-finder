@@ -104,6 +104,7 @@ button:disabled{opacity:.4;cursor:default}
 .vtag{display:inline-block;margin-top:14px;font-size:13px;font-weight:800;padding:4px 12px;border-radius:20px;background:#FFD84A;color:#101418}
 .vtag.old{background:var(--card);color:var(--mut)}
 .newl{margin-top:10px;font-size:14px;max-width:80ch}
+.files{margin-top:10px;display:grid;gap:4px;font-size:13px}.files code{font-size:12px;background:var(--card);padding:1px 6px;border-radius:6px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--line)}.dot.ok{background:#1D9E75}.dot.teil{background:#EF9F27}
 .info{margin-top:14px;border:2px solid var(--ink);border-radius:14px;padding:16px;scroll-margin-top:12px}
 .info h3{margin:0;font-size:20px;font-weight:800}
 .info .k{font-size:13px;color:var(--mut);margin-top:2px}
@@ -138,7 +139,7 @@ button:disabled{opacity:.4;cursor:default}
 <h1>Edge-Finder: das ganze System als U-Bahn-Plan</h1>
 <p class="lead">Neue Infos fahren in den Hauptbahnhof Gedächtnis. Dort treffen Dinge aufeinander. Nur Treffer fahren auf der Ringlinie durch die Prüfung und kommen mit dem Ergebnis zurück. <b>Tippe auf jede Haltestelle und jede Linie</b>, um zu sehen, was dort passiert.</p>
 <div class="vtag">Aktuelle Variante · v0.16 · mit Prüfstand aus Runde 3</div>
-<div class="newl"><b>Neu gegenüber v0.15:</b> gelbe <b>A/B</b>-Schilder an drei Stellen. Dort fährt neben unserem Original ein Herausforderer aus Runde 3 mit, bei gleichem Budget; die Treffer entscheiden. Dazu das <b>Messbuch</b>: Es vergleicht die Vorab-Note mit dem späteren Datentest, je Agent und Gehirntyp. Neue Teile tragen im Infofeld den Vermerk „neu“.</div>
+<div class="newl"><b>Neu gegenüber v0.15:</b> gelbe <b>A/B</b>-Schilder an drei Stellen. Dort fährt neben unserem Original ein Herausforderer aus Runde 3 mit, bei gleichem Budget; die Treffer entscheiden. Dazu das <b>Messbuch</b>: Es vergleicht die Vorab-Note mit dem späteren Datentest, je Agent und Gehirntyp. Neue Teile tragen im Infofeld den Vermerk „neu“.<br><b>Gebaut (v0.17):</b> Jede Haltestelle zeigt jetzt ihre Datei im Code. Grün läuft, orange teilweise, grau geplant. Gehirn 1 „Test 1 · Runde 1“ hat seinen Eingang: Es liest wie ein Mensch, der aufwächst, erst Kinderlexikon, später Wikipedia.</div>
 <div class="lgd"><span><i style="border-top:8px solid #378ADD"></i>Zulauf und Ringlinie</span><span><i style="border-top:5px solid #85B7EB"></i>Zubringer</span><span><i style="border-top:2px dashed var(--mut)"></i>Normal-Variante</span><span><i style="border-top:4px dashed #EF9F27"></i>zum Abstellgleis</span><span><i style="border-top:4px dashed #E24B4A"></i>zur Irrtumsliste</span><span><i style="border-top:6px solid #D4537E"></i>Erkundungslinie</span><span><i style="border-top:4px solid #1D9E75"></i>ins Nischen-Archiv</span><span><i style="border-top:2px dotted #888780"></i>Signal-Leitung</span><span><i style="border-top:3px dotted #C99A06"></i>Messleitung</span><span><b style="background:#FFD84A;color:#101418;border-radius:8px;padding:0 6px;font-size:11px">A/B</b>Original gegen Herausforderer</span></div>
 <div class="scroll metro"><svg id="nmetro" width="1120" height="540" viewBox="0 0 1120 540" role="img" aria-label="U-Bahn-Plan Variante v0.16, Haltestellen und Linien antippbar"></svg></div>
 <p class="small swipe">← zum Ansehen seitlich wischen →</p>
@@ -193,7 +194,7 @@ button:disabled{opacity:.4;cursor:default}
 <section class="band hr">
 <h2>Gedächtnisse und Grundsätze</h2>
 <div class="grid" id="mem2"></div>
-<p class="small" style="margin-top:22px">Stand v0.16 · 04.12.2026 · Grundlage docs/09-bauplan.md (v1.4) und research/runde-3 · Diese Seite wird bei jeder Änderung am Bauplan mit aktualisiert. „Annahme“ heißt: noch von Jonah zu bestätigen.</p>
+<p class="small" style="margin-top:22px">Stand v0.17 · 04.12.2026 · Grundlage docs/09-bauplan.md (v1.4) und research/runde-3 · Diese Seite wird bei jeder Änderung am Bauplan mit aktualisiert. „Annahme“ heißt: noch von Jonah zu bestätigen.</p>
 </section>
 
 <script>
@@ -353,9 +354,14 @@ h+=`<g class="hot" data-k="stellwerk" tabindex="0" role="button" aria-label="Ste
 if(N16){h+=`<g class="hot" data-k="messbuch" tabindex="0" role="button" aria-label="Messbuch"><rect x="${MB.x}" y="${MB.y}" width="${MB.w}" height="${MB.h}" rx="9" fill="var(--bg)" stroke="#C99A06" stroke-width="2.5"/><text x="${MB.x+MB.w/2}" y="${MB.y+22}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Messbuch</text></g>`;
 [['ab_takt',516,139],['ab_arb',722,128],['ab_gegen',902,150]].forEach(c=>{h+=`<g class="hot" data-k="${c[0]}" tabindex="0" role="button" aria-label="${INFO[c[0]][0]}"><rect x="${c[1]-4}" y="${c[2]-4}" width="48" height="28" fill="transparent"/><rect x="${c[1]}" y="${c[2]}" width="40" height="20" rx="10" fill="#FFD84A" stroke="#9a6a00" stroke-width="1.5"/><text x="${c[1]+20}" y="${c[2]+14}" text-anchor="middle" font-size="11" font-weight="800" fill="#101418">A/B</text></g>`})}
 sv.innerHTML='<g transform="translate(80,0)">'+h+'</g>';
+const FILES={quellen:[['sources/lexikon.py','Gehirn 1: Klexikon und Wikipedia','ok'],['sources/pegelonline.py · smard.py · steam.py','Gehirn 0: Zahlen','ok']],
+eingang:[['stations/eingang_leben.py','Gehirn 1: liest nach Lebensphase, läuft seit 04.12.','ok'],['stations/eingang.py','Gehirn 0: Zahlen, läuft seit 30.11.','ok']],
+ueberraschung:[['stations/ueberraschung.py','Gehirn 0: Zahlen. Für Gehirn 1 noch nicht gebaut','teil']],
+gedaechtnis:[['stations/gedaechtnis.py','als Nächstes','plan']],arbeitsraum:[['stations/arbeitsraum.py','geplant','plan']],gegen:[['stations/gegenpruefen.py','geplant','plan']],
+daten:[['stations/datentest.py','geplant','plan']],lernen:[['stations/lernen.py','geplant','plan']]};
 let cur='';
 function show(k,scroll){const v=INFO[k];if(!v||k==cur)return;cur=k;sv.querySelectorAll('.hot').forEach(e=>e.classList.toggle('sel',e.dataset.k==k));
-let html=`<h3>${v[0]}</h3><div class="k">${v[1]}${v[4]?' · '+v[4]:''}</div><ul>${v[2].map(x=>`<li>${x}</li>`).join('')}</ul>${v[3].length?`<div class="wer">${v[3].map(x=>`<span>${x}</span>`).join('')}</div>`:''}`;
+let html=`<h3>${v[0]}</h3><div class="k">${v[1]}${v[4]?' · '+v[4]:''}</div><ul>${v[2].map(x=>`<li>${x}</li>`).join('')}</ul>${v[3].length?`<div class="wer">${v[3].map(x=>`<span>${x}</span>`).join('')}</div>`:''}`+(N16&&FILES[k]?`<div class="files">${FILES[k].map(f=>`<div><span class="dot ${f[2]}"></span><code>src/edgefinder/${f[0]}</code> <span class="small">${f[1]}</span></div>`).join('')}</div>`:'');
 if(k=='gedaechtnis')html+=`<div class="tk"><div class="steps" id="${PX}tks"></div><div class="small" style="margin-bottom:6px">Leuchten = Aktivierung · gelber Rand = von der Überraschung markiert</div><div class="mem2" id="${PX}tkm"></div><div style="margin-top:12px;font-size:13px;font-weight:700;color:var(--mut)">Arbeitsraum · 5 Plätze</div><div id="${PX}tkw" style="margin-top:6px"></div><p id="${PX}tkmsg" style="font-size:15px;margin:10px 0 0"></p><div class="bar"><button id="${PX}tknx">Nächster Schritt →</button><button id="${PX}tknt">Neuer Takt ↻</button></div></div>`;
 if(k=='arbeitsraum')html+=`<p style="margin:10px 0 0"><a href="#arbeit" style="color:var(--ink);font-weight:700">Zum Arbeitsraum mit Beispielen ↓</a></p>`;
 const inf=$(PX+'info');inf.innerHTML=html;if(k=='gedaechtnis')takt();
