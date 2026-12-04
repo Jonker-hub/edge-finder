@@ -22,6 +22,7 @@ from .events import EventLog
 from .stations.eingang import Eingang
 from .stations.ueberraschung import Ueberraschung
 from .stations.eingang_leben import EingangLeben
+from .stations.ueberraschung_text import UeberraschungText
 from . import gehirne
 from .store import Store
 
@@ -74,6 +75,10 @@ def cmd_leben(gid: str, n: int | None) -> int:
         print(f"{g.name}: {len(s['gelesen'])} Artikel gelesen · {z['phase']} · Alter {z['alter']:.1f}" + (f" · Fehler: {s['fehler'][0]}" if s["fehler"] else ""))
         for e in s["gelesen"]:
             print(f"  {e['alter']:.1f} J · {e['welt']} · {e['titel']} ({e['weg']})")
+        u = UeberraschungText(store, log).run()
+        print(f"{g.name} · Überraschung: {u['geprueft']} Erlebnisse geprüft, {len(u['markiert'])} markiert")
+        for nr, art, wert, titel in u["markiert"][-5:]:
+            print(f"  [{art}] {titel} ({wert})")
         return 0
     finally:
         store.close()

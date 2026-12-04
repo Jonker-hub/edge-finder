@@ -55,6 +55,19 @@ Jeder Artikel wird ein **Erlebnis** (Lebensalter, Phase, Quelle, Welt, Titel, Te
 
 Befehle: `python3 -m edgefinder gehirne` (Stand) · `python3 -m edgefinder leben -n 10` (sofort weiterlesen).
 
+## Station Überraschung (gebaut, v0.19)
+
+Datei `src/edgefinder/stations/ueberraschung_text.py`. Läuft nach jedem Lesen mit, ohne Internet.
+- **Welt-Tagebuch:** je Welt die Begriffe, die dort schon vorkamen (anfangs leer). Erlebnisse werden in Lebensreihenfolge geprüft: Überraschend ist, was das Gehirn *damals* noch nicht kannte.
+- **Neu:** Anteil der Begriffe, die im ganzen Leben noch nie vorkamen (Kindheit 60 %, später rund 35–40 %; Sprung beim Wechsel ins Wikipedia-Deutsch).
+- **Fremd:** Begriff, der typisch für wenige andere Welten ist, hier aber noch nie vorkam, obwohl hier schon 5+ Artikel gelesen wurden. Allerweltsbegriffe (in mehr als einem Viertel der Welten) zählen nie. Beispiel: „Kolonialismus“ in der Welt Kunst bringt Handel, Güter, Abhängigkeiten aus Börse und Volkswirtschaft mit.
+- **Gewöhnung:** ein schon aufgefallener fremder Begriff zählt beim nächsten Mal halb so viel.
+- **Markiert:** stärkste 20 % im Vergleich zum eigenen bisherigen Leben, keine feste Schwelle. Markiertes geht als Ereignis `ueberraschung → gedaechtnis`.
+- **Begriffe:** großgeschriebene Wörter ab 4 Buchstaben ohne Füllwörter; was auch kleingeschrieben vorkommt (Satzanfang wie „Häufig“), fliegt raus.
+- **Bekannte Schwächen:** Zufallsartikel landen alle in einer Welt „zufall“; abstrakte Allgemeinwörter („Möglichkeiten“, „Lage“) rutschen noch durch; Vornamen werden als Begriffe gezählt.
+
+Erster Lauf auf Gehirn 1 (615 Erlebnisse): 294 mit fremden Begriffen, davon 218 markiert; 34 markiert wegen viel Neuem.
+
 ## Nächste Station
 
-Gedächtnis: Erlebnisse in Stücke mit Merkmalen (Form, Rolle, Akteure, Zeit) zerlegen, Aktivierung nach ACT-R über das Lebensalter.
+Gedächtnis: Erlebnisse in Stücke mit Merkmalen (Form, Rolle, Akteure, Zeit) zerlegen, Aktivierung nach ACT-R über das Lebensalter, Markiertes zählt stärker.

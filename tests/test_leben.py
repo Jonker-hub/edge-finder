@@ -101,5 +101,31 @@ class LebenTest(unittest.TestCase):
         self.assertEqual(len(s["fehler"]), 3)
 
 
+class UeberraschungTest(unittest.TestCase):
+    def test_fremd_und_neu_in_lebensreihenfolge(self):
+        from edgefinder.stations.ueberraschung_text import UeberraschungText, begriffe
+        self.assertNotIn("Häufig", begriffe("Häufig wächst der Baum. Das ist häufig so.", {"häufig"}))
+        with tempfile.TemporaryDirectory() as d:
+            st, lg = Store(Path(d) / "g.db"), EventLog(Path(d) / "ev")
+            def add(welt, text):
+                st.add_erlebnis({"ts": 0, "alter": 6, "phase": "K", "stufe": "kind", "quelle": "q", "welt": welt,
+                                 "titel": welt, "text": text, "weg": "link"})
+            for i in range(6):
+                add("Botanik", f"Die Pflanze braucht Wasser und Licht. Blatt Wurzel Stamm{i}.")
+            for w in ("Börse", "Handel"):
+                add(w, "Der Markt kennt Arbitrage und Preis.")
+            for w in ("Geld", "Kunst", "Musik", "Film", "Sport", "Wetter", "Auto"):
+                add(w, f"Hier gibt es {w}thema und Zeug.")
+            add("Botanik", "Die Pflanze und die Arbitrage am Markt.")
+            r = UeberraschungText(st, lg).run()
+            self.assertEqual(r["geprueft"], 16)
+            last = st.db.execute("SELECT woerter FROM ueberraschungen WHERE art='fremd' ORDER BY nr DESC LIMIT 1").fetchone()[0]
+            self.assertIn("Arbitrage", json.loads(last)["woerter"])
+            first = st.db.execute("SELECT staerke FROM ueberraschungen WHERE art='neu' ORDER BY nr LIMIT 1").fetchone()[0]
+            self.assertEqual(first, 1.0)  # das allererste Erlebnis ist komplett neu
+            self.assertEqual(UeberraschungText(st, lg).run()["geprueft"], 0)  # nichts doppelt
+            st.close()
+
+
 if __name__ == "__main__":
     unittest.main()

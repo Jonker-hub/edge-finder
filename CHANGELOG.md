@@ -3,6 +3,10 @@
 Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experiments/2026-11-29-generator-test/raw/out_v4.md`.
 
 
+
+## v0.19 – 2026-12-05
+- Station Überraschung für Texte (stations/ueberraschung_text.py): Welt-Tagebuch, Arten „neu“ und „fremd“, Gewöhnung, Markierung relativ zum eigenen Leben. Läuft nach jedem Lesen.
+- U-Bahn-Plan: Überraschung für Gehirn 1 und 2 grün.
 ## v0.18 – 2026-12-04
 - Gehirn 2 „Test 1 · Runde 2“: gleicher Lebenslauf, eigene Zufälle.
 - Jedes Gehirn liest in einem eigenen Prozess, gleichzeitig.
