@@ -1,6 +1,6 @@
-# Bauplan v1.1 – das System, wie wir es besprochen haben
+# Bauplan v1.2 – das System, wie wir es besprochen haben
 
-Stand: 04.12.2026 (v1.1: Arbeitsraum, Zusammenfinden, Sicherungen) · Zusammenführung aus dem gesamten Gespräch (29.11.–01.12.) und docs/01–08.
+Stand: 04.12.2026 (v1.2: Gedächtnis als Mitte, Takt-Algorithmus) · Zusammenführung aus dem gesamten Gespräch (29.11.–01.12.) und docs/01–08.
 Status je Teil: **gebaut** · **geplant** · *(Annahme: noch von Jonah zu bestätigen)*
 
 ## Grundsätze
@@ -68,7 +68,7 @@ Kein Rohr, durch das ein einzelner Gedanke läuft, sondern ein Raum, in dem **ne
 4. **Abbilden:** Die KI legt die beiden Gedanken nebeneinander und benennt frei, was einander entspricht und wo es bricht. Keine feste Tabelle mit vorgegebenen Rollen (zu eng für die breite Suche).
 5. **Übertragen:** Was in der einen Welt bekannt ist, wird für die andere vorhergesagt. Ergebnis: ein **verschmolzener Gedanke**, der in keiner der beiden Welten stand.
 
-**Vier Arten der Überlappung** (ohne gemeinsame Wörter): Form (Kurvenverlauf, auch aus Bildern) · Rolle (z. B. knappes Gut, Engpass, Vorrat) · Akteure (wer handelt wie) · Zeit (gleichzeitig oder immer nacheinander). Jedes Stück bekommt einen Steckbrief über diese Ebenen; verglichen werden Steckbriefe.
+**Vier Arten der Überlappung** (ohne gemeinsame Wörter): Form (Kurvenverlauf, auch aus Bildern) · Rolle (z. B. knappes Gut, Engpass, Vorrat) · Akteure (wer handelt wie) · Zeit (gleichzeitig oder immer nacheinander). Jedes Stück bekommt einen Merkmale über diese Ebenen; verglichen werden Merkmalee.
 
 **Wer arbeitet hier:**
 - **Springer · Gehirntyp ADHS:** viele Verbindungen, gezielt und mit Zufallspartnern aus fremden Branchen (E9).
@@ -110,6 +110,20 @@ Kein Rohr, durch das ein einzelner Gedanke läuft, sondern ein Raum, in dem **ne
 - **Rückmeldung** an Erinnerung.
 - **Status:** geplant.
 
+
+## Der Takt: wie Dinge im Gedächtnis aufeinanderprallen (v1.2)
+
+Nicht ein Gedanke wird abgearbeitet, sondern im Gedächtnis treffen ständig Dinge aufeinander. Nur Treffer gehen danach durch die Prüfung (Ringlinie).
+
+1. **Anschalten:** Jedes Stück hat eine Aktivierung nach ACT-R (frisch, oft gesehen, überraschend = stärker; Überraschung zählt wie 2–3 Spuren) plus Rauschen bei jedem Takt. Was die Station Überraschung markiert hat, leuchtet stärker.
+2. **Anker ziehen:** gewichtet zufällig, Markiertes doppelt gewichtet (Startwert).
+3. **Partner holen** (Arbeitsraum, 5 Plätze): 2 über ein gleiches Merkmal (Teil weckt Ganzes), 1 aus der Biografie des Agenten (fremder Wissenskreis), 1 reiner Zufallsgast.
+4. **Alle gegen alle:** jedes Stück mit jedem, nicht nur mit dem Anker. Nur Paare aus zwei verschiedenen Welten zählen.
+5. **Ergebnis:** ab 3 gemeinsamen Merkmalen Treffpunkt → Ringlinie (Abbilden, Übertragen, Gegenprüfen, Datentest, Lernen); bei 2 → Abstellgleis, leicht markiert; sonst nichts (Normalfall).
+6. **Nachwirkung:** benutzte Stücke leuchten danach schwächer (Gewöhnung); Treffer lassen ihre Nachbarn stärker leuchten (in der Nähe weitersuchen).
+- Nachts: mehr Takte, mehr Rauschen, Anker öfter aus dem Abstellgleis und aus offenen Fragen.
+- Alle Zahlen sind Startwerte; Varianten laufen parallel, die Treffer entscheiden (G7).
+
 ## Quer durch alle Stationen
 
 - **Normal · Gehirntyp neurotypisch:** macht jeden Schritt parallel mit, als Vergleich. *(Annahme)*
@@ -121,5 +135,5 @@ Kein Rohr, durch das ein einzelner Gedanke läuft, sondern ein Raum, in dem **ne
 - Bildgedächtnis: Charts als Bild merken oder als grobe Form? Vorschlag: erst Form, Bild später als Vergleich.
 - Rollen der Gehirntypen bestätigen (vor allem Querdenker und Normal).
 - Anzahl Inseln und Größe des Erkundungsbudgets (O5).
-- Darstellung: viz/fluss, oben U-Bahn-Plan des ganzen Systems, darunter der Arbeitsraum (v0.13).
+- Darstellung: viz/fluss, oben U-Bahn-Plan mit Gedächtnis als Hauptbahnhof und Ringlinie, alles antippbar, Takt als Innenansicht (v0.14).
 - Startwerte: Größe des Arbeitsraums (5), Schwelle für einen Treffpunkt (3 Überlappungen), Abbruchregel (2 Zusatzannahmen).

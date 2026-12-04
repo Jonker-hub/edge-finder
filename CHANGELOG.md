@@ -2,6 +2,10 @@
 
 Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experiments/2026-11-29-generator-test/raw/out_v4.md`.
 
+## v0.14 – 2026-12-04
+- Bauplan v1.2: Takt-Algorithmus (Gedächtnis als Mitte, Anker, Partner über Merkmal/Biografie/Zufall, alle gegen alle, Nachwirkung); „Steckbrief“ heißt jetzt „Merkmale“
+- viz/fluss: Gedächtnis als Hauptbahnhof, Ringlinie für Treffer, jede Haltestelle und Linie antippbar mit Kurzbeschreibung, Takt als Innenansicht im Gedächtnis
+
 ## v0.13 – 2026-12-04
 - viz/fluss: U-Bahn-Plan im Stil des ersten Entwurfs (waagrechte Hauptlinie, Zubringer aus den Plattformen, Gedächtnis-Depot, Abstellgleis, Irrtumsliste, Rückmeldung, Normal-Variante, fahrende Züge mit wechselnder Fracht); Gehirntypen einzeln an ihren Haltestellen; Detailliste aufklappbar
 

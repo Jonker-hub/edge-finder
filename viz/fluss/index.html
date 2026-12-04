@@ -101,12 +101,31 @@ button:disabled{opacity:.4;cursor:default}
 .lgd{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;margin-top:12px}
 .lgd span{display:inline-flex;align-items:center;gap:6px}
 .lgd i{display:inline-block;width:22px;height:0}
+.info{margin-top:14px;border:2px solid var(--ink);border-radius:14px;padding:16px;scroll-margin-top:12px}
+.info h3{margin:0;font-size:20px;font-weight:800}
+.info .k{font-size:13px;color:var(--mut);margin-top:2px}
+.info ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.info li{margin-bottom:4px}
+.info .wer{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.info .wer span{font-size:13px;padding:2px 10px;border-radius:20px;background:var(--ink);color:var(--bg)}
+.hot{cursor:pointer}
+.hot:focus{outline:none}
+.sel{filter:drop-shadow(0 0 5px #FFD84A) drop-shadow(0 0 2px #FFD84A)}
+.tk{margin-top:14px;background:var(--card);border-radius:12px;padding:12px}
+.tk .mem2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.tk .pc{font-size:13px;padding:6px 8px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.tk .pc.mk{border:2px solid #EF9F27}
+.tk .steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tk .steps span{font-size:12px;padding:3px 9px;border-radius:12px;border:1px solid var(--line);color:var(--mut)}
+.tk .steps span.on{background:#FFD84A;border-color:#FFD84A;color:#101418;font-weight:700}
+.tk .slot{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:4px}
+.tk .how{flex:none;font-size:12px;padding:2px 8px;border-radius:10px;color:#fff}
 .scroll{overflow-x:auto}
 .metro{margin-top:12px;border-radius:16px;background:var(--card);padding:8px 0}
 .metro svg{display:block}
 .swipe{display:none}
 .det{margin-top:14px}.det summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-@media(max-width:1150px){.swipe{display:block}}
+@media(max-width:1200px){.swipe{display:block}}
 @media(max-width:600px){.it,.mem{font-size:13px;padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -114,15 +133,14 @@ button:disabled{opacity:.4;cursor:default}
 <body>
 <section class="band">
 <h1>Edge-Finder: das ganze System als U-Bahn-Plan</h1>
-<p class="lead">Die Hauptlinie führt von den Quellen bis zum Lernen. Über jedem Abschnitt steht, was der Fund dort mit sich trägt. Unter jeder Haltestelle steht, wer dort arbeitet. Die Züge zeigen drei Fahrten: einen Treffer, einen geparkten Gedanken und einen verworfenen.</p>
-<div class="lgd"><span><i style="border-top:8px solid #378ADD"></i>Hauptlinie</span><span><i style="border-top:5px solid #85B7EB"></i>Zubringer aus den Quellen</span><span><i style="border-top:2px dashed var(--mut)"></i>Normal-Variante fährt mit</span><span><i style="border-top:5px solid #5DCAA5"></i>Gedächtnis</span><span><i style="border-top:4px dashed #EF9F27"></i>Abstellgleis</span><span><i style="border-top:4px dashed #E24B4A"></i>Irrtumsliste</span><span><i style="border-top:3px dashed #7F77DD"></i>Rückmeldung</span></div>
-<div class="bar"><button id="mplay" aria-pressed="true">❚❚ Pause</button><span class="small" id="trip"></span></div>
-<div class="scroll metro"><svg id="metro" width="1120" height="500" viewBox="0 0 1120 500" role="img" aria-label="U-Bahn-Plan des Edge-Finders"></svg></div>
+<p class="lead">Neue Infos fahren in den Hauptbahnhof Gedächtnis. Dort treffen Dinge aufeinander. Nur Treffer fahren auf der Ringlinie durch die Prüfung und kommen mit dem Ergebnis zurück. <b>Tippe auf jede Haltestelle und jede Linie</b>, um zu sehen, was dort passiert. Das Gedächtnis zeigt dann einen Takt von innen.</p>
+<div class="lgd"><span><i style="border-top:8px solid #378ADD"></i>Zulauf und Ringlinie</span><span><i style="border-top:5px solid #85B7EB"></i>Zubringer</span><span><i style="border-top:2px dashed var(--mut)"></i>Normal-Variante</span><span><i style="border-top:4px dashed #EF9F27"></i>zum Abstellgleis</span><span><i style="border-top:4px dashed #E24B4A"></i>zur Irrtumsliste</span></div>
+<div class="scroll metro"><svg id="metro" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-label="U-Bahn-Plan des Edge-Finders, Haltestellen und Linien antippbar"></svg></div>
 <p class="small swipe">← zum Ansehen seitlich wischen →</p>
-<details class="det"><summary>Haltestellen im Detail</summary><div class="lp" id="lp"><div id="rows"></div></div></details>
+<div class="info" id="info" aria-live="polite"></div>
 </section>
 
-<section class="band hr">
+<section class="band hr" id="arbeit">
 <h2>Im Arbeitsraum: wo sich Gedanken treffen</h2>
 <p class="lead">Kreativität entsteht, wo sich mindestens zwei Gedanken treffen. Im Arbeitsraum liegen neue Infos und das Wissen des Agenten gleichzeitig nebeneinander. Fäden zeigen, wo sie sich überlappen. Erst wenn sich genug Fäden sammeln, wird daraus ein neuer Gedanke, und der muss dann gegen Gegenthesen bestehen.</p>
 <div class="bar" id="sc" role="group" aria-label="Beispiel wählen"></div>
@@ -156,7 +174,7 @@ button:disabled{opacity:.4;cursor:default}
 <section class="band hr">
 <h2>Gedächtnisse und Grundsätze</h2>
 <div class="grid" id="mem2"></div>
-<p class="small" style="margin-top:22px">Stand v0.13 · 04.12.2026 · Grundlage docs/09-bauplan.md (v1.1) · Diese Seite wird bei jeder Änderung am Bauplan mit aktualisiert. „Annahme“ heißt: noch von Jonah zu bestätigen.</p>
+<p class="small" style="margin-top:22px">Stand v0.14 · 04.12.2026 · Grundlage docs/09-bauplan.md (v1.1) · Diese Seite wird bei jeder Änderung am Bauplan mit aktualisiert. „Annahme“ heißt: noch von Jonah zu bestätigen.</p>
 </section>
 
 <script>
@@ -227,55 +245,113 @@ $('mem2').innerHTML=ME.map(m=>`<div class="card"><b>${m[0]}</b><p>${m[1]}</p></d
 $('stg').innerHTML=STG.map((s,i)=>`<span class="stg" id="g${i}">${i+1} ${s}</span>`).join('');
 $('mems').innerHTML=MEM.map((m,i)=>`<div class="mem" id="m${i}">${esc(m.t)}<span class="tg">${m.w}</span></div>`).join('');
 
-const LP=[
-{n:'Quellen',v:'',src:['Reddit','Discord','YouTube','Google','Foren','Fan-Seiten','Patchnotes','Marktplätze','Pegelonline','SMARD'],fr:'Rohes: Beiträge, Zahlen, Bilder',st:'teils gebaut'},
-{n:'1 Eingang',v:'Thalamus',w:[['ADS · Streuner',1],['Sammler'],['Kartograf']],p:'Liest breit und nebenbei mit. Ordnet jedem Stück Quelle, Welt und Zeit zu.',fr:'Rohstück mit Quelle, Welt, Zeit',st:'teils gebaut'},
-{n:'2 Überraschung',v:'Salienznetz',w:[['Detektoren']],p:'Vergleicht mit dem Welt-Tagebuch: Was hätte ich hier nicht erwartet?',fr:'+ was daran überrascht und wie stark',br:[['','Unauffällig → Archiv. Nichts wird weggeworfen.']],st:'teils gebaut'},
-{n:'3 Erinnerung',v:'Hippocampus',w:[['Asperger · Spezialist',1]],p:'Baut den Steckbrief (Form, Rolle, Akteure, Zeit) und holt passende Erinnerungen herein, sobald ein Merkmal übereinstimmt.',fr:'+ Steckbrief und passende Erinnerungen',br:[['dep','Depot: Welt-Tagebücher · Systemkarten · Skizzen · Episoden']],st:'geplant'},
-{n:'4 Arbeitsraum',v:'Ruhenetz · Umsteigen',big:1,w:[['1. ADHS · Springer',1],['2. Mildes Asperger · Querdenker',1]],p:'Neue Infos und Wissen gleichzeitig. Fäden sammeln sich zum Treffpunkt, dann Abbilden und Übertragen. Erst springt der Springer, danach wählt der Querdenker.',fr:'= verschmolzener Gedanke, mit Entsprechungen und Brüchen',br:[['mid','Zu wenig Fäden → Abstellgleis: geparkte Ahnungen'],['back','Nachts: Mischphase holt Geparktes und Altes zurück in den Arbeitsraum']],st:'geplant'},
-{n:'5 Gegenprüfen',v:'Kontrollnetz',w:[['Gegenanwalt'],['blinder Richter']],p:'Gegenthesen nach Thiel, Gegenbeweise zuerst, Fangpaare, Abbruchregel. Urteil grob: passt, geparkt oder verworfen.',fr:'+ Gegenthesen und Urteil',br:[['no','Passt nicht → Irrtumsliste, kein zweiter Versuch']],st:'geplant'},
-{n:'6 Datentest',v:'Kontrollnetz',w:[['Prüfer']],p:'Erst jetzt wählt die Vermutung Daten, Takt und Versatz. Versiegelt, gegen Zufallsvermutungen getestet.',fr:'+ Ergebnis aus echten Daten',br:[['no','Durchgefallen → Irrtumsliste, mit „wo die Kette bricht“']],st:'spezifiziert'},
-{n:'7 Lernen',v:'Dopamin',w:[['Rückmeldung']],p:'Wer hatte Treffer? Mehr Zeit für gute Varianten, Regeln aus Irrtümern, in der Nähe weitersuchen.',fr:'= Lehre für das ganze System',br:[['back','↺ Rückmeldung an 3 Erinnerung']],st:'geplant'}];
-$('rows').innerHTML=LP.map((r,i)=>`<div class="row${r.big?' big':''}" id="r${i}" tabindex="0" role="button" aria-label="Haltestelle ${r.n}"><div class="rc0"><span class="dt"></span></div><div class="bd"><h3>${r.n}${r.v?` <span class="v">${r.v}</span>`:''}<span class="st">${r.st}</span></h3>${r.w?`<div class="wer">${r.w.map(w=>`<span${w[1]?' class="bt"':''}>${w[0]}</span>`).join('')}</div>`:''}${r.src?`<div class="src">${r.src.map(x=>`<span>${x}</span>`).join('')}</div>`:''}${r.p?`<p>${r.p}</p>`:''}<div class="fr"><b>Fracht:</b> ${r.fr}</div>${(r.br||[]).map(b=>`<div class="br ${b[0]}">${b[1]}</div>`).join('')}</div></div>`).join('');
-
 {
-const sv=$('metro'),NS='http://www.w3.org/2000/svg';
-const X={ein:170,ueb:300,eri:440,arb:590,geg:740,dat:870,ler:1010},Y=260;
-const ST=[['ein','1 Eingang','Thalamus',[['ADS · Streuner','#F0997B']]],['ueb','2 Überraschung','Salienznetz',[['Detektoren','']]],['eri','3 Erinnerung','Hippocampus',[['Asperger · Spezialist','#5DCAA5']]],['arb','4 Arbeitsraum','Ruhenetz · Umsteigen',[['1 ADHS · Springer','#AFA9EC'],['2 mild. Asperger','#7F77DD']]],['geg','5 Gegenprüfen','Kontrollnetz',[['Gegenthesen, Richter','']]],['dat','6 Datentest','Kontrollnetz',[['Prüfer','']]],['ler','7 Lernen','Dopamin',[['Rückmeldung','']]]];
-const SEG=[[235,['Rohstück:','Quelle, Welt, Zeit']],[370,['+ was überrascht','und wie stark']],[500,['+ Steckbrief,','Erinnerungen']],[665,['verschmolzener','Gedanke']],[805,['+ Gegenthesen,','Urteil']],[940,['+ Ergebnis','aus Daten']]];
-const SRC=['Reddit','Discord','YouTube','Google','Foren','Marktplätze','Messwerte'];const SY=[45,80,115,150,185,220,252];
-const feed=y=>`M30 ${y} H95 C140 ${y} 170 ${(y+Y)/2} 170 ${Y}`;
+const sv=$('metro');
+const E=[170,245],U=[300,245],HUB={x:380,y:150,w:180,h:190},A=[690,110],G=[870,185],D=[870,335],L=[690,445],P={x:600,y:208,w:120,h:34},R={x:730,y:268,w:120,h:34};
+const SRC=['Reddit','Discord','YouTube','Google','Foren','Marktplätze','Messwerte'],SY=[50,80,110,140,170,200,230];
+const feed=y=>`M30 ${y} H80 C130 ${y} 150 ${(y+245)/2} 170 245`;
+const PATH={
+l_zulauf:`M170 245 H380`,
+l_ring:`M560 170 C620 170 640 110 690 110 C780 110 870 130 870 185 L870 335 C870 400 790 445 690 445 C560 445 470 430 470 340`,
+l_normal:`M170 263 H380 M560 156 C624 156 646 90 690 90 C796 90 892 116 892 185 L892 335 C892 414 800 467 690 467 C548 467 452 446 452 340`,
+l_orange:`M690 126 V208 M600 225 H560 M870 185 C820 190 760 225 720 225`,
+l_red:`M870 195 C870 245 862 285 850 285 M870 335 C870 305 862 290 850 290 M730 285 H560`};
+const INFO={
+quellen:['Quellen','Zubringer',['Plattformen, auf denen Menschen schreiben und handeln: Reddit, Discord, YouTube, Google, Foren, Marktplätze, offene Messwerte.','Jede Plattform ist eine eigene Welt mit eigenem Welt-Tagebuch.','Gebaut sind bisher Pegelonline, SMARD und Steam.'],[],'teils gebaut'],
+eingang:['1 Eingang','Haltestelle · Vorbild Thalamus',['Nimmt alles auf, ohne gezielt zu suchen. Der Streuner liest breit und nebenbei mit.','Jedes Stück bekommt Quelle, Welt und Zeit.','Der Kartograf merkt sich, welche Welten es gibt, und schlägt neue Quellen vor.'],['ADS · Streuner','Sammler','Kartograf'],'teils gebaut'],
+ueberraschung:['2 Überraschung','Haltestelle · Vorbild Salienznetz',['Fragt bei jedem Stück: Was hätte ich in dieser Welt nicht erwartet? Gemessen am Welt-Tagebuch.','Zahlen: Bruch, Entkopplung, neuer Vorlauf. Texte: neue Begriffe, Häufung, eine Sache bekommt eine neue Rolle.','Was überrascht, kommt markiert ins Gedächtnis und leuchtet dort stärker. Alles andere kommt unmarkiert hinein, nichts wird weggeworfen.'],['Detektoren'],'teils gebaut'],
+gedaechtnis:['Gedächtnis','Hauptbahnhof · Vorbild Hippocampus',['Hier liegt alles: Welt-Tagebücher, Systemkarten, Skizzen, Episoden, geparkte Ahnungen, Irrtumsliste.','Jedes Stück hat vier Merkmale: Form, Rolle, Akteure, Zeit. Darüber finden sich Partner, auch ohne gleiche Wörter.','Jedes Stück hat eine Aktivierung: frisch, oft gesehen und überraschend leuchtet stärker (wie im Gedächtnismodell ACT-R), plus etwas Zufall.','Ein Takt zieht Anker und Partner in den Arbeitsraum. Unten kannst du einen Takt durchspielen. Nachts laufen mehr Takte mit mehr Zufall.'],['Asperger · Spezialist (baut Systemkarten)'],'geplant'],
+arbeitsraum:['4 Arbeitsraum','Umsteigebahnhof · Vorbild Ruhenetz',['Nur 5 Plätze. Der Takt füllt sie: ein Anker, 2 Partner über ein gleiches Merkmal, 1 aus der Biografie des Agenten, 1 Zufallsgast.','Alle werden mit allen verglichen. Ab 3 gemeinsamen Merkmalen ist es ein Treffpunkt, bei 2 geht es aufs Abstellgleis.','Treffer werden abgebildet und übertragen. Heraus kommt ein verschmolzener Gedanke, der in keiner der beiden Welten stand.','Erst springt der Springer (viele Verbindungen), danach wählt der Querdenker die ungewöhnlichste, die noch trägt. Weiter unten auf der Seite ausführlich.'],['1 ADHS · Springer','2 Mildes Asperger · Querdenker'],'geplant'],
+gegen:['5 Gegenprüfen','Haltestelle · Vorbild Kontrollnetz',['Gegenthesen wie bei Peter Thiel: Schlagen sie wirklich an?','Gegenbeweise zuerst, Ankläger, Verteidiger und blinder Richter, untergemischte Fangpaare, Abbruchregel vorher.','Urteil grob: passt → weiter · teilweise → Abstellgleis · passt nicht → Irrtumsliste.'],['Gegenanwalt','blinder Richter'],'geplant'],
+daten:['6 Datentest','Haltestelle · Vorbild Kontrollnetz',['Erst jetzt wählt die Vermutung Daten, Takt und Zeitversatz.','Änderungen statt Stände, ein versiegelter Datenteil, Korrektur für viele Versuche, Vergleich gegen Zufallsvermutungen.','Danach eine echte Vorhersage festschreiben und abwarten.'],['Prüfer'],'spezifiziert'],
+lernen:['7 Lernen','Haltestelle · Vorbild Dopamin',['Wer hatte Treffer: welche Variante, welcher Gehirntyp, welche Biografie? Die bekommen mehr Zeit.','Aus der Irrtumsliste werden Regeln.','Ein Treffer lässt seine Nachbarn im Gedächtnis stärker leuchten: in der Nähe weitersuchen.','Fährt mit dem Ergebnis zurück ins Gedächtnis.'],['Rückmeldung'],'geplant'],
+abstell:['Abstellgleis','Depot im Gedächtnis',['Gedanken mit zu wenig Fäden oder dem Urteil „teilweise“.','Sie bleiben leicht markiert im Gedächtnis und kommen zurück, wenn eine neue Info die Lücke füllt. Nachts öfter.','Lieber parken als zurechtbiegen.'],[],'geplant'],
+irrtum:['Irrtumsliste','Depot im Gedächtnis',['Was nicht passte und warum, z. B. „gemeinsame Ursache, kein eigener Zusammenhang“.','Dasselbe Paar wird nicht nochmal versucht.','Lernen macht aus vielen Einträgen Regeln.'],[],'geplant'],
+l_zulauf:['Zulauf','Linie',['Neue Stücke fahren vom Eingang über die Überraschung ins Gedächtnis, markiert oder unmarkiert.'],[],''],
+l_ring:['Ringlinie','Linie',['Nur Treffer fahren aus dem Gedächtnis los: Arbeitsraum, Gegenprüfen, Datentest, Lernen.','Am Ende kommen sie mit dem Ergebnis zurück ins Gedächtnis. Daraus lernt der nächste Takt.'],[],''],
+l_normal:['Normal-Variante','Linie',['Fährt jeden Abschnitt parallel mit, aber ohne Gehirntypen.','Nur so lässt sich sehen, ob Streuner, Spezialist, Springer und Querdenker wirklich etwas bringen.'],[],'Annahme'],
+l_orange:['Linie zum Abstellgleis','Linie',['Vom Arbeitsraum, wenn es zu wenig Fäden sind, und vom Gegenprüfen beim Urteil „teilweise“.','Vom Abstellgleis geht es zurück ins Gedächtnis, leicht markiert.'],[],''],
+l_red:['Linie zur Irrtumsliste','Linie',['Vom Gegenprüfen, wenn eine Gegenthese voll anschlägt, und vom Datentest, wenn die Daten nichts zeigen.','Die Irrtumsliste liegt im Gedächtnis, deshalb führt die Linie dorthin zurück.'],[],'']};
 let h='';
-h+=`<path d="M${X.ler} ${Y} V40 H520 Q505 40 505 62" fill="none" stroke="#7F77DD" stroke-width="3" stroke-dasharray="7 5"/><text x="760" y="32" text-anchor="middle" font-size="12" fill="var(--ink)">Rückmeldung: was hat getroffen?</text>`;
-h+=`<path d="M${X.eri} ${Y} V114" stroke="#5DCAA5" stroke-width="6"/><path d="M515 88 C580 88 ${X.arb} 150 ${X.arb} ${Y-8}" fill="none" stroke="#5DCAA5" stroke-width="5"/>`;
-h+=`<rect x="365" y="62" width="150" height="52" rx="10" fill="var(--bg)" stroke="#1D9E75" stroke-width="2"/><text x="440" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Gedächtnis</text><text x="440" y="101" text-anchor="middle" font-size="11" fill="var(--mut)">Tagebücher, Karten, Skizzen</text>`;
-SRC.forEach((n,i)=>{h+=`<path id="f${i}" d="${feed(SY[i])}" fill="none" stroke="#85B7EB" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="${SY[i]}" r="4" fill="var(--bg)" stroke="#378ADD" stroke-width="2"/><text x="40" y="${SY[i]-6}" font-size="12" fill="var(--ink)">${n}</text>`});
-h+=`<path d="M370 ${Y} V438" stroke="#B4B2A9" stroke-width="4" stroke-dasharray="6 5"/><rect x="315" y="438" width="110" height="40" rx="8" fill="var(--bg)" stroke="#B4B2A9" stroke-width="2"/><text x="370" y="456" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Archiv</text><text x="370" y="471" text-anchor="middle" font-size="11" fill="var(--mut)">unauffällig, bleibt</text>`;
-h+=`<path d="M665 ${Y} V438" stroke="#EF9F27" stroke-width="4" stroke-dasharray="6 5"/><rect x="605" y="438" width="120" height="40" rx="8" fill="var(--bg)" stroke="#EF9F27" stroke-width="2"/><text x="665" y="456" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Abstellgleis</text><text x="665" y="471" text-anchor="middle" font-size="11" fill="var(--mut)">nachts zurück ↺</text>`;
-h+=`<path d="M805 ${Y} V438" stroke="#E24B4A" stroke-width="4" stroke-dasharray="6 5"/><path d="M940 ${Y} C940 400 900 458 862 458" fill="none" stroke="#E24B4A" stroke-width="4" stroke-dasharray="6 5"/><rect x="745" y="438" width="120" height="40" rx="8" fill="var(--bg)" stroke="#E24B4A" stroke-width="2"/><text x="805" y="456" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Irrtumsliste</text><text x="805" y="471" text-anchor="middle" font-size="11" fill="var(--mut)">kein 2. Versuch</text>`;
-h+=`<path d="M${X.ein} ${Y+18} H${X.ler}" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/><text x="${X.ler+12}" y="${Y+22}" font-size="11" fill="var(--mut)">Normal-</text><text x="${X.ler+12}" y="${Y+35}" font-size="11" fill="var(--mut)">Variante</text>`;
-h+=`<path id="main" d="M${X.ein} ${Y} H${X.ler}" stroke="#378ADD" stroke-width="10" stroke-linecap="round"/>`;
-SEG.forEach(s=>{h+=`<text x="${s[0]}" y="${Y-30}" text-anchor="middle" font-size="12" fill="var(--ink)">${s[1][0]}</text><text x="${s[0]}" y="${Y-15}" text-anchor="middle" font-size="12" fill="var(--ink)">${s[1][1]}</text>`});
-ST.forEach(([k,n,v,w])=>{const x=X[k];
-h+=k=='arb'?`<rect x="${x-22}" y="${Y-16}" width="44" height="32" rx="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`:`<circle cx="${x}" cy="${Y}" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`;
-h+=`<text x="${x}" y="${Y+56}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">${n}</text><text x="${x}" y="${Y+72}" text-anchor="middle" font-size="11" fill="var(--mut)">${v}</text>`;
-w.forEach((c,j)=>{const tw=c[0].length*6.6+18;h+=`<rect x="${x-tw/2}" y="${Y+82+j*24}" width="${tw}" height="20" rx="10" fill="${c[1]||'var(--bg)'}" stroke="${c[1]||'var(--line)'}"/><text x="${x}" y="${Y+96+j*24}" text-anchor="middle" font-size="11.5" font-weight="${c[1]?700:400}" fill="${c[1]?'#101418':'var(--ink)'}">${c[0]}</text>`})});
-const R=[
-{d:`M30 80 H95 C140 80 170 170 170 ${Y} H${X.ler}`,t:'Fahrt 1: Roblox × Sneaker, ein Treffer bis zum Lernen'},
-{d:`M30 150 H95 C140 150 170 205 170 ${Y} H665 V438`,t:'Fahrt 2: zu wenig Fäden, aufs Abstellgleis'},
-{d:`M30 220 H95 C140 220 170 240 170 ${Y} H805 V438`,t:'Fahrt 3: Gegenthese schlägt an, in die Irrtumsliste'}];
-R.forEach((r,i)=>{h+=`<path id="rt${i}" d="${r.d}" fill="none" stroke="none"/>`});
-SY.forEach((y,i)=>{if(i%2)h+=`<circle r="3.5" fill="#185FA5"><animateMotion dur="${2.6+i*.3}s" repeatCount="indefinite"><mpath href="#f${i}"/></animateMotion></circle>`});
-h+=`<g id="train"><rect id="tlab" y="-36" height="22" rx="11" fill="#FFD84A" stroke="#101418"/><text id="ttx" y="-21" text-anchor="middle" font-size="12" font-weight="700" fill="#101418"></text><rect x="-13" y="-7" width="26" height="14" rx="4" fill="#0C447C" stroke="#fff" stroke-width="1.5"/></g>`;
-sv.innerHTML=h;
-const cargo=(x,y,i)=>y>Y+12?(i==1?'geparkt: zu wenig Fäden':'verworfen: Gegenthese'):x<X.ein-2?'Rohes aus der Quelle':x<X.ueb?'Rohstück':x<X.eri?'+ überrascht':x<X.arb?'+ Steckbrief':x<X.geg?'verschmolzener Gedanke':x<X.dat?'+ Gegenthesen':x<X.ler-2?'+ Datenergebnis':'= Lehre';
-let ri=0,t=0,run=true,last=performance.now();const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const tr=document.getElementById('train'),tl=document.getElementById('tlab'),tx=document.getElementById('ttx');
-function place(){const p=document.getElementById('rt'+ri),L=p.getTotalLength(),pt=p.getPointAtLength(Math.min(1,t)*L);tr.setAttribute('transform',`translate(${pt.x} ${pt.y})`);const c=cargo(pt.x,pt.y,ri);if(tx.textContent!=c){tx.textContent=c;const w=c.length*7+20;tl.setAttribute('x',-w/2);tl.setAttribute('width',w)}$('trip').textContent=R[ri].t}
-function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(run){t+=dt/11;if(t>1.15){t=0;ri=(ri+1)%R.length}}place();requestAnimationFrame(loop)}
-$('mplay').onclick=()=>{run=!run;$('mplay').textContent=run?'❚❚ Pause':'▶ Abspielen';$('mplay').setAttribute('aria-pressed',run)};
-if(red){run=false;t=.62;$('mplay').textContent='▶ Abspielen';$('mplay').setAttribute('aria-pressed','false')}
-requestAnimationFrame(loop);
+const hit=(k,d)=>`<path class="hot" data-k="${k}" tabindex="0" role="button" aria-label="${INFO[k][0]}" d="${d}" fill="none" stroke="transparent" stroke-width="20"/>`;
+SRC.forEach((n,i)=>{h+=`<g class="hot" data-k="quellen" tabindex="0" role="button" aria-label="Quelle ${n}"><path d="${feed(SY[i])}" fill="none" stroke="#85B7EB" stroke-width="5" stroke-linecap="round"/><path d="${feed(SY[i])}" fill="none" stroke="transparent" stroke-width="16"/><circle cx="30" cy="${SY[i]}" r="6" fill="var(--bg)" stroke="#378ADD" stroke-width="2.5"/><text x="20" y="${SY[i]+4}" text-anchor="end" font-size="12" fill="var(--ink)">${n}</text></g>`});
+h+=`<g data-k="l_normal" class="hot"><path d="${PATH.l_normal}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5" opacity=".8"/>${hit('l_normal',PATH.l_normal).replace('class="hot" ','')}</g>`;
+h+=`<g data-k="l_orange" class="hot"><path d="${PATH.l_orange}" fill="none" stroke="#EF9F27" stroke-width="4" stroke-dasharray="7 5"/>${hit('l_orange',PATH.l_orange).replace('class="hot" ','')}</g>`;
+h+=`<g data-k="l_red" class="hot"><path d="${PATH.l_red}" fill="none" stroke="#E24B4A" stroke-width="4" stroke-dasharray="7 5"/>${hit('l_red',PATH.l_red).replace('class="hot" ','')}</g>`;
+h+=`<g data-k="l_zulauf" class="hot"><path d="${PATH.l_zulauf}" stroke="#378ADD" stroke-width="10"/>${hit('l_zulauf',PATH.l_zulauf).replace('class="hot" ','')}</g>`;
+h+=`<g data-k="l_ring" class="hot"><path d="${PATH.l_ring}" fill="none" stroke="#378ADD" stroke-width="10" stroke-linecap="round"/>${hit('l_ring',PATH.l_ring).replace('class="hot" ','')}</g>`;
+const node=(k,x,y,lab,lx,ly,anc,chips)=>{let g=`<g class="hot" data-k="${k}" tabindex="0" role="button" aria-label="${INFO[k][0]}"><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle cx="${x}" cy="${y}" r="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="3.5"/><text x="${lx}" y="${ly}" text-anchor="${anc}" font-size="15" font-weight="800" fill="var(--ink)">${lab}</text>`;
+(chips||[]).forEach((c,j)=>{const w=c[0].length*6.8+18,cx=anc=='start'?lx:anc=='end'?lx-w:lx-w/2;g+=`<rect x="${cx}" y="${ly+8+j*24}" width="${w}" height="20" rx="10" fill="${c[1]}"/><text x="${cx+w/2}" y="${ly+22+j*24}" text-anchor="middle" font-size="12" font-weight="700" fill="#101418">${c[0]}</text>`});return g+'</g>'};
+h+=node('eingang',E[0],E[1],'1 Eingang',E[0],E[1]+46,'middle',[['ADS · Streuner','#F0997B']]);
+h+=node('ueberraschung',U[0],U[1],'2 Überraschung',U[0],U[1]+46,'middle');
+h+=node('gegen',G[0],G[1],'5 Gegenprüfen',G[0]+32,G[1]+5,'start');
+h+=node('daten',D[0],D[1],'6 Datentest',D[0]+32,D[1]+5,'start');
+h+=node('lernen',L[0],L[1],'7 Lernen',L[0],L[1]+50,'middle');
+h+=`<g class="hot" data-k="arbeitsraum" tabindex="0" role="button" aria-label="Arbeitsraum"><rect x="${A[0]-26}" y="${A[1]-17}" width="52" height="34" rx="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="3.5"/><text x="${A[0]}" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">4 Arbeitsraum</text><rect x="${A[0]-150}" y="50" width="120" height="20" rx="10" fill="#AFA9EC"/><text x="${A[0]-90}" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#101418">1 ADHS · Springer</text><rect x="${A[0]-22}" y="50" width="130" height="20" rx="10" fill="#7F77DD"/><text x="${A[0]+43}" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#101418">2 mild. Asperger</text></g>`;
+h+=`<g class="hot" data-k="gedaechtnis" tabindex="0" role="button" aria-label="Gedächtnis, Takt ansehen"><rect x="${HUB.x}" y="${HUB.y}" width="${HUB.w}" height="${HUB.h}" rx="22" fill="var(--bg)" stroke="#1D9E75" stroke-width="4"/><text x="470" y="180" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">Gedächtnis</text><rect x="400" y="190" width="140" height="20" rx="10" fill="#5DCAA5"/><text x="470" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#101418">Asperger · Spezialist</text>`;
+[[410,232,1],[455,226,0],[500,238,1],[430,262,0],[478,268,0],[520,262,0],[445,292,0],[495,296,0]].forEach(d=>{h+=`<circle cx="${d[0]}" cy="${d[1]}" r="${d[2]?7:5}" fill="${d[2]?'#EF9F27':'var(--mut)'}" opacity="${d[2]?1:.6}"><animate attributeName="opacity" values="${d[2]?'1;.5;1':'.6;.25;.6'}" dur="${2+d[0]%3}s" repeatCount="indefinite"/></circle>`});
+h+=`<path d="M410 232 L455 226 M410 232 L430 262" stroke="#1D9E75" stroke-width="2"/><text x="470" y="326" text-anchor="middle" font-size="12" fill="#0F6E56" font-weight="700">antippen: Takt ansehen</text></g>`;
+h+=`<g class="hot" data-k="abstell" tabindex="0" role="button" aria-label="Abstellgleis"><rect x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" rx="9" fill="var(--bg)" stroke="#EF9F27" stroke-width="2.5"/><text x="${P.x+P.w/2}" y="${P.y+22}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Abstellgleis</text></g>`;
+h+=`<g class="hot" data-k="irrtum" tabindex="0" role="button" aria-label="Irrtumsliste"><rect x="${R.x}" y="${R.y}" width="${R.w}" height="${R.h}" rx="9" fill="var(--bg)" stroke="#E24B4A" stroke-width="2.5"/><text x="${R.x+R.w/2}" y="${R.y+22}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Irrtumsliste</text></g>`;
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!red){
+h+=`<path id="mv1" d="M30 140 H80 C130 140 150 192 170 245 H380" fill="none"/><path id="mv2" d="${PATH.l_ring}" fill="none"/><path id="mv3" d="M690 126 V225 H560" fill="none"/><path id="mv4" d="M870 195 C870 245 862 285 850 285 H560" fill="none"/>`;
+h+=`<circle r="6" fill="#0C447C" pointer-events="none"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#mv1"/></animateMotion></circle>`;
+h+=`<rect x="-11" y="-6" width="22" height="12" rx="4" fill="#0C447C" stroke="#fff" stroke-width="1.5" pointer-events="none"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#mv2"/></animateMotion></rect>`;
+h+=`<circle r="5" fill="#BA7517" pointer-events="none"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#mv3"/></animateMotion></circle>`;
+h+=`<circle r="5" fill="#A32D2D" pointer-events="none"><animateMotion dur="5.5s" repeatCount="indefinite"><mpath href="#mv4"/></animateMotion></circle>`;}
+sv.innerHTML='<g transform="translate(80,0)">'+h+'</g>';
+let cur='';
+function show(k,scroll){const v=INFO[k];if(!v||k==cur)return;cur=k;document.querySelectorAll('#metro .hot').forEach(e=>e.classList.toggle('sel',e.dataset.k==k));
+let html=`<h3>${v[0]}</h3><div class="k">${v[1]}${v[4]?' · '+v[4]:''}</div><ul>${v[2].map(x=>`<li>${x}</li>`).join('')}</ul>${v[3].length?`<div class="wer">${v[3].map(x=>`<span>${x}</span>`).join('')}</div>`:''}`;
+if(k=='gedaechtnis')html+=`<div class="tk"><div class="steps" id="tks"></div><div class="small" style="margin-bottom:6px">Leuchten = Aktivierung · gelber Rand = von der Überraschung markiert</div><div class="mem2" id="tkm"></div><div style="margin-top:12px;font-size:13px;font-weight:700;color:var(--mut)">Arbeitsraum · 5 Plätze</div><div id="tkw" style="margin-top:6px"></div><p id="tkmsg" style="font-size:15px;margin:10px 0 0"></p><div class="bar"><button id="tknx">Nächster Schritt →</button><button id="tknt">Neuer Takt ↻</button></div></div>`;
+if(k=='arbeitsraum')html+=`<p style="margin:10px 0 0"><a href="#arbeit" style="color:var(--ink);font-weight:700">Zum Arbeitsraum mit Beispielen ↓</a></p>`;
+$('info').innerHTML=html;if(k=='gedaechtnis')takt();
+if(scroll){const r=$('info').getBoundingClientRect();if(r.top>innerHeight-80)$('info').scrollIntoView({behavior:red?'auto':'smooth',block:'start'})}}
+sv.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t)show(t.dataset.k,true)});
+sv.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.dataset&&e.target.dataset.k){e.preventDefault();show(e.target.dataset.k,true)}});
+if(matchMedia('(hover:hover)').matches)sv.addEventListener('mouseover',e=>{const t=e.target.closest('[data-k]');if(t)show(t.dataset.k,false)});
+function takt(){
+const I=[
+{w:'Roblox',t:'Preise gehen rauf und runter',f:{form:'zackig',akt:'Sammler'},a:.9,mk:1},
+{w:'Roblox',t:'neue Item-Art kommt',f:{rol:'Angebot steigt'},a:.8,mk:1},
+{w:'Rhein',t:'Pegel fällt seit einer Woche',f:{rol:'Engpass',form:'fallend'},a:.7,mk:1},
+{w:'Sneaker',t:'Resale springt nach Drop',f:{form:'zackig',akt:'Sammler',rol:'knappes Gut'},a:.3},
+{w:'Sneaker',t:'Neuauflage drückt alte Preise',f:{rol:'Angebot steigt'},a:.25},
+{w:'Sneaker',t:'Resale-Kurve: Sprung, dann runter',f:{form:'Sprung, dann fallend'},a:.2},
+{w:'Steam',t:'Kistenpreise fallen nach Update',f:{form:'Sprung, dann fallend',rol:'Angebot steigt',akt:'Sammler'},a:.35},
+{w:'Strom',t:'Lastspitzen jeden Abend',f:{form:'zackig',zeit:'abends'},a:.5},
+{w:'Tankstelle',t:'Vorrat sinkt im Sägezahn',f:{rol:'Vorrat',form:'Sägezahn'},a:.15},
+{w:'Rhein',t:'Niedrigwasser 2018',f:{rol:'Engpass'},a:.2},
+{w:'Baustoffe',t:'Lieferzeiten werden länger',f:{rol:'Engpass',form:'fallend'},a:.2},
+{w:'Mode',t:'Hype bei limitierten Drops',f:{akt:'Sammler',form:'Sprung, dann fallend'},a:.15},
+{w:'Geparkt',t:'Ahnung: Robux horten ~ Tankstelle',f:{rol:'Vorrat'},a:.45}];
+const BIO=['Sneaker','Baustoffe','Mode'],ST=['1 Anschalten','2 Anker ziehen','3 Partner holen','4 Alle gegen alle','5 Ergebnis'],HC={Anker:'#854F0B',Merkmal:'#0F6E56',Biografie:'#993C1D',Zufall:'#534AB7'},FN={form:'Form',rol:'Rolle',akt:'Akteure',zeit:'Zeit'};
+let st=0,act=[],slots=[],res=null;
+const pick=(arr,wf)=>{const ws=arr.map(wf),s=ws.reduce((a,b)=>a+b,0);let r=Math.random()*s;for(let i=0;i<arr.length;i++){r-=ws[i];if(r<=0)return arr[i]}return arr[arr.length-1]};
+const share=(a,b)=>Object.keys(a.f).filter(d=>b.f[d]&&b.f[d]==a.f[d]);
+function nt(){st=0;slots=[];res=null;act=I.map(x=>Math.max(.05,Math.min(1,x.a+(Math.random()-.5)*.3)));dr()}
+function nx(){if(st>=5)return;st++;
+if(st==2){const i=pick(I.map((x,i)=>i),i=>act[i]**2*(I[i].mk?2:1));slots=[{i,how:'Anker'}]}
+if(st==3){const an=I[slots[0].i],used=new Set([slots[0].i]);
+for(let n=0;n<2;n++){const c=I.map((x,i)=>i).filter(i=>!used.has(i)&&share(an,I[i]).length);if(!c.length)break;const p=pick(c,i=>act[i]+share(an,I[i]).length*.3);used.add(p);slots.push({i:p,how:'Merkmal',why:share(an,I[p]).map(d=>FN[d]).join(', ')})}
+const b=I.map((x,i)=>i).filter(i=>!used.has(i)&&BIO.includes(I[i].w)&&I[i].w!=an.w);if(b.length){const p=pick(b,i=>act[i]+.1);used.add(p);slots.push({i:p,how:'Biografie'})}
+const z=I.map((x,i)=>i).filter(i=>!used.has(i));slots.push({i:pick(z,i=>act[i]+.05),how:'Zufall'})}
+if(st==4){res=null;for(let x=0;x<slots.length;x++)for(let y=x+1;y<slots.length;y++){const a=I[slots[x].i],b=I[slots[y].i];if(a.w==b.w)continue;const s=share(a,b).length;if(!res||s>res.s)res={a,b,s}}}
+if(st==5)slots.forEach(s=>act[s.i]*=.8);dr()}
+function dr(){$('tks').innerHTML=ST.map((s,i)=>`<span class="${i==Math.max(0,st-1)?'on':''}">${s}</span>`).join('');
+const inw=new Set(slots.map(s=>s.i));
+$('tkm').innerHTML=I.map((x,i)=>`<div class="pc${x.mk?' mk':''}" style="box-shadow:0 0 ${Math.round(act[i]*14)}px rgba(239,159,39,${(act[i]*.8).toFixed(2)});opacity:${inw.has(i)&&st>=3?.35:1}"><span class="small">${x.w}</span><br>${esc(x.t)}</div>`).join('');
+$('tkw').innerHTML=slots.length?slots.map(s=>`<div class="slot"><span class="how" style="background:${HC[s.how]}">${s.how}</span><span><b>${I[s.i].w}:</b> ${esc(I[s.i].t)}${s.why?` <span class="small">(über ${s.why})</span>`:''}</span></div>`).join(''):'<span class="small">noch leer</span>';
+const M=['Alles im Gedächtnis hat eine Aktivierung. Frisch, oft gesehen und überraschend leuchtet stärker. Dazu kommt bei jedem Takt etwas Zufall.',
+'Alles im Gedächtnis hat eine Aktivierung. Frisch, oft gesehen und überraschend leuchtet stärker. Dazu kommt bei jedem Takt etwas Zufall.',
+`Ein Anker wird gezogen, gewichtet: Markiertes kommt öfter dran, aber nicht immer. Diesmal: <b>${slots[0]?esc(I[slots[0].i].t):''}</b>.`,
+'Der Arbeitsraum füllt sich: 2 Partner über ein gleiches Merkmal, 1 aus der Biografie des Agenten (fremder Wissenskreis), 1 reiner Zufallsgast.',
+res?`Jetzt wird jedes Stück mit jedem verglichen, nicht nur mit dem Anker. Bestes Paar aus zwei Welten: <b>${res.a.w} × ${res.b.w}</b> mit ${res.s} gemeinsamen Merkmal${res.s==1?'':'en'}.`:'Kein Paar aus zwei Welten.',
+res&&res.s>=3?'<b style="color:var(--ok)">Treffpunkt.</b> Das Paar fährt auf der Ringlinie zum Arbeitsraum-Abbilden und dann zum Gegenprüfen. Benutzte Stücke leuchten danach etwas schwächer.':res&&res.s==2?'<b style="color:var(--mid)">Ahnung, noch zu wenig.</b> Das Paar kommt aufs Abstellgleis und bleibt leicht markiert.':'<b>Diesmal nichts.</b> Das ist der Normalfall. Der nächste Takt mischt neu.'];
+$('tkmsg').innerHTML=M[st];$('tknx').disabled=st>=5}
+$('tknx').onclick=nx;$('tknt').onclick=nt;nt()}
+show('gedaechtnis',false);
 }
 
 let ci=0,k=0,lastL=[],lastN=0;
