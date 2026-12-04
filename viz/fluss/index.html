@@ -101,17 +101,25 @@ button:disabled{opacity:.4;cursor:default}
 .lgd{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;margin-top:12px}
 .lgd span{display:inline-flex;align-items:center;gap:6px}
 .lgd i{display:inline-block;width:22px;height:0}
+.scroll{overflow-x:auto}
+.metro{margin-top:12px;border-radius:16px;background:var(--card);padding:8px 0}
+.metro svg{display:block}
+.swipe{display:none}
+.det{margin-top:14px}.det summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+@media(max-width:1150px){.swipe{display:block}}
 @media(max-width:600px){.it,.mem{font-size:13px;padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <section class="band">
-<h1>Edge-Finder: das ganze System als Linienplan</h1>
-<p class="lead">Eine Linie von den Quellen bis zum Lernen. An jeder Haltestelle steht, wer dort arbeitet und was der Fund danach mit sich trägt. Der gelbe Zug zeigt, wie aus einem Rohstück Schritt für Schritt ein geprüfter Gedanke wird.</p>
-<div class="lgd"><span><i style="border-top:8px solid light-dark(#1f3fa8,#7ea0ff)"></i>Hauptlinie</span><span><i style="border-top:2px dashed var(--mut)"></i>Normal-Variante fährt parallel mit</span><span><i style="border-top:4px dashed var(--mid)"></i>Abstellgleis</span><span><i style="border-top:4px dashed var(--no)"></i>Irrtumsliste</span><span><i style="border-top:3px dashed #6a5cd6"></i>Rückmeldung</span></div>
-<div class="bar"><button id="tplay" aria-pressed="true">❚❚ Pause</button><span class="small">Tippe eine Haltestelle an, um dort anzuhalten.</span></div>
-<div class="lp" id="lp"><div class="loop" id="loop"></div><div class="tr" id="tr" aria-hidden="true"></div><div id="rows"></div></div>
+<h1>Edge-Finder: das ganze System als U-Bahn-Plan</h1>
+<p class="lead">Die Hauptlinie führt von den Quellen bis zum Lernen. Über jedem Abschnitt steht, was der Fund dort mit sich trägt. Unter jeder Haltestelle steht, wer dort arbeitet. Die Züge zeigen drei Fahrten: einen Treffer, einen geparkten Gedanken und einen verworfenen.</p>
+<div class="lgd"><span><i style="border-top:8px solid #378ADD"></i>Hauptlinie</span><span><i style="border-top:5px solid #85B7EB"></i>Zubringer aus den Quellen</span><span><i style="border-top:2px dashed var(--mut)"></i>Normal-Variante fährt mit</span><span><i style="border-top:5px solid #5DCAA5"></i>Gedächtnis</span><span><i style="border-top:4px dashed #EF9F27"></i>Abstellgleis</span><span><i style="border-top:4px dashed #E24B4A"></i>Irrtumsliste</span><span><i style="border-top:3px dashed #7F77DD"></i>Rückmeldung</span></div>
+<div class="bar"><button id="mplay" aria-pressed="true">❚❚ Pause</button><span class="small" id="trip"></span></div>
+<div class="scroll metro"><svg id="metro" width="1120" height="500" viewBox="0 0 1120 500" role="img" aria-label="U-Bahn-Plan des Edge-Finders"></svg></div>
+<p class="small swipe">← zum Ansehen seitlich wischen →</p>
+<details class="det"><summary>Haltestellen im Detail</summary><div class="lp" id="lp"><div id="rows"></div></div></details>
 </section>
 
 <section class="band hr">
@@ -148,7 +156,7 @@ button:disabled{opacity:.4;cursor:default}
 <section class="band hr">
 <h2>Gedächtnisse und Grundsätze</h2>
 <div class="grid" id="mem2"></div>
-<p class="small" style="margin-top:22px">Stand v0.12 · 04.12.2026 · Grundlage docs/09-bauplan.md (v1.1) · Diese Seite wird bei jeder Änderung am Bauplan mit aktualisiert. „Annahme“ heißt: noch von Jonah zu bestätigen.</p>
+<p class="small" style="margin-top:22px">Stand v0.13 · 04.12.2026 · Grundlage docs/09-bauplan.md (v1.1) · Diese Seite wird bei jeder Änderung am Bauplan mit aktualisiert. „Annahme“ heißt: noch von Jonah zu bestätigen.</p>
 </section>
 
 <script>
@@ -229,16 +237,47 @@ const LP=[
 {n:'6 Datentest',v:'Kontrollnetz',w:[['Prüfer']],p:'Erst jetzt wählt die Vermutung Daten, Takt und Versatz. Versiegelt, gegen Zufallsvermutungen getestet.',fr:'+ Ergebnis aus echten Daten',br:[['no','Durchgefallen → Irrtumsliste, mit „wo die Kette bricht“']],st:'spezifiziert'},
 {n:'7 Lernen',v:'Dopamin',w:[['Rückmeldung']],p:'Wer hatte Treffer? Mehr Zeit für gute Varianten, Regeln aus Irrtümern, in der Nähe weitersuchen.',fr:'= Lehre für das ganze System',br:[['back','↺ Rückmeldung an 3 Erinnerung']],st:'geplant'}];
 $('rows').innerHTML=LP.map((r,i)=>`<div class="row${r.big?' big':''}" id="r${i}" tabindex="0" role="button" aria-label="Haltestelle ${r.n}"><div class="rc0"><span class="dt"></span></div><div class="bd"><h3>${r.n}${r.v?` <span class="v">${r.v}</span>`:''}<span class="st">${r.st}</span></h3>${r.w?`<div class="wer">${r.w.map(w=>`<span${w[1]?' class="bt"':''}>${w[0]}</span>`).join('')}</div>`:''}${r.src?`<div class="src">${r.src.map(x=>`<span>${x}</span>`).join('')}</div>`:''}${r.p?`<p>${r.p}</p>`:''}<div class="fr"><b>Fracht:</b> ${r.fr}</div>${(r.br||[]).map(b=>`<div class="br ${b[0]}">${b[1]}</div>`).join('')}</div></div>`).join('');
-let tk=0,tt=null;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function tpos(){const m=$('lp').getBoundingClientRect();const d=$('r'+tk).querySelector('.dt').getBoundingClientRect();$('tr').style.top=(d.top-m.top+d.height/2-10)+'px';
-const a=$('r3').querySelector('.dt').getBoundingClientRect(),b=$('r7').querySelector('.dt').getBoundingClientRect();$('loop').style.top=(a.top-m.top+a.height/2)+'px';$('loop').style.height=(b.top-a.top)+'px'}
-function tset(i){tk=i;LP.forEach((r,j)=>$('r'+j).classList.toggle('on',j==tk));tpos()}
-function tstop(){clearInterval(tt);tt=null;$('tplay').textContent='▶ Abspielen';$('tplay').setAttribute('aria-pressed','false')}
-function tgo(){tt=setInterval(()=>tset((tk+1)%LP.length),2400);$('tplay').textContent='❚❚ Pause';$('tplay').setAttribute('aria-pressed','true')}
-$('tplay').onclick=()=>{tt?tstop():tgo()};
-LP.forEach((r,i)=>{const e=$('r'+i);e.onclick=()=>{tstop();tset(i)};e.onkeydown=ev=>{if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();tstop();tset(i)}}});
-const ro2=new ResizeObserver(tpos);ro2.observe($('lp'));
-tset(0);if(red)tstop();else tgo();
+
+{
+const sv=$('metro'),NS='http://www.w3.org/2000/svg';
+const X={ein:170,ueb:300,eri:440,arb:590,geg:740,dat:870,ler:1010},Y=260;
+const ST=[['ein','1 Eingang','Thalamus',[['ADS · Streuner','#F0997B']]],['ueb','2 Überraschung','Salienznetz',[['Detektoren','']]],['eri','3 Erinnerung','Hippocampus',[['Asperger · Spezialist','#5DCAA5']]],['arb','4 Arbeitsraum','Ruhenetz · Umsteigen',[['1 ADHS · Springer','#AFA9EC'],['2 mild. Asperger','#7F77DD']]],['geg','5 Gegenprüfen','Kontrollnetz',[['Gegenthesen, Richter','']]],['dat','6 Datentest','Kontrollnetz',[['Prüfer','']]],['ler','7 Lernen','Dopamin',[['Rückmeldung','']]]];
+const SEG=[[235,['Rohstück:','Quelle, Welt, Zeit']],[370,['+ was überrascht','und wie stark']],[500,['+ Steckbrief,','Erinnerungen']],[665,['verschmolzener','Gedanke']],[805,['+ Gegenthesen,','Urteil']],[940,['+ Ergebnis','aus Daten']]];
+const SRC=['Reddit','Discord','YouTube','Google','Foren','Marktplätze','Messwerte'];const SY=[45,80,115,150,185,220,252];
+const feed=y=>`M30 ${y} H95 C140 ${y} 170 ${(y+Y)/2} 170 ${Y}`;
+let h='';
+h+=`<path d="M${X.ler} ${Y} V40 H520 Q505 40 505 62" fill="none" stroke="#7F77DD" stroke-width="3" stroke-dasharray="7 5"/><text x="760" y="32" text-anchor="middle" font-size="12" fill="var(--ink)">Rückmeldung: was hat getroffen?</text>`;
+h+=`<path d="M${X.eri} ${Y} V114" stroke="#5DCAA5" stroke-width="6"/><path d="M515 88 C580 88 ${X.arb} 150 ${X.arb} ${Y-8}" fill="none" stroke="#5DCAA5" stroke-width="5"/>`;
+h+=`<rect x="365" y="62" width="150" height="52" rx="10" fill="var(--bg)" stroke="#1D9E75" stroke-width="2"/><text x="440" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Gedächtnis</text><text x="440" y="101" text-anchor="middle" font-size="11" fill="var(--mut)">Tagebücher, Karten, Skizzen</text>`;
+SRC.forEach((n,i)=>{h+=`<path id="f${i}" d="${feed(SY[i])}" fill="none" stroke="#85B7EB" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="${SY[i]}" r="4" fill="var(--bg)" stroke="#378ADD" stroke-width="2"/><text x="40" y="${SY[i]-6}" font-size="12" fill="var(--ink)">${n}</text>`});
+h+=`<path d="M370 ${Y} V438" stroke="#B4B2A9" stroke-width="4" stroke-dasharray="6 5"/><rect x="315" y="438" width="110" height="40" rx="8" fill="var(--bg)" stroke="#B4B2A9" stroke-width="2"/><text x="370" y="456" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Archiv</text><text x="370" y="471" text-anchor="middle" font-size="11" fill="var(--mut)">unauffällig, bleibt</text>`;
+h+=`<path d="M665 ${Y} V438" stroke="#EF9F27" stroke-width="4" stroke-dasharray="6 5"/><rect x="605" y="438" width="120" height="40" rx="8" fill="var(--bg)" stroke="#EF9F27" stroke-width="2"/><text x="665" y="456" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Abstellgleis</text><text x="665" y="471" text-anchor="middle" font-size="11" fill="var(--mut)">nachts zurück ↺</text>`;
+h+=`<path d="M805 ${Y} V438" stroke="#E24B4A" stroke-width="4" stroke-dasharray="6 5"/><path d="M940 ${Y} C940 400 900 458 862 458" fill="none" stroke="#E24B4A" stroke-width="4" stroke-dasharray="6 5"/><rect x="745" y="438" width="120" height="40" rx="8" fill="var(--bg)" stroke="#E24B4A" stroke-width="2"/><text x="805" y="456" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Irrtumsliste</text><text x="805" y="471" text-anchor="middle" font-size="11" fill="var(--mut)">kein 2. Versuch</text>`;
+h+=`<path d="M${X.ein} ${Y+18} H${X.ler}" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/><text x="${X.ler+12}" y="${Y+22}" font-size="11" fill="var(--mut)">Normal-</text><text x="${X.ler+12}" y="${Y+35}" font-size="11" fill="var(--mut)">Variante</text>`;
+h+=`<path id="main" d="M${X.ein} ${Y} H${X.ler}" stroke="#378ADD" stroke-width="10" stroke-linecap="round"/>`;
+SEG.forEach(s=>{h+=`<text x="${s[0]}" y="${Y-30}" text-anchor="middle" font-size="12" fill="var(--ink)">${s[1][0]}</text><text x="${s[0]}" y="${Y-15}" text-anchor="middle" font-size="12" fill="var(--ink)">${s[1][1]}</text>`});
+ST.forEach(([k,n,v,w])=>{const x=X[k];
+h+=k=='arb'?`<rect x="${x-22}" y="${Y-16}" width="44" height="32" rx="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`:`<circle cx="${x}" cy="${Y}" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`;
+h+=`<text x="${x}" y="${Y+56}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">${n}</text><text x="${x}" y="${Y+72}" text-anchor="middle" font-size="11" fill="var(--mut)">${v}</text>`;
+w.forEach((c,j)=>{const tw=c[0].length*6.6+18;h+=`<rect x="${x-tw/2}" y="${Y+82+j*24}" width="${tw}" height="20" rx="10" fill="${c[1]||'var(--bg)'}" stroke="${c[1]||'var(--line)'}"/><text x="${x}" y="${Y+96+j*24}" text-anchor="middle" font-size="11.5" font-weight="${c[1]?700:400}" fill="${c[1]?'#101418':'var(--ink)'}">${c[0]}</text>`})});
+const R=[
+{d:`M30 80 H95 C140 80 170 170 170 ${Y} H${X.ler}`,t:'Fahrt 1: Roblox × Sneaker, ein Treffer bis zum Lernen'},
+{d:`M30 150 H95 C140 150 170 205 170 ${Y} H665 V438`,t:'Fahrt 2: zu wenig Fäden, aufs Abstellgleis'},
+{d:`M30 220 H95 C140 220 170 240 170 ${Y} H805 V438`,t:'Fahrt 3: Gegenthese schlägt an, in die Irrtumsliste'}];
+R.forEach((r,i)=>{h+=`<path id="rt${i}" d="${r.d}" fill="none" stroke="none"/>`});
+SY.forEach((y,i)=>{if(i%2)h+=`<circle r="3.5" fill="#185FA5"><animateMotion dur="${2.6+i*.3}s" repeatCount="indefinite"><mpath href="#f${i}"/></animateMotion></circle>`});
+h+=`<g id="train"><rect id="tlab" y="-36" height="22" rx="11" fill="#FFD84A" stroke="#101418"/><text id="ttx" y="-21" text-anchor="middle" font-size="12" font-weight="700" fill="#101418"></text><rect x="-13" y="-7" width="26" height="14" rx="4" fill="#0C447C" stroke="#fff" stroke-width="1.5"/></g>`;
+sv.innerHTML=h;
+const cargo=(x,y,i)=>y>Y+12?(i==1?'geparkt: zu wenig Fäden':'verworfen: Gegenthese'):x<X.ein-2?'Rohes aus der Quelle':x<X.ueb?'Rohstück':x<X.eri?'+ überrascht':x<X.arb?'+ Steckbrief':x<X.geg?'verschmolzener Gedanke':x<X.dat?'+ Gegenthesen':x<X.ler-2?'+ Datenergebnis':'= Lehre';
+let ri=0,t=0,run=true,last=performance.now();const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tr=document.getElementById('train'),tl=document.getElementById('tlab'),tx=document.getElementById('ttx');
+function place(){const p=document.getElementById('rt'+ri),L=p.getTotalLength(),pt=p.getPointAtLength(Math.min(1,t)*L);tr.setAttribute('transform',`translate(${pt.x} ${pt.y})`);const c=cargo(pt.x,pt.y,ri);if(tx.textContent!=c){tx.textContent=c;const w=c.length*7+20;tl.setAttribute('x',-w/2);tl.setAttribute('width',w)}$('trip').textContent=R[ri].t}
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(run){t+=dt/11;if(t>1.15){t=0;ri=(ri+1)%R.length}}place();requestAnimationFrame(loop)}
+$('mplay').onclick=()=>{run=!run;$('mplay').textContent=run?'❚❚ Pause':'▶ Abspielen';$('mplay').setAttribute('aria-pressed',run)};
+if(red){run=false;t=.62;$('mplay').textContent='▶ Abspielen';$('mplay').setAttribute('aria-pressed','false')}
+requestAnimationFrame(loop);
+}
+
 let ci=0,k=0,lastL=[],lastN=0;
 $('sc').innerHTML=C.map((c,i)=>`<button data-i="${i}">${c.n}</button>`).join('');
 function shown(){let n=0;for(let i=0;i<=k;i++)if(C[ci].steps[i].in)n=C[ci].steps[i].in;return n}

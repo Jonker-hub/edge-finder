@@ -2,6 +2,9 @@
 
 Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experiments/2026-11-29-generator-test/raw/out_v4.md`.
 
+## v0.13 – 2026-12-04
+- viz/fluss: U-Bahn-Plan im Stil des ersten Entwurfs (waagrechte Hauptlinie, Zubringer aus den Plattformen, Gedächtnis-Depot, Abstellgleis, Irrtumsliste, Rückmeldung, Normal-Variante, fahrende Züge mit wechselnder Fracht); Gehirntypen einzeln an ihren Haltestellen; Detailliste aufklappbar
+
 ## v0.12 – 2026-12-04
 - viz/fluss: Linienplan des ganzen Systems oben (Haltestellen mit Gehirntyp, Fracht nach jeder Station, Abstellgleis, Irrtumsliste, Rückmeldung, Normal-Variante parallel); ersetzt die alte Stationsliste
 
