@@ -1,6 +1,6 @@
-# Bauplan v1.0 – das System, wie wir es besprochen haben
+# Bauplan v1.1 – das System, wie wir es besprochen haben
 
-Stand: 01.12.2026 · Zusammenführung aus dem gesamten Gespräch (29.11.–01.12.) und docs/01–08.
+Stand: 04.12.2026 (v1.1: Arbeitsraum, Zusammenfinden, Sicherungen) · Zusammenführung aus dem gesamten Gespräch (29.11.–01.12.) und docs/01–08.
 Status je Teil: **gebaut** · **geplant** · *(Annahme: noch von Jonah zu bestätigen)*
 
 ## Grundsätze
@@ -17,13 +17,19 @@ Status je Teil: **gebaut** · **geplant** · *(Annahme: noch von Jonah zu bestä
 | G8 | Erst die Vermutung, dann die Daten. Welche Daten, welcher Takt (Minute, Stunde, Woche …) und welcher Zeitversatz, entscheidet die Vermutung, nicht wir vorab. | Gespräch 01.12. |
 | G9 | Jede Station schreibt jeden Schritt ins Ereignis-Log; die Darstellung zeigt es live und als Wiederholung. | E10 |
 | G10 | Läuft auf dem Mac Mini. | E5 |
+| G11 | Kreativität entsteht, wo sich mindestens zwei Gedanken treffen. Erstes Ziel ist, Gedanken zusammenzuführen, egal was. Ob daraus eine Handelsidee wird, kommt erst danach. | Jonah, 02.12. |
+| G12 | Lieber verwerfen als verbiegen. Passt eine Verbindung nicht, wird sie geparkt oder verworfen, nie zurechtgebogen. | Jonah, 04.12. |
+| G13 | Die Darstellung (viz/fluss) wird bei jeder Änderung am Bauplan mit aktualisiert. | Jonah, 04.12. |
 
 ## Der Weg eines Funds
 
 ```
-Quellen → 1 Eingang → 2 Überraschung → 3 Erinnerung → 4 Verbinden → 5 Bewerten → 6 Lernen
-                                            ↑                                        │
-                                            └──────────── Rückmeldung ───────────────┘
+Quellen → 1 Eingang → 2 Überraschung ─┐
+                                         ▼
+               3 Erinnerung ⇄ 4 ARBEITSRAUM (Gedanken treffen sich)
+                    ↑                    ▼
+                    │        5 Bewerten: Gegenprüfen → Datentest
+                    └─ Rückmeldung ─ 6 Lernen ◀┘
 ```
 
 ### 0 Quellen
@@ -52,17 +58,41 @@ Plattformen, auf denen Menschen schreiben und handeln: Reddit, Discord, YouTube,
 - **Raus geht:** Fund + Rolle + Systemkarte-Ausschnitt + ähnliche Episoden + passende Skizzen.
 - **Status:** geplant.
 
-### 4 Verbinden (Vorbild Ruhenetz)
-- **Wissenskreise:** Jeder Denk-Agent hat eine künstliche **Biografie** (Job + 2–3 zufällig gezogene Hobbys aus fernen Bereichen) und kennt nur die Skizzen, die dazu passen.
-- **Springer · Gehirntyp ADHS:** viele Verbindungen, gezielt passende Erinnerungen **und** Zufallspartner aus fremden Branchen (E9). Verbunden wird über den gleichen Kern (Rolle), nicht über Zahlenvergleich.
-- **Querdenker · Gehirntyp mildes Asperger:** wählt danach die ungewöhnlichste Verbindung aus, die noch Sinn ergibt (Seltenheits-Bonus). *(Annahme)*
-- **Mischphase (nachts):** gewichteter Zufall. Bevorzugt dran kommen Auffälliges (aus Station 2), offene Fragen und Frisches, plus Rauschen. Ein Weite-Regler bestimmt, wie weit gesprungen wird.
-- **Erklär-Agent:** prüft mit der Informationskette (Ereignis → Spur → Messung → Zugang → Wahrnehmung → Folgen → Handeln), warum der Markt es noch nicht weiß. **Getestet v0.1.**
-- **Doppeltes** wird vor dem Test aussortiert (Abstand zu allen bisherigen Ideen).
-- **Raus geht:** Vermutung mit Kette, **versiegelt** vor jedem Test.
-- **Status:** geplant.
+### 4 Verbinden = der Arbeitsraum (Vorbild Ruhenetz)
+Kein Rohr, durch das ein einzelner Gedanke läuft, sondern ein Raum, in dem **neue Infos und vorhandenes Wissen gleichzeitig aktiv** sind.
+
+**So finden Gedanken zusammen (5 Schritte):**
+1. **Gleichzeitig an:** Der Arbeitsraum hält nur wenige aktive Stücke (Startwert 5): frische Infos, Auffälliges, offene Fragen und ein Zufallsgast. Die Enge erzwingt Begegnungen.
+2. **Teil weckt Ganzes:** Ein einziges passendes Merkmal holt eine ganze Erinnerung herein (Musterergänzung). Gesucht wird getrennt je Merkmal.
+3. **Wellen treffen sich:** Jede Info verteilt Aktivierung über ein Begriffsnetz (Aktivierungsausbreitung). Wo Wellen aus zwei Welten ankommen, ist ein Treffpunkt. Einzelne Überlappungen sind oft Zufall; erst wenn sich mehrere aus verschiedenen Quellen (Text, Zahl, Bild) summieren, zählt es.
+4. **Abbilden:** Die KI legt die beiden Gedanken nebeneinander und benennt frei, was einander entspricht und wo es bricht. Keine feste Tabelle mit vorgegebenen Rollen (zu eng für die breite Suche).
+5. **Übertragen:** Was in der einen Welt bekannt ist, wird für die andere vorhergesagt. Ergebnis: ein **verschmolzener Gedanke**, der in keiner der beiden Welten stand.
+
+**Vier Arten der Überlappung** (ohne gemeinsame Wörter): Form (Kurvenverlauf, auch aus Bildern) · Rolle (z. B. knappes Gut, Engpass, Vorrat) · Akteure (wer handelt wie) · Zeit (gleichzeitig oder immer nacheinander). Jedes Stück bekommt einen Steckbrief über diese Ebenen; verglichen werden Steckbriefe.
+
+**Wer arbeitet hier:**
+- **Springer · Gehirntyp ADHS:** viele Verbindungen, gezielt und mit Zufallspartnern aus fremden Branchen (E9).
+- **Querdenker · Gehirntyp mildes Asperger:** wählt danach die ungewöhnlichste Verbindung, die noch trägt. *(Annahme)*
+- **Wissenskreise:** Jeder Denk-Agent hat eine künstliche Biografie (Job + 2–3 Hobbys) und kennt nur die Skizzen, die dazu passen.
+- **Mischphase (nachts):** gewichteter Zufall; Auffälliges, offene Fragen und Frisches kommen öfter in den Arbeitsraum. Ein Weite-Regler bestimmt, wie weit gesprungen wird.
+- **Erklär-Agent:** prüft mit der Informationskette, warum der Markt es noch nicht weiß (getestet v0.1).
+
+**Raus geht:** verschmolzener Gedanke + benannte Entsprechungen und Brüche, versiegelt vor jedem Test.
+**Status:** geplant.
 
 ### 5 Bewerten (Vorbild Kontrollnetz)
+**Teil 1 – Gegenprüfen, noch ohne Daten.** Sieben Sicherungen gegen Zurechtbiegen:
+1. **Gegenthesen wie Peter Thiel:** zu jedem Gedanken Gegenthesen aufstellen und abwägen, ob sie wirklich gegen ihn anschlagen. Was teilweise anschlägt, wird zum Prüfpunkt für Teil 2.
+2. **Merkmal für Merkmal** (Vorbild Patentprüfung): einzeln vergleichen statt Gesamteindruck.
+3. **Gegenbeweise zuerst** (Vorbild Geheimdienst-Analyse, konkurrierende Hypothesen nach Heuer).
+4. **Ankläger, Verteidiger, Richter** (Vorbild Gericht, Red Team): einer schlägt vor, einer zerlegt, ein dritter entscheidet blind.
+5. **Fangpaare untermischen** (Vorbild Flughafen-Röntgenkontrolle): bewusst unsinnige Paare; nimmt der Richter sie an, ist er nicht verlässlich.
+6. **Abbruchregel vorher** (Vorbild Pre-mortem): z. B. ein zentraler Teil ohne Gegenstück oder mehr als zwei Zusatzannahmen → Schluss.
+7. **Nein ist normal:** Ablehnungsquote wird gemessen; sagt der Richter fast immer Ja, ist das ein Warnsignal.
+
+**Urteil, nur grob:** passt → Teil 2 · teilweise / zu wenig → geparkt, kommt wieder, wenn eine neue Info die Lücke füllt · passt nicht → Irrtumsliste, kein zweiter Versuch mit demselben Paar.
+
+**Teil 2 – Datentest.**
 - **Prüfer**, streng und getrennt, kein Gehirntyp.
 - Erst jetzt: Daten, Takt und Zeitversatz wählen (G8), Daten holen.
 - **Vorlauftest:** Änderungen statt Stände vergleichen; ein versiegelter Datenteil wird nur einmal geöffnet; Korrektur für die vielen probierten Paare und Abstände; Vergleich gegen Zufallsvermutungen.
@@ -91,4 +121,5 @@ Plattformen, auf denen Menschen schreiben und handeln: Reddit, Discord, YouTube,
 - Bildgedächtnis: Charts als Bild merken oder als grobe Form? Vorschlag: erst Form, Bild später als Vergleich.
 - Rollen der Gehirntypen bestätigen (vor allem Querdenker und Normal).
 - Anzahl Inseln und Größe des Erkundungsbudgets (O5).
-- Darstellungsform (U-Bahn oder andere).
+- Darstellung: viz/fluss, Arbeitsraum als Mittelpunkt (v0.11).
+- Startwerte: Größe des Arbeitsraums (5), Schwelle für einen Treffpunkt (3 Überlappungen), Abbruchregel (2 Zusatzannahmen).

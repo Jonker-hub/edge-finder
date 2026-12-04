@@ -2,6 +2,13 @@
 
 Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experiments/2026-11-29-generator-test/raw/out_v4.md`.
 
+## v0.11 – 2026-12-04
+### Neu
+- docs/09 Bauplan v1.1: Arbeitsraum statt Rohr (Gedanken treffen sich in 5 Schritten), vier Arten der Überlappung, sieben Sicherungen gegen Zurechtbiegen inkl. Gegenthesen nach Thiel, grobes Urteil passt/geparkt/verworfen, Grundsätze G11–G13
+- viz/fluss: neu um den Arbeitsraum gebaut (drei Beispiele: Treffer, Scheinzusammenhang, zu wenig)
+### Verworfen
+- Vergleichstabelle mit fest vorgegebenen Rollen (zu eng für die breite Suche)
+
 ## v0.10 – 2026-12-01
 ### Neu
 - `docs/09-bauplan.md`: das System 1:1 wie besprochen (Grundsätze G1–G10, Weg eines Funds durch 6 Stationen, Gehirntypen an ihren Stationen, Gedächtnisse, offene Punkte)

@@ -7,169 +7,216 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: ruhig, technisch, wie eine gute Maschinen-Erklärtafel
-   IDEA: eine Fallakte (Laufzettel), die an jeder Station einen Stempel bekommt
-   PICTURE: links die Strecke mit wanderndem Fund, rechts die wachsende Akte
-   COLOUR and TYPE: weiß/tinte, gelb nur für den aktiven Schritt, je Gehirntyp ein Punkt; Manrope
-   LAYOUT: Strecke + Akte oben als ein Bild, darunter Gehirntypen, Gedächtnisse, Querschnitt */
+/* VOICE: ruhig, technisch, wie eine gute Erklärtafel einer Maschine
+   IDEA: ein Arbeitstisch, auf dem neue Infos und Erinnerungen nebeneinander liegen und Fäden gespannt werden
+   PICTURE: links neue Infos, rechts Wissen des Agenten, dazwischen farbige Fäden je Art der Überlappung
+   COLOUR and TYPE: weiß/tinte, gelb nur für Treffpunkt und aktiven Schritt, vier Fadenfarben; Manrope
+   LAYOUT: Arbeitstisch oben als Bild, darunter Strecke, Sicherungen, Gehirntypen, Gedächtnisse */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#5d6670,#9aa4ae);--line:light-dark(#dfe3e7,#2a3138);--card:light-dark(#f6f7f8,#171c21);--hi:#ffd84a;--hiInk:#101418;
---ads:#2f6fd6;--asp:#0f8a6a;--adhs:#e2622b;--mild:#6a5cd6;--norm:#8a939c;--auto:#5d6670}
+--form:#2f6fd6;--rol:#0f8a6a;--akt:#e2622b;--zeit:#c0398b;--ok:light-dark(#0f7a5e,#4fc79f);--no:light-dark(#c0392b,#f07c6c);--mid:light-dark(#9a6a00,#f0c14b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.hr{border-top:1px solid var(--line)}
 h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
 h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;margin:0 0 6px;font-weight:800}
-.lead{color:var(--mut);max-width:62ch;margin:0}
+.lead{color:var(--mut);max-width:64ch;margin:0}
 .small{font-size:13px;color:var(--mut)}
 button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;align-items:center}
-.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:22px}
-.track{position:relative;padding-left:30px}
-.rail{position:absolute;left:12px;top:0;bottom:0;width:3px;background:var(--line);border-radius:2px}
-.loop{position:absolute;left:0;width:12px;border:2px dashed var(--mild);border-right:0;border-radius:10px 0 0 10px;opacity:.7}
-.token{position:absolute;left:4px;width:19px;height:19px;border-radius:50%;background:var(--hi);border:3px solid var(--hiInk);transition:top .6s cubic-bezier(.4,.1,.2,1);z-index:2}
-.src{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.chip{font-size:13px;padding:3px 9px;border-radius:20px;border:1px solid var(--line);white-space:nowrap}
-.st{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;background:var(--bg);cursor:pointer;transition:background .3s,border-color .3s}
-.st.on{background:var(--hi);border-color:var(--hi);color:var(--hiInk)}
-.st.on .small,.st.on .who span{color:var(--hiInk)}
-.st.off{opacity:.45}
-.st h3{margin:0;font-size:17px;font-weight:800;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.st .vb{font-size:13px;font-weight:500;color:var(--mut)}
-.st.on .vb{color:var(--hiInk)}
-.st p{margin:4px 0 0;font-size:14px}
-.who{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.who span{font-size:13px;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
-.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
-.stat{margin-left:auto;font-size:12px;font-weight:700;padding:1px 8px;border-radius:20px;border:1px solid currentColor;opacity:.75;white-space:nowrap}
-.side{margin:-4px 0 12px 18px;font-size:13px;padding:6px 10px;border-left:3px dashed var(--line);color:var(--mut)}
-.side.act{border-color:var(--adhs);color:var(--ink)}
-.file{background:var(--card);border-radius:14px;padding:18px;align-self:start;position:sticky;top:12px}
-.file h3{margin:0;font-size:13px;font-weight:700;color:var(--mut)}
-.file .t{font-size:20px;font-weight:800;margin:2px 0 12px;line-height:1.2}
-.ln{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px;transition:opacity .3s}
-.ln.old{opacity:.6;font-size:13px}
-.ln.new{background:linear-gradient(90deg,color-mix(in srgb,var(--hi) 35%,transparent),transparent);border-radius:6px;padding-left:4px}
-.ln .n{font-size:12px;font-weight:800;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;margin-top:1px}
-.ln .by{display:block;font-size:12px;color:var(--mut)}
-.stamp{margin-top:14px;display:inline-block;font-weight:800;font-size:18px;padding:6px 14px;border:3px solid currentColor;border-radius:8px;transform:rotate(-2deg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:16px}
+button:disabled{opacity:.4;cursor:default}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.stages{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.stg{font-size:13px;padding:4px 10px;border-radius:20px;border:1px solid var(--line);color:var(--mut)}
+.stg.on{background:var(--hi);border-color:var(--hi);color:var(--hiInk);font-weight:700}
+.stg.done{color:var(--ink)}
+.table{background:var(--card);border-radius:16px;padding:16px;margin-top:14px}
+.ws{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(44px,9vw,140px)}
+.ws svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.colh{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:8px}
+.it,.mem{position:relative;z-index:1;font-size:14px;line-height:1.35;padding:9px 11px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-bottom:8px;transition:border-color .3s,box-shadow .3s,opacity .3s}
+.it .tg,.mem .tg{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.it{border-left:5px solid var(--ink)}
+.it.new{box-shadow:0 0 0 3px var(--hi)}
+.it.empty{border-style:dashed;color:var(--mut);border-left-width:1px}
+.mem.hit{border-color:var(--ink)}
+.mem.meet{box-shadow:0 0 0 3px var(--hi);border-color:var(--hi)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid}
+.msg{margin-top:14px;font-size:15px;min-height:48px}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.sc .l{display:flex;justify-content:space-between;font-size:13px;gap:6px}
+.sc .t{position:relative;height:8px;border-radius:4px;background:var(--line);margin-top:3px}
+.sc .f{height:100%;border-radius:4px;background:var(--mut);transition:width .5s}
+.sc .f.ok{background:var(--hi)}
+.sc .th{position:absolute;left:60%;top:-4px;bottom:-4px;border-left:2px dashed var(--ink);opacity:.5}
+.cards{display:grid;gap:10px;margin-top:14px}
+.rc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.rc h3{margin:0 0 6px;font-size:15px;font-weight:800}
+.rc p{margin:4px 0 0;font-size:14px}
+.rc ul{margin:4px 0 0;padding-left:18px;font-size:14px}
+.verd{font-weight:800;font-size:17px}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
+.sb{border:1px solid var(--line);border-radius:12px;padding:12px}
+.sb.core{background:var(--hi);border-color:var(--hi);color:var(--hiInk)}
+.sb.core .small{color:var(--hiInk)}
+.sb b{font-weight:800;font-size:16px}
+.sb p{margin:4px 0 0;font-size:14px}
+.who{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:13px}
+.st{font-size:12px;font-weight:700;opacity:.7;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
 .card{border:1px solid var(--line);border-radius:12px;padding:14px}
 .card b{font-weight:800}
 .card p{margin:6px 0 0;font-size:14px}
 .tag{font-size:12px;font-weight:700;color:var(--mut)}
-.hr{border-top:1px solid var(--line)}
-@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.file{position:static}.st:not(.on) p{display:none}}
-@media(prefers-reduced-motion:reduce){.token{transition:none}}
+@media(max-width:600px){.it,.mem{font-size:13px;padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <section class="band">
-<h1>Wie ein Fund durch den Edge-Finder läuft</h1>
-<p class="lead">Jede Station ist ein eigener Agent mit eigenem Gedächtnis. Die Strecke zeigt, wo der Fund gerade ist und wer arbeitet. Die Akte wächst mit: Gelb ist das, was an dieser Station neu dazukommt, darüber steht kurz, was vorher passiert ist.</p>
-<div class="bar" role="group" aria-label="Beispiel wählen" id="cases"></div>
-<div class="bar">
-<button id="play" aria-pressed="false">▶ Abspielen</button>
-<button id="prev">← Zurück</button>
-<button id="next">Weiter →</button>
-<span class="small">Beispiele mit erfundenen Werten.</span>
+<h1>Wo sich im Edge-Finder Gedanken treffen</h1>
+<p class="lead">Kreativität entsteht, wo sich mindestens zwei Gedanken treffen. Im Arbeitsraum liegen neue Infos und das Wissen des Agenten gleichzeitig nebeneinander. Fäden zeigen, wo sie sich überlappen. Erst wenn sich genug Fäden sammeln, wird daraus ein neuer Gedanke, und der muss dann gegen Gegenthesen bestehen.</p>
+<div class="bar" id="sc" role="group" aria-label="Beispiel wählen"></div>
+<div class="stages" id="stg"></div>
+<div class="table">
+<div class="ws" id="ws"><svg id="sv" aria-hidden="true"></svg>
+<div><div class="colh">Neue Infos im Arbeitsraum</div><div id="ins"></div></div>
+<div><div class="colh">Wissen des Agenten (Job, Hobby, Familie)</div><div id="mems"></div></div>
 </div>
-<div class="stage">
-<div class="track" id="track"><div class="rail"></div><div class="loop" id="loop"></div><div class="token" id="token" aria-hidden="true"></div>
-<div class="small" style="margin-bottom:6px;font-weight:700">Quellen</div>
-<div class="src" id="src"></div>
-<div id="stations"></div>
+<div class="legend"><span><i style="border-color:var(--form)"></i>gleiche Form</span><span><i style="border-color:var(--rol)"></i>gleiche Rolle</span><span><i style="border-color:var(--akt)"></i>gleiche Akteure</span><span><i style="border-color:var(--zeit)"></i>gleiche Zeit</span></div>
 </div>
-<aside class="file" aria-live="polite"><h3>Fallakte</h3><div class="t" id="ftitle"></div><div id="lines"></div><div id="stamp"></div></aside>
-</div>
+<div class="bar"><button id="prev">← Zurück</button><button id="next">Weiter →</button><button id="rst">Von vorn</button><span class="small">Beispiele mit erfundenen Inhalten.</span></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="scores" id="scores"></div>
+<div class="cards" id="cards"></div>
 </section>
 
 <section class="band hr">
-<h2>Gehirntypen: jeder wirkt einzeln an seiner Stelle</h2>
-<p class="lead">Nicht alle gleichzeitig, sondern nacheinander, jeder dort, wo sein Denkstil hilft. Ob er etwas bringt, zeigt der Vergleich mit der Normal-Variante.</p>
+<h2>Wo der Arbeitsraum in der Strecke sitzt</h2>
+<p class="lead">Jede Station ist ein eigener Agent mit eigenem Gedächtnis. Erinnerung und Arbeitsraum arbeiten hin und her, alles andere läuft der Reihe nach.</p>
+<div class="st-grid" id="strecke"></div>
+</section>
+
+<section class="band hr">
+<h2>Sieben Sicherungen gegen Zurechtbiegen</h2>
+<p class="lead">Lieber verwerfen als verbiegen. Bevor ein Gedanke an echte Daten darf, muss er hier durch. Das Urteil ist bewusst grob: passt, geparkt oder verworfen.</p>
+<div class="grid" id="sich"></div>
+</section>
+
+<section class="band hr">
+<h2>Gehirntypen: jeder an seiner Stelle</h2>
+<p class="lead">Nicht alle gleichzeitig, sondern jeder dort, wo sein Denkstil hilft. Ob er etwas bringt, zeigt der Vergleich mit der Normal-Variante.</p>
 <div class="grid" id="types"></div>
 </section>
 
 <section class="band hr">
-<h2>Gedächtnisse</h2>
-<p class="lead">Wo was gespeichert wird. Abruf wie im Gedächtnismodell ACT-R: Frisches zählt stark, ein Rest bleibt lange, Wiederholung frischt auf, etwas Zufall bei jedem Abruf.</p>
-<div class="grid" id="mems"></div>
-</section>
-
-<section class="band hr">
-<h2>Quer durch alles</h2>
-<div class="grid" id="cross"></div>
-<p class="small" style="margin-top:22px">Stand 01.12.2026 · Grundlage docs/09-bauplan.md · „Annahme“ heißt: noch von Jonah zu bestätigen.</p>
+<h2>Gedächtnisse und Grundsätze</h2>
+<div class="grid" id="mem2"></div>
+<p class="small" style="margin-top:22px">Stand v0.11 · 04.12.2026 · Grundlage docs/09-bauplan.md (v1.1) · Diese Seite wird bei jeder Änderung am Bauplan mit aktualisiert. „Annahme“ heißt: noch von Jonah zu bestätigen.</p>
 </section>
 
 <script>
 {
-const T={ads:['ADS · Streuner','var(--ads)'],asp:['Asperger · Spezialist','var(--asp)'],adhs:['ADHS · Springer','var(--adhs)'],mild:['Mildes Asperger · Querdenker','var(--mild)'],norm:['Normal · Vergleich','var(--norm)'],auto:['automatisch','var(--auto)']};
-const S=[
-{n:'Eingang',vb:'Thalamus',st:'teils gebaut',p:'Liest breit mit, ohne Ziel. Der Kartograf führt die Karte der Welten und schlägt neue Quellen vor.',w:[['ads','Streuner'],['auto','Sammler + Kartograf']]},
-{n:'Überraschung',vb:'Salienznetz',st:'teils gebaut',p:'Was hätte ich in dieser Welt nicht erwartet? Zahlen-Detektoren, Text-Überraschung, „Wandern“, Gewöhnung.',w:[['auto','Detektoren']]},
-{n:'Erinnerung',vb:'Hippocampus',st:'geplant',p:'Taucht tief ein, knackt Regeln, baut die Systemkarte, ordnet die Rolle zu, holt ähnliche Fälle und Skizzen.',w:[['asp','Spezialist']]},
-{n:'Verbinden',vb:'Ruhenetz',st:'geplant',p:'Biografie-Agenten verbinden über den gleichen Kern, gezielt und mit Zufall aus fremden Branchen. Nachts: Mischphase.',w:[['adhs','Springer'],['mild','Querdenker'],['auto','Erklär-Agent']]},
-{n:'Bewerten',vb:'Kontrollnetz',st:'spezifiziert',p:'Erst jetzt: welche Daten, welcher Takt, welcher Versatz. Strenger Test gegen Zufall, schon bekannt?',w:[['auto','Prüfer']]},
-{n:'Lernen',vb:'Dopamin',st:'geplant',p:'Wer hat getroffen? Mehr Zeit für gute Varianten, Regeln aus Irrtümern, in der Nähe weitersuchen. Rückmeldung an Erinnerung.',w:[['auto','Rückmeldung']]}];
-const SRC=['Reddit','Discord','YouTube','Google','Foren','Fan-Seiten','Patchnotes','Marktplätze','Pegelonline','SMARD'];
-const C=[
-{id:'roblox',name:'Roblox-Preise',title:'Limited-Preise in Roblox fallen',end:'Bestanden',col:'var(--asp)',steps:[
-[['ads','Quelle: Reddit, r/roblox · 14:02'],['ads','Welt: Roblox'],['ads','Rohtext: „Mein Limited hat über Nacht die Hälfte an Wert verloren“']],
-[['auto','Wirtschafts-Wörter 8× häufiger als sonst in dieser Welt'],['auto','Neu im Welt-Tagebuch: „UGC Limiteds“'],['auto','Wandern: Limiteds werden jetzt wie eine Geldanlage beschrieben'],['auto','Priorität hoch → weiter']],
-[['asp','Rolle: Knappheit, Markt mit Preisen'],['asp','Systemkarte: Spieler → Robux → Limiteds → Creator → Umsatz → Aktie'],['asp','Regel geknackt: der RAP-Preis läuft echten Verkäufen hinterher'],['asp','Skizze: Limited-Preise seit 2 Wochen fallend'],['asp','Ähnlicher Fall: Steam-Kisten nach einem Update']],
-[['adhs','Biografie „Gamer, Hobby: Börse, Angeln“ springt: Roblox-Aktie · Spielwaren-Händler · Gutscheinkarten'],['mild','Querdenker wählt: Roblox-Aktie über Fan-Seiten-Preise (ungewöhnlicher Weg, Kette passt)'],['auto','Erklär-Agent: Lücke bei Wahrnehmung, Anleger lesen keine Fan-Seiten'],['auto','Vermutung: Fallende Limited-Preise kündigen schwächeren Quartalsumsatz an'],['auto','Versiegelt vor jedem Test']],
-[['auto','Gewählt: Fan-Seiten-Preise + Quartalsumsatz, Takt Woche, Versatz 2–12 Wochen'],['auto','Schon bekannt? Keine Treffer'],['auto','Test auf Änderungen, versiegelter Datenteil einmal geöffnet'],['auto','Besser als 95 % der Zufallsvermutungen'],['auto','Echte Vorhersage festgeschrieben, Ergebnis wird abgewartet']],
-[['auto','+1 für Streuner, Spezialist, Springer, Querdenker'],['norm','Normal-Variante hatte diese Verbindung nicht'],['auto','Archiv: beste Idee der Nische Spiele × Knappheit × Wochen'],['auto','Nächster Tipp: in der Nähe suchen, andere Spiele-Shops'],['auto','Rückmeldung an Erinnerung']]]},
-{id:'rhein',name:'Rhein-Pegel',title:'Rhein bei Kaub fällt eine Woche lang',end:'Irrtumsliste',col:'var(--adhs)',fail:4,steps:[
-[['auto','Quelle: Pegelonline, Kaub, alle 15 Minuten'],['auto','Welt: Rhein-Schifffahrt'],['auto','Wert: 136 cm']],
-[['auto','7-Tage-Trend: −125 cm in Köln'],['auto','Priorität mittel → weiter']],
-[['asp','Rolle: Engpass'],['asp','Systemkarte: Pegel → Ladung je Schiff → Frachtpreis → Lieferungen'],['asp','Skizze: Kaub fällt seit einer Woche'],['asp','Ähnlicher Fall: Niedrigwasser 2018']],
-[['adhs','Biografie „Logistiker, Hobby: Angeln, Kochen“ springt: Frachtpreise · Chemie-Aktien · Heizöl'],['mild','Querdenker wählt: Heizöl-Endpreise am Oberrhein'],['auto','Erklär-Agent: Lücke bei „Folgen ableiten“'],['auto','Vermutung: Fallender Pegel kündigt steigende Heizölpreise am Oberrhein an'],['auto','Versiegelt vor jedem Test']],
-[['auto','Gewählt: Pegel + Heizölpreise, Takt Tag, Versatz 3–30 Tage'],['auto','Schon bekannt? Ja, in der Fachpresse oft beschrieben'],['auto','Durchgefallen → Irrtumsliste: Kette bricht bei Wahrnehmung, der Markt kennt den Pegel schon']],
-[['auto','Lehre: öffentliche Daten mit großem Medienecho sind meist schon eingepreist'],['norm','Normal-Variante hatte dieselbe Idee, also nicht neu'],['auto','Irrtum gespeichert, wird nicht nochmal geträumt'],['auto','Rückmeldung an Erinnerung']]]},
-{id:'strom',name:'Netzlast',title:'Stromverbrauch etwas höher als sonst',end:'Gespeichert',col:'var(--norm)',stop:1,steps:[
-[['auto','Quelle: SMARD, Netzlast, stündlich'],['auto','Welt: Strommarkt'],['auto','Wert: 69 100 MWh']],
-[['auto','Abweichung unter der Schwelle → unauffällig'],['auto','Nicht weitergereicht, aber im Archiv gespeichert. Abweichungen werden nie weggeworfen.']]]}];
-const TY=[['ads','Eingang','Breite, „undichte“ Aufmerksamkeit. Nimmt nebenbei auf, was andere überlesen.'],['asp','Erinnerung','Glaubt keiner fertigen Beschreibung. Baut aus Details eigene Regeln und Systemkarten. Thiel-These.'],['adhs','Verbinden','Springt schnell zwischen fernen Wissenskreisen, viele Ideen.'],['mild','Verbinden, danach','Gesenktes Gewicht auf Konsens. Wählt die ungewöhnlichste Idee, die noch trägt. Annahme.'],['norm','jede Station','Kein eigener Ast. Macht jeden Schritt parallel mit, damit wir sehen, ob ein Typ etwas bringt. Annahme.']];
-const ME=[['Welt-Tagebücher','Überraschung','Was in jeder Welt normal ist. Anfangs leer.'],['Episoden-Archiv','Erinnerung','Jeder Fund mit Kontext, auch die unauffälligen.'],['Systemkarten','Erinnerung','Speicher, Flüsse, Engpässe, Verzögerungen, Regeln je Welt.'],['Skizzen-Gedächtnis','Erinnerung','Grobe Formen statt Zahlen, plus Ereignis-Ticker. Jeder Agent kennt nur die Skizzen seiner Biografie.'],['Irrtumsliste','Bewerten → Lernen','Wo die Kette gebrochen ist. Daraus werden Regeln.'],['Neuheits-Archiv','Lernen','Je Nische die beste geprüfte Idee, Neuheit gemessen an der Signalkurve.']];
-const CR=[['Ereignis-Log','Jede Station schreibt jeden Schritt mit. Daraus wird diese Ansicht später live und als Wiederholung.','teils gebaut'],['Inseln','Mehrere Gehirne laufen parallel, auch je Problem ein eigenes. Schwächere werden neu gestartet, eine Insel schaut mit frischen Augen.','geplant'],['Mischphase nachts','Gewichteter Zufall: Auffälliges, offene Fragen und Frisches kommen öfter dran. Ein Weite-Regler bestimmt, wie weit gesprungen wird.','geplant'],['Varianten statt Regeln','Startwerte sind nur Startwerte. Was taugt, entscheiden die Treffer.','Grundsatz'],['Vermutung zuerst','Welche Daten, welcher Takt, welcher Versatz: entscheidet die Vermutung, ganz am Ende.','Grundsatz'],['Mac Mini','Alles läuft lokal, alle 15 Minuten ein Lauf.','gebaut']];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dot=k=>`<span class="dot" style="background:${T[k][1]}"></span>`;
-let ci=0,k=0,timer=null;
 const $=id=>document.getElementById(id);
-$('src').innerHTML=SRC.map(s=>`<span class="chip">${s}</span>`).join('');
-$('cases').innerHTML=C.map((c,i)=>`<button data-c="${i}" aria-pressed="${i==0}">${c.name}</button>`).join('');
-$('stations').innerHTML=S.map((s,i)=>`<div class="st" id="s${i}" tabindex="0" role="button" aria-label="Station ${i+1}: ${s.n}"><h3>${i+1} ${s.n} <span class="vb">${s.vb}</span><span class="stat">${s.st}</span></h3><p>${s.p}</p><div class="who">${s.w.map(w=>`<span>${dot(w[0])}${w[1]}</span>`).join('')}</div></div>`+(i==1?'<div class="side" id="sd1">Unauffällig → gespeichert, nicht weitergereicht</div>':'')+(i==4?'<div class="side" id="sd4">Durchgefallen → Irrtumsliste</div>':'')).join('');
-$('types').innerHTML=TY.map(t=>`<div class="card"><b>${dot(t[0])} ${T[t[0]][0]}</b><div class="tag">wirkt bei: ${t[1]}</div><p>${t[2]}</p></div>`).join('');
-$('mems').innerHTML=ME.map(m=>`<div class="card"><b>${m[0]}</b><div class="tag">${m[1]}</div><p>${m[2]}</p></div>`).join('');
-$('cross').innerHTML=CR.map(m=>`<div class="card"><b>${m[0]}</b><div class="tag">${m[2]}</div><p>${m[1]}</p></div>`).join('');
-function last(){return C[ci].steps.length-1}
-function place(){const tr=$('track').getBoundingClientRect(),a=$('s'+k).getBoundingClientRect();$('token').style.top=(a.top-tr.top+a.height/2-10)+'px';
-const s2=$('s2').getBoundingClientRect(),s5=$('s5').getBoundingClientRect();const L=$('loop');L.style.top=(s2.top-tr.top+s2.height/2)+'px';L.style.height=(s5.top-s2.top)+'px';}
-function draw(){const c=C[ci];
-S.forEach((s,i)=>{const e=$('s'+i);e.classList.toggle('on',i==k);e.classList.toggle('off',i>last())});
-$('sd1').classList.toggle('act',!!c.stop&&k>=1);$('sd4').classList.toggle('act',c.fail==4&&k>=4);
-$('ftitle').textContent=c.title;
-let h='';c.steps.slice(0,k+1).forEach((st,i)=>{if(i<k){h+=`<div class="ln old"><span class="n">${i+1}</span><span><b>${S[i].n}:</b> ${st.map(l=>esc(l[1])).join(' · ')}</span></div>`}else st.forEach(l=>{h+=`<div class="ln new"><span class="n">${i+1}</span><span>${esc(l[1])}<span class="by">${dot(l[0])} ${T[l[0]][0]} · ${S[i].n}</span></span></div>`})});
-$('lines').innerHTML=h;
-$('stamp').innerHTML=k==last()?`<span class="stamp" style="color:${c.col}">${c.end}</span>`:'';
-$('prev').disabled=k==0;$('next').textContent=k==last()?'Von vorn ↺':'Weiter →';
-document.querySelectorAll('#cases button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==ci));
-place();}
-function step(){k=k>=last()?0:k+1;draw()}
-function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Abspielen';$('play').setAttribute('aria-pressed','false')}
-$('next').onclick=()=>{stop();step()};
-$('prev').onclick=()=>{stop();if(k>0){k--;draw()}};
-$('play').onclick=()=>{if(timer){stop();return}timer=setInterval(step,2600);$('play').textContent='❚❚ Pause';$('play').setAttribute('aria-pressed','true')};
-$('cases').onclick=e=>{const b=e.target.closest('button');if(!b)return;ci=+b.dataset.c;k=0;draw()};
-S.forEach((s,i)=>{const e=$('s'+i);const go=()=>{if(i<=last()){stop();k=i;draw()}};e.onclick=go;e.onkeydown=ev=>{if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();go()}}});
-document.addEventListener('keydown',e=>{if(e.target.tagName=='BUTTON')return;if(e.key=='ArrowRight'){stop();if(k<last()){k++;draw()}}if(e.key=='ArrowLeft'){stop();if(k>0){k--;draw()}}});
-const ro=new ResizeObserver(place);ro.observe($('track'));
-draw();
+const COL={form:'var(--form)',rol:'var(--rol)',akt:'var(--akt)',zeit:'var(--zeit)'};
+const MEM=[
+{t:'Sneaker-Drops: Resale-Preise springen',w:'Sneaker',f:{form:'zackig',akt:'Sammler',rol:'knappes Gut'}},
+{t:'Neuauflage eines Sneakers drückt alte Preise',w:'Sneaker',f:{rol:'Angebot steigt'}},
+{t:'Resale-Kurve: Sprung, dann langsam runter',w:'Sneaker',f:{form:'Sprung, dann fallend'}},
+{t:'Strom: Lastspitzen jeden Abend',w:'Strom',f:{form:'zackig',zeit:'abends'}},
+{t:'Tankstelle: Vorrat sinkt im Sägezahn',w:'Tankstelle',f:{rol:'Vorrat',form:'Sägezahn'}},
+{t:'Rhein: Pegel fällt, Fracht wird teurer',w:'Rhein',f:{rol:'Engpass'}}];
+const WORLDS=['Sneaker','Strom','Tankstelle','Rhein'];
+const STG=['Gleichzeitig an','Teil weckt Ganzes','Wellen treffen sich','Abbilden','Übertragen','Gegenprüfen'];
+const C=[
+{n:'Roblox × Sneaker',ins:[
+{t:'Forum: „Preise gehen dauernd rauf und runter“',s:'Text · Roblox',f:{form:'zackig',akt:'Sammler'}},
+{t:'Patchnotes: eine neue Item-Art kommt',s:'Text · Roblox',f:{rol:'Angebot steigt'}},
+{t:'Screenshot eines Preis-Charts',s:'Bild · Roblox',f:{form:'Sprung, dann fallend'}}],
+steps:[
+{g:0,m:'Im Arbeitsraum ist nur Platz für wenige Stücke. Rechts liegt, was der Agent schon weiß. Gleich kommen nacheinander drei Infos aus Roblox, jede wird mit allem gleichzeitig verglichen.'},
+{g:1,in:1,m:'Ein Forumsbeitrag ohne ein einziges Börsenwort holt zwei Erinnerungen herein: Sneaker-Drops (gleiche Form, gleiche Akteure) und Strom-Lastspitzen (nur gleiche Form).'},
+{g:2,in:2,m:'Die Patchnotes passen zur Sneaker-Neuauflage: gleiche Rolle. Bei Sneaker sind es jetzt 3 Fäden aus 2 Quellen. Die Schwelle ist erreicht: Treffpunkt.'},
+{g:2,in:3,m:'Ein Bild bestätigt die Kurvenform. 4 Fäden aus 3 Quellen. Strom bleibt bei einem Faden: Zufall, zu schwach.'},
+{g:3,card:['Abbilden','<p>Was entspricht sich, frei benannt:</p><ul><li>Sneaker-Neuauflage ↔ neue Item-Art</li><li>Begehrtes Sneaker-Modell ↔ altes Limited-Item</li><li>Sneakerheads ↔ Roblox-Sammler</li></ul><p><b>Wo es bricht:</b> Roblox kann beliebig viele neue Items herausbringen, ein Sneaker-Hersteller nicht.</p>'],m:'Die KI legt beide Gedanken nebeneinander. Sie benennt, was sich entspricht, und auch, wo es nicht passt.'},
+{g:4,card:['Verschmolzener Gedanke','<p><b>„Jede neue Item-Art drückt die Preise alter Limiteds, wahrscheinlich stärker als bei Sneakern.“</b></p><p class="small">Dieser Satz stand in keiner der beiden Welten. Noch keine Handelsidee, nur ein neuer Gedanke.</p>'],m:'Was bei Sneakern bekannt ist, wird für Roblox vorhergesagt. Der Bruch von eben macht den Gedanken sogar schärfer.'},
+{g:5,card:['Gegenprüfen','<ul><li><b>Gegenthese 1:</b> „Die Preise fallen wegen Ferienende, nicht wegen neuer Items.“ Schlägt teilweise an → wird Prüfpunkt für den Datentest.</li><li><b>Gegenthese 2:</b> „Sammler wechseln nur, das Geld bleibt gleich.“ Schlägt nicht an, der Gedanke sagt nur etwas über alte Preise.</li><li><b>Abbruchregel:</b> alle zentralen Teile haben ein Gegenstück, keine Zusatzannahme → kein Abbruch.</li><li><b>Fangpaare heute:</b> 3 von 3 Unsinnspaaren abgelehnt → der Richter ist verlässlich.</li></ul><p class="verd" style="color:var(--ok)">Urteil: passt → weiter zum Datentest</p>'],m:'Bevor der Gedanke an echte Daten darf, muss er gegen Gegenthesen bestehen. Hier hält er.'}]},
+{n:'Roblox × Strom',ins:[
+{t:'Forum: „Server sind abends ständig überlastet“',s:'Text · Roblox',f:{form:'zackig',zeit:'abends'}},
+{t:'Statusseite: Ping-Spitzen ab 19 Uhr',s:'Zahlen · Roblox',f:{form:'zackig',zeit:'abends'}}],
+steps:[
+{g:0,m:'Dieses Beispiel zeigt eine Falle: Fäden, die nach viel aussehen, aber nichts bedeuten.'},
+{g:1,in:1,m:'Überlastete Server am Abend holen die Strom-Lastspitzen herein: gleiche Form, gleiche Zeit. Zwei Fäden auf einmal.'},
+{g:2,in:2,m:'Eine zweite Quelle zeigt dasselbe. Strom hat jetzt 4 Fäden, also über der Schwelle. Rein vom Zählen her wäre das ein Treffpunkt.'},
+{g:3,card:['Abbilden','<ul><li>Andrang der Spieler ↔ Stromverbrauch</li><li>abends ↔ abends</li></ul><p><b>Wo es bricht:</b> Es gibt nichts, was das eine mit dem anderen verbindet. Beides passiert nur zur selben Zeit.</p>'],m:'Schon beim Abbilden fehlt das Verbindungsstück. Der Versuch wird trotzdem bis zum Gegenprüfen durchgespielt.'},
+{g:4,card:['Versuchter Gedanke','<p>„Der Andrang bei Roblox treibt den Strompreis?“</p><p class="small">Klingt nach etwas, ist aber zurechtgebogen.</p>'],m:'Hier würde eine KI ohne Sicherungen gerne eine Idee daraus machen.'},
+{g:5,card:['Gegenprüfen','<ul><li><b>Gegenthese:</b> „Beides folgt nur dem Tagesrhythmus der Menschen.“ Schlägt voll an.</li><li><b>Abbruchregel:</b> Es bräuchte zwei Zusatzannahmen („Spieler verbrauchen spürbar Strom“, „das bewegt den Preis“) → Abbruch.</li></ul><p class="verd" style="color:var(--no)">Urteil: passt nicht → Irrtumsliste</p><p class="small">Eintrag: „Gemeinsame Ursache Tagesrhythmus, kein eigener Zusammenhang.“ Dieses Paar wird nicht nochmal versucht.</p>'],m:'Viele Fäden sind kein Beweis. Die Gegenthese deckt auf, dass beides dieselbe Ursache hat.'}]},
+{n:'Roblox × Tankstelle',ins:[
+{t:'Forum: Spieler horten Robux vor Events',s:'Text · Roblox',f:{rol:'Vorrat',akt:'Horter'}},
+{t:'Chart: Robux-Bestände sinken nach Events im Sägezahn',s:'Bild · Roblox',f:{form:'Sägezahn'}}],
+steps:[
+{g:0,m:'Dieses Beispiel zeigt, was passiert, wenn es noch nicht reicht.'},
+{g:1,in:1,m:'Horten vor Events holt die Tankstelle herein: gleiche Rolle, ein Vorrat, der aufgefüllt und verbraucht wird.'},
+{g:2,in:2,m:'Das Chart passt zur Sägezahn-Form. Tankstelle hat 2 Fäden. Für einen Treffpunkt reicht das noch nicht.'},
+{g:5,card:['Ergebnis','<p class="verd" style="color:var(--mid)">Zu wenig → geparkt</p><p>Die Ahnung bleibt gespeichert. Sie kommt wieder in den Arbeitsraum, wenn eine neue Info die Lücke füllt. Es wird nichts zurechtgebogen.</p>'],m:'Lieber warten als verbiegen. Geparkte Ahnungen sind kein Fehler, sie sind Vorrat für später.'}]}];
+const S=[
+['1 Eingang','Thalamus','Liest breit mit: Reddit, Discord, YouTube, Google, Foren, Fan-Seiten, Marktplätze, Messwerte.',[['ADS','Streuner'],['','Sammler, Kartograf']],'teils gebaut'],
+['2 Überraschung','Salienznetz','Was hätte ich in dieser Welt nicht erwartet? Nur Auffälliges kommt in den Arbeitsraum, der Rest wird gespeichert.',[['','Detektoren']],'teils gebaut'],
+['3 Erinnerung','Hippocampus','Systemkarten, Skizzen, Episoden. Liefert dem Arbeitsraum passende Stücke, sobald ein Merkmal übereinstimmt.',[['Asperger','Spezialist']],'geplant'],
+['4 Arbeitsraum','Ruhenetz','Neue Infos und Wissen gleichzeitig. Fäden sammeln sich, Treffpunkte entstehen, Abbilden, Übertragen. Nachts: Mischphase.',[['ADHS','Springer'],['mild. Asperger','Querdenker']],'geplant',1],
+['5 Bewerten','Kontrollnetz','Erst Gegenprüfen mit den sieben Sicherungen, dann Datentest: Daten, Takt und Versatz wählt die Vermutung.',[['','Gegenanwalt, Richter, Prüfer']],'spezifiziert'],
+['6 Lernen','Dopamin','Wer hatte Treffer? Regeln aus Irrtümern, in der Nähe weitersuchen. Rückmeldung an Erinnerung.',[['','Rückmeldung']],'geplant']];
+const SI=[
+['Gegenthesen wie Peter Thiel','Zu jedem Gedanken Gegenthesen aufstellen und abwägen, ob sie wirklich anschlagen. Was teilweise anschlägt, wird Prüfpunkt für den Datentest.','Vorbild: Thiel'],
+['Merkmal für Merkmal','Einzeln vergleichen statt nach Gesamteindruck.','Vorbild: Patentprüfung'],
+['Gegenbeweise zuerst','Zählt, was eine Verbindung widerlegt, nicht was sie stützt.','Vorbild: Geheimdienst-Analyse (Heuer)'],
+['Ankläger, Verteidiger, Richter','Einer schlägt vor, einer zerlegt, ein dritter entscheidet blind.','Vorbild: Gericht, Red Team'],
+['Fangpaare untermischen','Bewusst unsinnige Paare. Nimmt der Richter sie an, ist er nicht verlässlich.','Vorbild: Flughafen-Röntgenkontrolle'],
+['Abbruchregel vorher','Zentraler Teil ohne Gegenstück oder mehr als zwei Zusatzannahmen: Schluss. Startwert, wird nachgestellt.','Vorbild: Pre-mortem'],
+['Nein ist normal','Die meisten Paare fallen durch. Sagt der Richter fast immer Ja, ist das ein Warnsignal.','Vorbild: Patentämter, Forschung']];
+const TY=[['ADS · Streuner','1 Eingang','Breite, „undichte“ Aufmerksamkeit. Nimmt nebenbei auf, was andere überlesen.'],['Asperger · Spezialist','3 Erinnerung','Glaubt keiner fertigen Beschreibung, baut aus Details eigene Regeln und Systemkarten. Thiel-These.'],['ADHS · Springer','4 Arbeitsraum','Springt zwischen fernen Wissenskreisen, viele Verbindungen.'],['Mildes Asperger · Querdenker','4 Arbeitsraum, danach','Wählt die ungewöhnlichste Verbindung, die noch trägt. Annahme.'],['Normal · Vergleich','jede Station','Macht jeden Schritt parallel mit, damit sichtbar wird, ob ein Typ etwas bringt. Annahme.']];
+const ME=[['Welt-Tagebücher','Was in jeder Welt normal ist, anfangs leer.'],['Skizzen-Gedächtnis','Grobe Formen statt Zahlen, plus Ereignis-Ticker. Jeder Agent kennt nur die Skizzen seiner Biografie.'],['Systemkarten und Episoden','Wie eine Welt funktioniert und was dort schon passiert ist. Abruf wie im Gedächtnismodell ACT-R.'],['Geparkte Ahnungen','Paare mit zu wenig Fäden. Kommen zurück, wenn eine neue Info passt.'],['Irrtumsliste','Was nicht passte und warum. Dasselbe Paar wird nicht nochmal versucht.'],['Grundsätze','Gedanken zusammenführen kommt vor Handelsideen. Vermutung zuerst, Daten am Ende. Lieber verwerfen als verbiegen.']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('strecke').innerHTML=S.map(s=>`<div class="sb${s[5]?' core':''}"><b>${s[0]}</b> <span class="small">${s[1]}</span><p>${s[2]}</p><div class="who">${s[3].map(w=>`<span>${w[0]?'<b style="font-size:13px">'+w[0]+'</b> · ':''}${w[1]}</span>`).join('')}</div><div class="st">${s[4]}</div></div>`).join('');
+$('sich').innerHTML=SI.map((s,i)=>`<div class="card"><b>${i+1}. ${s[0]}</b><div class="tag">${s[2]}</div><p>${s[1]}</p></div>`).join('');
+$('types').innerHTML=TY.map(t=>`<div class="card"><b>${t[0]}</b><div class="tag">wirkt bei: ${t[1]}</div><p>${t[2]}</p></div>`).join('');
+$('mem2').innerHTML=ME.map(m=>`<div class="card"><b>${m[0]}</b><p>${m[1]}</p></div>`).join('');
+$('stg').innerHTML=STG.map((s,i)=>`<span class="stg" id="g${i}">${i+1} ${s}</span>`).join('');
+$('mems').innerHTML=MEM.map((m,i)=>`<div class="mem" id="m${i}">${esc(m.t)}<span class="tg">${m.w}</span></div>`).join('');
+let ci=0,k=0,lastL=[],lastN=0;
+$('sc').innerHTML=C.map((c,i)=>`<button data-i="${i}">${c.n}</button>`).join('');
+function shown(){let n=0;for(let i=0;i<=k;i++)if(C[ci].steps[i].in)n=C[ci].steps[i].in;return n}
+function links(n){const L=[];C[ci].ins.slice(0,n).forEach((x,i)=>MEM.forEach((m,j)=>{for(const d in x.f)if(m.f[d]&&m.f[d]==x.f[d])L.push([i,j,d])}));return L}
+function render(){const c=C[ci],st=c.steps[k],n=shown(),L=links(n);
+document.querySelectorAll('#sc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==ci));
+STG.forEach((s,i)=>{const e=$('g'+i);e.classList.toggle('on',i==st.g);e.classList.toggle('done',i<st.g)});
+let h='';c.ins.forEach((x,i)=>{h+=i<n?`<div class="it${i==n-1&&st.in?' new':''}" id="i${i}">${esc(x.t)}<span class="tg">${x.s}</span></div>`:`<div class="it empty" id="i${i}">kommt noch …</div>`});
+$('ins').innerHTML=h;
+const sc={};WORLDS.forEach(w=>sc[w]=0);L.forEach(l=>sc[MEM[l[1]].w]++);
+MEM.forEach((m,j)=>{const e=$('m'+j);const hit=L.some(l=>l[1]==j);e.classList.toggle('hit',hit);e.classList.toggle('meet',hit&&sc[m.w]>=3&&st.g>=2)});
+$('scores').innerHTML=WORLDS.map(w=>{const v=sc[w];return `<div class="sc"><div class="l"><span>Roblox ↔ ${w}</span><span>${v} ${v==1?'Faden':'Fäden'}${v>=3?' · Treffpunkt':''}</span></div><div class="t"><div class="f${v>=3?' ok':''}" style="width:${Math.min(100,v*20)}%"></div><div class="th" title="Schwelle 3"></div></div></div>`}).join('');
+$('msg').textContent=st.m;
+let cd='';for(let i=0;i<=k;i++){const s=c.steps[i];if(s.card)cd+=`<div class="rc"><h3>${s.card[0]}</h3>${s.card[1]}</div>`}
+$('cards').innerHTML=cd;
+$('prev').disabled=k==0;$('next').disabled=k==c.steps.length-1;
+lastL=L;lastN=n;requestAnimationFrame(()=>lines(L,n))}
+function lines(L,n){const ws=$('ws'),sv=$('sv'),r=ws.getBoundingClientRect();let h='';
+const cnt={};L.forEach(l=>{const key=l[0]+'-'+l[1];cnt[key]=(cnt[key]||0)+1});const used={};
+L.forEach(l=>{const a=$('i'+l[0]).getBoundingClientRect(),b=$('m'+l[1]).getBoundingClientRect();const key=l[0]+'-'+l[1];used[key]=used[key]||0;const off=(used[key]-(cnt[key]-1)/2)*6;used[key]++;
+const x1=a.right-r.left,y1=a.top-r.top+a.height/2+off,x2=b.left-r.left,y2=b.top-r.top+b.height/2+off,mx=(x1+x2)/2;
+h+=`<path d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" fill="none" stroke="${COL[l[2]]}" stroke-width="3" stroke-linecap="round" opacity="${l[0]==n-1?1:.4}"/>`});
+sv.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);sv.innerHTML=h}
+$('sc').onclick=e=>{const b=e.target.closest('button');if(!b)return;ci=+b.dataset.i;k=0;render()};
+$('next').onclick=()=>{if(k<C[ci].steps.length-1){k++;render()}};
+$('prev').onclick=()=>{if(k>0){k--;render()}};
+$('rst').onclick=()=>{k=0;render()};
+document.addEventListener('keydown',e=>{if(e.target.tagName=='BUTTON')return;if(e.key=='ArrowRight')$('next').click();if(e.key=='ArrowLeft')$('prev').click()});
+const ro=new ResizeObserver(()=>lines(lastL,lastN));ro.observe($('ws'));
+render();
 }
 </script>
 </body>
