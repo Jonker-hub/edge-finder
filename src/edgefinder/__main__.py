@@ -55,7 +55,15 @@ def cmd_run(backfill: bool, sources: list[str]) -> int:
 
 
 def cmd_leben(gid: str, n: int | None) -> int:
+    import fcntl
     g = gehirne.hole(gid)
+    g.db.parent.mkdir(parents=True, exist_ok=True)
+    lock = open(g.db.parent / "leben.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print(f"{g.name}: liest gerade schon (anderer Lauf), übersprungen")
+        return 0
     store, log = Store(g.db), EventLog(g.events)
     try:
         s = EingangLeben(store, log, g.charakter).run(n)
@@ -66,6 +74,7 @@ def cmd_leben(gid: str, n: int | None) -> int:
         return 0
     finally:
         store.close()
+        lock.close()
 
 
 def cmd_gehirne() -> int:

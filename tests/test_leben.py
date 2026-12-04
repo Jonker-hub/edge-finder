@@ -37,7 +37,7 @@ def fake(url, **_):
 
 
 CHAR = {
-    "id": "t", "name": "T", "lesen_pro_lauf": 5, "neustart": 0.3, "zufall": 0.1,
+    "id": "t", "name": "T", "lesen_pro_lauf": 5, "pause_s": 0, "neustart": 0.3, "zufall": 0.1,
     "phasen": [
         {"name": "Kindheit", "alter": [6, 10], "stufe": "kind", "artikel": 8, "interessen": {"Pflanzen": 2, "Käfer": 1}},
         {"name": "Jugend", "alter": [14, 18], "stufe": "jugend", "artikel": 8, "interessen": {"Chemie": 1}},

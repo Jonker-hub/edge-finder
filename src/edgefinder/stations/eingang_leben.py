@@ -25,6 +25,7 @@ class EingangLeben:
     def __init__(self, store: Store, log: EventLog, charakter: dict, rnd: random.Random | None = None):
         self.store, self.log, self.c = store, log, charakter
         self.rnd = rnd or random.Random()
+        self.pause = charakter.get("pause_s", 0.5)
 
     # Zustand liegt im Stationsgedächtnis, damit jeder Lauf dort weitermacht
     def _zustand(self) -> dict:
@@ -105,6 +106,8 @@ class EingangLeben:
                 e = self.schritt(z)
                 if e:
                     stats["gelesen"].append(e)
+                if self.pause:
+                    time.sleep(self.pause)  # höflich zum Lexikon
             except FetchError as ex:
                 stats["fehler"].append(str(ex)[:200])
                 self.log.emit(NAME, NAME, "fehler", "Lexikon nicht erreichbar", daten={"fehler": str(ex)[:200]})

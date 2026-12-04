@@ -43,12 +43,12 @@ Datei `src/edgefinder/charaktere/test-1-runde-1.json`. Sechs Phasen: Kindheit (6
 
 ## Station Eingang (gebaut, v0.17)
 
-Datei `src/edgefinder/stations/eingang_leben.py`. Pro Lauf (alle 15 Minuten) 6 Artikel:
+Datei `src/edgefinder/stations/eingang_leben.py`. Pro Lauf (alle 15 Minuten) 40 Artikel, mit 0,5 s Pause je Artikel; ein ganzes Leben (600 Artikel) dauert so etwa 4 Stunden. Sofort durchlesen: `python3 -m edgefinder leben -n 600` (etwa 10–20 Minuten). Ein Sperrschloss verhindert, dass zwei Läufe gleichzeitig lesen.
 - 30 % Neustart bei einem gewichteten Interesse der aktuellen Phase,
 - 7 % ganz zufälliger Artikel (Streuner),
 - sonst ein zufälliger Link aus dem gerade gelesenen Artikel. So driftet der Faden von selbst in andere Gebiete.
 
-Jeder Artikel wird ein **Erlebnis** (Lebensalter, Phase, Quelle, Welt, Titel, Text, Weg, Vorgänger, Links) und geht als Ereignis `eingang → gedaechtnis` ins Log. Ein ganzes Leben (600 Artikel) dauert etwa 25 Stunden.
+Jeder Artikel wird ein **Erlebnis** (Lebensalter, Phase, Quelle, Welt, Titel, Text, Weg, Vorgänger, Links) und geht als Ereignis `eingang → gedaechtnis` ins Log.
 
 Befehle: `python3 -m edgefinder gehirne` (Stand) · `python3 -m edgefinder leben -n 10` (sofort weiterlesen).
 
