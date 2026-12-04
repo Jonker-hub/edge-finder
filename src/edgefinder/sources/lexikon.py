@@ -59,4 +59,8 @@ def lesen(stufe: str, titel: str) -> dict | None:
         return None
     pg = pages[0]
     links = [l["title"] for l in pg.get("links", []) if not any(l["title"].startswith(x) or x in l["title"] for x in SKIP)]
-    return {"titel": pg["title"], "text": pg["extract"][: s["zeichen"]], "links": links, "quelle": s["quelle"]}
+    text = pg["extract"][: s["zeichen"]]
+    # Nur Links folgen, die im gelesenen Text vorkommen (nicht Quellenangaben, Navigationsleisten)
+    low = text.lower()
+    im_text = [t for t in links if t.split(" (")[0].lower() in low]
+    return {"titel": pg["title"], "text": text, "links": im_text if len(im_text) >= 3 else links, "quelle": s["quelle"]}
