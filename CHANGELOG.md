@@ -6,6 +6,10 @@ Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experi
 
 
 
+
+## v0.22 – 2026-12-05
+- Feste Steckbriefe (Merkmale-Felder) verworfen: machen Wissen statisch (Jonah). Vergleich später frei im Arbeitsraum.
+- llm.py: Sprachmodell über das Claude-Abo mit Claude Code (`claude -p`), Statusprüfung alle 6 Stunden.
 ## v0.21 – 2026-12-05
 - Gedächtnis v2: Merkmale je Stück mit Claude Haiku 5.5 (stations/merkmale.py, llm.py ohne Fremdpakete). Schlüssel aus data/anthropic_key.txt.
 ## v0.20 – 2026-12-05

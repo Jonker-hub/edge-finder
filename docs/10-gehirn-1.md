@@ -81,8 +81,9 @@ Datei `src/edgefinder/stations/gedaechtnis.py`. Läuft nach Eingang und Überras
 - **Abruf (Teil weckt Ganzes):** Hinweis-Begriffe verteilen Aktivierung auf Stücke, die sie enthalten; ein Begriff an vielen Stücken verteilt sich dünn (Fächer-Effekt); dazu Rauschen (s = 0,25). Beispiel Gehirn 1 mit „Preise, Nachfrage“: Börse, Arbitrage, Bergbau, Volkswirtschaftslehre, Arbeitsmarkt.
 - **Stand:** nach jedem Lauf die 15 hellsten Stücke und 20 hellsten Begriffe (Ereignis `gedaechtnis → arbeitsraum`).
 
-**v2 Merkmale (gebaut, wartet auf API-Schlüssel):** Datei `src/edgefinder/stations/merkmale.py`. Claude Haiku 5.5 beschreibt jedes Stück abstrakt, ohne Fachwörter der eigenen Welt: Form (Verlauf), Rolle, Akteure, Zeit, Zweck, Mechanismus (Zweck und Mechanismus getrennt, Runde 3 P2). Damit finden Partner auch ohne gleiche Wörter zusammen. Bis 150 Stücke je Lauf. Kosten Haiku 5.5: 0,10 $ je Million Eingabe-Tokens, 0,50 $ je Million Ausgabe; für das ganze bisherige Leben von Gehirn 1 (rund 470 Stücke) etwa 0,15 $. Modell austauschbar (`llm.SONNET`).
-Schlüssel: Datei `data/anthropic_key.txt` (nicht im Git) oder Umgebungsvariable `ANTHROPIC_API_KEY`.
+**Verworfen (05.12.): feste Steckbriefe** (Form, Rolle, Akteure, Zeit als Felder je Stück). Jonah: Felder machen das Wissen wieder statisch. Stattdessen findet der Takt Partner über Aktivierung, Begriffsnetz und Zufall, und das Sprachmodell vergleicht zwei Stücke erst im Arbeitsraum frei anhand ihrer Texte (Abbilden, Übertragen).
+
+**Sprachmodell:** über das Claude-Abo mit Claude Code (`claude -p`, Modell haiku, bei Bedarf sonnet oder opus), Datei `src/edgefinder/llm.py`. Jeder automatische Lauf prüft alle 6 Stunden, ob Claude Code auf dem Mac da und angemeldet ist (`data/llm_status.json`).
 
 Offen: Wortformen zusammenführen (Pflanze/Pflanzen).
 
