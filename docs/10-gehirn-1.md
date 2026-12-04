@@ -8,6 +8,9 @@ Stand 04.12.2026 · Entscheidung Jonah: neues Gehirn mit leerem Gedächtnis, Sta
 |---|---|---|---|
 | gehirn-0 | Vorbereitung | Bisheriger Stand seit 30.11.: Pegel, Strom, CS2-Kisten, Detektoren | `data/edgefinder.db` |
 | test-1-runde-1 | Test 1 · Runde 1 | Startet leer und wächst über einen künstlichen Lebenslauf auf | `data/gehirne/test-1-runde-1/` |
+| test-1-runde-2 | Test 1 · Runde 2 | Gleicher Lebenslauf, eigene Zufälle: zeigt, wie stark der Zufall das Wissen prägt | `data/gehirne/test-1-runde-2/` |
+
+Jedes Gehirn mit Lebenslauf liest in einem eigenen Prozess, alle gleichzeitig. Neues Gehirn = neue Datei in `src/edgefinder/charaktere/`.
 
 Jedes Gehirn hat eigene Datenbank und eigenes Ereignis-Log. Gehirn 0 läuft weiter, beeinflusst Gehirn 1 aber nicht.
 

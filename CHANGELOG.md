@@ -2,6 +2,11 @@
 
 Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experiments/2026-11-29-generator-test/raw/out_v4.md`.
 
+
+## v0.18 – 2026-12-04
+- Gehirn 2 „Test 1 · Runde 2“: gleicher Lebenslauf, eigene Zufälle.
+- Jedes Gehirn liest in einem eigenen Prozess, gleichzeitig.
+- Eingang Gehirn 1: beim Aufwachsen bis 300 Artikel je Lauf, 1,5 s Pause, bei Wikipedia-Bremse (429) warten, nur Links aus dem Text.
 ## v0.17 – 2026-12-04
 - Mehrere Gehirne: gehirn-0 „Vorbereitung“ (bisheriger Stand) und test-1-runde-1 „Test 1 · Runde 1“ mit leerem Gedächtnis (src/edgefinder/gehirne.py).
 - Charakter für Gehirn 1 aus den Lebensläufen von Hayek, Keynes, Ricardo, Jevons und Simon: sechs Lebensphasen mit Lesestufe und Interessen (charaktere/test-1-runde-1.json, docs/10-gehirn-1.md).

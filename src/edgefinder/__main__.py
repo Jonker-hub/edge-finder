@@ -13,6 +13,7 @@ import argparse
 import json
 import sys
 import time
+from pathlib import Path
 from datetime import datetime
 
 from . import __version__
@@ -45,12 +46,14 @@ def cmd_run(backfill: bool, sources: list[str]) -> int:
     finally:
         store.close()
     if not backfill:
-        for g in gehirne.alle():
-            if g.charakter:
-                try:
-                    cmd_leben(g.id, None)
-                except Exception as ex:  # ein Gehirn darf die anderen nie aufhalten
-                    print(f"{g.name}: Fehler {type(ex).__name__}: {ex}")
+        # Jedes Gehirn mit Lebenslauf liest in einem eigenen Prozess, alle gleichzeitig
+        import subprocess
+        procs = [(g, subprocess.Popen([sys.executable, "-m", "edgefinder", "leben", "--gehirn", g.id],
+                                             cwd=str(Path(__file__).resolve().parents[1])))
+                 for g in gehirne.alle() if g.charakter]
+        for g, p in procs:
+            if p.wait() != 0:
+                print(f"{g.name}: Prozess endete mit Code {p.returncode}")
     return 0
 
 

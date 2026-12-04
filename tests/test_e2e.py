@@ -56,13 +56,18 @@ class TestE2E(unittest.TestCase):
                  mock.patch("edgefinder.sources.smard.get_json", side_effect=fake_get_json), \
                  mock.patch("edgefinder.sources.steam.get_json", side_effect=fake_get_json), \
                  mock.patch("edgefinder.sources.steam.STEAM_PAUSE_S", 0), \
+                 mock.patch("subprocess.Popen") as popen, \
                  mock.patch("time.time", return_value=NOW + 600):
+                popen.return_value.wait.return_value = 0
                 import importlib
                 import edgefinder.__main__ as M
                 importlib.reload(M)
                 M.DB_PATH, M.EVENT_DIR = Path(d) / "db.sqlite", Path(d) / "events"
                 self.assertEqual(M.main(["backfill", "--quellen", "pegelonline", "smard"]), 0)
                 self.assertEqual(M.main(["run"]), 0)
+                gestartet = [c.args[0][-1] for c in popen.call_args_list]
+                self.assertIn("test-1-runde-1", gestartet)
+                self.assertIn("test-1-runde-2", gestartet)
                 from edgefinder.events import EventLog
                 evs = EventLog(Path(d) / "events").read()
                 arten = {e["art"] for e in evs}
