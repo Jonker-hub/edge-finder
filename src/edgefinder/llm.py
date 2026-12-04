@@ -36,17 +36,18 @@ def claude_cli() -> str | None:
     return None
 
 
-def frage(system: str, text: str, modell: str = HAIKU, timeout: int = 180) -> str:
+def frage(system: str, text: str, modell: str = HAIKU, timeout: int = 180, versuche: int = 3) -> str:
     cli = claude_cli()
     if not cli:
         raise LLMError("Claude Code nicht gefunden")
     cmd = [cli, "-p", "--model", modell, "--output-format", "json", "--append-system-prompt", system]
-    for i in range(3):
+    err = ""
+    for i in range(versuche):
         try:
             r = subprocess.run(cmd, input=text, capture_output=True, text=True, timeout=timeout,
                                env={**os.environ, "PATH": os.environ.get("PATH", "") + ":/opt/homebrew/bin:/usr/local/bin"})
         except subprocess.TimeoutExpired:
-            time.sleep(10)
+            err = f"keine Antwort nach {timeout} s (evtl. nicht angemeldet)"
             continue
         if r.returncode == 0:
             try:
@@ -60,7 +61,7 @@ def frage(system: str, text: str, modell: str = HAIKU, timeout: int = 180) -> st
         if "limit" in err.lower():
             raise LLMError(f"Abo-Limit erreicht: {err}")
         time.sleep(10 * (i + 1))
-    raise LLMError(f"Claude Code antwortet nicht: {err if 'err' in dir() else ''}")
+    raise LLMError(f"Claude Code antwortet nicht: {err}")
 
 
 def json_aus(txt: str) -> dict:
@@ -80,7 +81,7 @@ def status_pruefen(neu_nach_s: int = 6 * 3600) -> str | None:
         try:
             v = subprocess.run([st["claude_code"], "--version"], capture_output=True, text=True, timeout=30)
             st["version"] = (v.stdout or v.stderr).strip()[:100]
-            st["test"] = frage("Antworte nur mit dem Wort OK.", "Test", HAIKU, timeout=120)[:100]
+            st["test"] = frage("Antworte nur mit dem Wort OK.", "Test", HAIKU, timeout=60, versuche=1)[:100]
             st["ok"] = "OK" in st["test"].upper()
         except Exception as ex:
             st["ok"], st["fehler"] = False, f"{type(ex).__name__}: {str(ex)[:300]}"

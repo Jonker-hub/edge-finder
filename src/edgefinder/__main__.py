@@ -48,13 +48,6 @@ def cmd_run(backfill: bool, sources: list[str]) -> int:
     finally:
         store.close()
     if not backfill:
-        try:
-            from . import llm
-            st = llm.status_pruefen()
-            if st:
-                print(f"Sprachmodell: {st}")
-        except Exception as ex:
-            print(f"Sprachmodell-Prüfung: {type(ex).__name__}: {ex}")
         # Jedes Gehirn mit Lebenslauf liest in einem eigenen Prozess, alle gleichzeitig
         import subprocess
         procs = [(g, subprocess.Popen([sys.executable, "-m", "edgefinder", "leben", "--gehirn", g.id],
@@ -63,6 +56,13 @@ def cmd_run(backfill: bool, sources: list[str]) -> int:
         for g, p in procs:
             if p.wait() != 0:
                 print(f"{g.name}: Prozess endete mit Code {p.returncode}")
+        try:  # erst nach den Gehirnen, damit ein hängendes Claude Code nichts aufhält
+            from . import llm
+            st = llm.status_pruefen()
+            if st:
+                print(f"Sprachmodell: {st}")
+        except Exception as ex:
+            print(f"Sprachmodell-Prüfung: {type(ex).__name__}: {ex}")
     return 0
 
 
