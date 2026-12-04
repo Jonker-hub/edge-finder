@@ -36,6 +36,33 @@ def claude_cli() -> str | None:
     return None
 
 
+class _Ergebnis:
+    def __init__(self, code, out, err):
+        self.returncode, self.stdout, self.stderr = code, out, err
+
+
+def _lauf(cmd: list[str], text: str, timeout: int):
+    """Startet Claude Code in eigener Prozessgruppe; bei Zeitüberschreitung wird die ganze Gruppe beendet,
+    damit keine Kindprozesse den Lauf festhalten. None = Zeit überschritten."""
+    import signal
+    env = {**os.environ, "PATH": os.environ.get("PATH", "") + ":/opt/homebrew/bin:/usr/local/bin"}
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                         env=env, start_new_session=True)
+    try:
+        out, err = p.communicate(text, timeout=timeout)
+        return _Ergebnis(p.returncode, out, err)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        try:
+            p.communicate(timeout=5)
+        except Exception:
+            pass
+        return None
+
+
 def frage(system: str, text: str, modell: str = HAIKU, timeout: int = 180, versuche: int = 3) -> str:
     cli = claude_cli()
     if not cli:
@@ -43,10 +70,8 @@ def frage(system: str, text: str, modell: str = HAIKU, timeout: int = 180, versu
     cmd = [cli, "-p", "--model", modell, "--output-format", "json", "--append-system-prompt", system]
     err = ""
     for i in range(versuche):
-        try:
-            r = subprocess.run(cmd, input=text, capture_output=True, text=True, timeout=timeout,
-                               env={**os.environ, "PATH": os.environ.get("PATH", "") + ":/opt/homebrew/bin:/usr/local/bin"})
-        except subprocess.TimeoutExpired:
+        r = _lauf(cmd, text, timeout)
+        if r is None:
             err = f"keine Antwort nach {timeout} s (evtl. nicht angemeldet)"
             continue
         if r.returncode == 0:
@@ -76,7 +101,8 @@ def status_pruefen(neu_nach_s: int = 6 * 3600) -> str | None:
     p = config.DATA_DIR / "llm_status.json"
     if p.exists() and time.time() - p.stat().st_mtime < neu_nach_s:
         return None
-    st = {"zeit": time.strftime("%Y-%m-%d %H:%M"), "claude_code": claude_cli()}
+    st = {"zeit": time.strftime("%Y-%m-%d %H:%M"), "claude_code": claude_cli(), "ok": False, "fehler": "Prüfung läuft"}
+    p.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")  # Marke: nicht doppelt prüfen
     if st["claude_code"]:
         try:
             v = subprocess.run([st["claude_code"], "--version"], capture_output=True, text=True, timeout=30)
