@@ -72,6 +72,17 @@ Datei `src/edgefinder/stations/ueberraschung_text.py`. Läuft nach jedem Lesen m
 
 Erster Lauf auf Gehirn 1 (615 Erlebnisse): 294 mit fremden Begriffen, davon 218 markiert; 34 markiert wegen viel Neuem.
 
+## Station Gedächtnis (v1 gebaut, v0.20)
+
+Datei `src/edgefinder/stations/gedaechtnis.py`. Läuft nach Eingang und Überraschung mit.
+- **Stücke:** jeder gelesene Artikel; jedes Lesen ist eine Spur mit dem Lebensalter. Markiertes zählt wie 3 Spuren.
+- **Begriffsnetz:** Stücke hängen an ihren Begriffen.
+- **Aktivierung (ACT-R):** B = ln(Σ Δt^−0,5), Δt in Lebenstagen. Frisches leuchtet, verblasst schnell, ein Rest bleibt; oft Gelesenes leuchtet stärker.
+- **Abruf (Teil weckt Ganzes):** Hinweis-Begriffe verteilen Aktivierung auf Stücke, die sie enthalten; ein Begriff an vielen Stücken verteilt sich dünn (Fächer-Effekt); dazu Rauschen (s = 0,25). Beispiel Gehirn 1 mit „Preise, Nachfrage“: Börse, Arbitrage, Bergbau, Volkswirtschaftslehre, Arbeitsmarkt.
+- **Stand:** nach jedem Lauf die 15 hellsten Stücke und 20 hellsten Begriffe (Ereignis `gedaechtnis → arbeitsraum`).
+
+**v2 (nächster Schritt):** Merkmale je Stück (Form, Rolle, Akteure, Zeit) mit einem Sprachmodell, damit Partner auch ohne gleiche Wörter gefunden werden; Wortformen zusammenführen (Pflanze/Pflanzen).
+
 ## Nächste Station
 
-Gedächtnis: Erlebnisse in Stücke mit Merkmalen (Form, Rolle, Akteure, Zeit) zerlegen, Aktivierung nach ACT-R über das Lebensalter, Markiertes zählt stärker.
+Arbeitsraum mit Takt: Anker ziehen (Markiertes doppelt), Partner über das Gedächtnis abrufen, alle gegen alle vergleichen.

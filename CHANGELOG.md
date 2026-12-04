@@ -4,6 +4,12 @@ Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experi
 
 
 
+
+## v0.20 – 2026-12-05
+- Überraschung v2: fremd nur, wenn typisch für eine erfahrene andere Welt; Allerweltsbegriffe auch über Artikelhäufigkeit; Zufallsfäden als eigene Welt; Namen raus; Neuberechnung des ganzen Lebens.
+- Eingang: Vertiefung (Tunnel 10–40 Artikel, ausführlicher) und bleibende Spezialinteressen.
+- Station Gedächtnis v1: Spuren, Aktivierung nach ACT-R über das Lebensalter, Abruf über Begriffsnetz mit Fächer-Effekt und Rauschen.
+- Notiert: Eingang später mit aktuellen Quellen und Meinungen (Nachrichten, YouTube-Kommentare, Foren).
 ## v0.19 – 2026-12-05
 - Station Überraschung für Texte (stations/ueberraschung_text.py): Welt-Tagebuch, Arten „neu“ und „fremd“, Gewöhnung, Markierung relativ zum eigenen Leben. Läuft nach jedem Lesen.
 - U-Bahn-Plan: Überraschung für Gehirn 1 und 2 grün.

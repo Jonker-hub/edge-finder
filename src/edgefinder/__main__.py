@@ -23,6 +23,7 @@ from .stations.eingang import Eingang
 from .stations.ueberraschung import Ueberraschung
 from .stations.eingang_leben import EingangLeben
 from .stations.ueberraschung_text import UeberraschungText
+from .stations.gedaechtnis import Gedaechtnis
 from . import gehirne
 from .store import Store
 
@@ -79,6 +80,9 @@ def cmd_leben(gid: str, n: int | None) -> int:
         print(f"{g.name} · Überraschung: {u['geprueft']} Erlebnisse geprüft, {len(u['markiert'])} markiert")
         for nr, art, wert, titel in u["markiert"][-5:]:
             print(f"  [{art}] {titel} ({wert})")
+        st = Gedaechtnis(store, log).run()
+        print(f"{g.name} · Gedächtnis: {st['stuecke']} Stücke, {st['begriffe']} Begriffe · am hellsten: "
+              + ", ".join(t for t, _ in st["leuchtend"][:3]))
         return 0
     finally:
         store.close()

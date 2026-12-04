@@ -141,5 +141,27 @@ class UeberraschungTest(unittest.TestCase):
             st.close()
 
 
+class GedaechtnisTest(unittest.TestCase):
+    def test_aktivierung_und_abruf(self):
+        from edgefinder.stations.gedaechtnis import Gedaechtnis
+        with tempfile.TemporaryDirectory() as d:
+            st = Store(Path(d) / "g.db")
+            def add(alter, titel, text):
+                st.add_erlebnis({"ts": 0, "alter": alter, "phase": "P", "stufe": "s", "quelle": "q", "welt": "W",
+                                 "titel": titel, "text": text, "weg": "link"})
+            add(6, "Pflanzen", "Die Pflanze braucht Wasser.")
+            add(30, "Börse", "An der Börse bilden sich Preise aus Nachfrage.")
+            add(31, "Kaffee", "Kaffee hat Preise.")
+            g = Gedaechtnis(st, rnd=random.Random(1))
+            self.assertGreater(g.aktivierung("Kaffee"), g.aktivierung("Pflanzen"), "Frisches leuchtet stärker")
+            add(31, "Pflanzen", "Die Pflanze braucht Wasser.")
+            g2 = Gedaechtnis(st)
+            self.assertGreater(g2.aktivierung("Pflanzen"), g.aktivierung("Pflanzen"), "erneutes Lesen stärkt")
+            r = g2.abruf(["Preise", "Nachfrage"], rauschen=False)
+            self.assertEqual(r[0]["titel"], "Börse", "zwei passende Hinweise schlagen einen")
+            self.assertEqual(g2.run()["stuecke"], 3)
+            st.close()
+
+
 if __name__ == "__main__":
     unittest.main()
