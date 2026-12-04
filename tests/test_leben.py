@@ -101,6 +101,20 @@ class LebenTest(unittest.TestCase):
         self.assertEqual(len(s["fehler"]), 3)
 
 
+class VertiefungTest(LebenTest):
+    def test_tunnel_und_spezialinteresse(self):
+        c = {**CHAR, "neustart": 0.9, "zufall": 0.0, "vertiefung": {"chance": 1.0, "chance_wiederkehr": 0, "laenge": [4, 4]}}
+        with mock.patch("edgefinder.net.get_json", side_effect=fake):
+            EingangLeben(self.store, self.log, c, random.Random(3)).run(6)
+        wege = [r[0] for r in self.store.db.execute("SELECT weg FROM erlebnisse ORDER BY nr")]
+        self.assertEqual(wege[1:5], ["vertiefung"] * 4, "im Tunnel kein Neustart trotz hoher Neustart-Chance")
+        z = self.store.recall("eingang", "leben")
+        self.assertTrue(z["spezial"], "nach dem Tunnel bleibt ein Spezialinteresse")
+        arten = [e["art"] for e in self.log.read()]
+        self.assertIn("vertiefung_start", arten)
+        self.assertIn("vertiefung_ende", arten)
+
+
 class UeberraschungTest(unittest.TestCase):
     def test_fremd_und_neu_in_lebensreihenfolge(self):
         from edgefinder.stations.ueberraschung_text import UeberraschungText, begriffe
@@ -112,13 +126,13 @@ class UeberraschungTest(unittest.TestCase):
                                  "titel": welt, "text": text, "weg": "link"})
             for i in range(6):
                 add("Botanik", f"Die Pflanze braucht Wasser und Licht. Blatt Wurzel Stamm{i}.")
-            for w in ("Börse", "Handel"):
-                add(w, "Der Markt kennt Arbitrage und Preis.")
+            for i in range(5):
+                add("Börse", f"Der Markt kennt Arbitrage und Preis{i}.")
             for w in ("Geld", "Kunst", "Musik", "Film", "Sport", "Wetter", "Auto"):
                 add(w, f"Hier gibt es {w}thema und Zeug.")
             add("Botanik", "Die Pflanze und die Arbitrage am Markt.")
             r = UeberraschungText(st, lg).run()
-            self.assertEqual(r["geprueft"], 16)
+            self.assertEqual(r["geprueft"], 19)
             last = st.db.execute("SELECT woerter FROM ueberraschungen WHERE art='fremd' ORDER BY nr DESC LIMIT 1").fetchone()[0]
             self.assertIn("Arbitrage", json.loads(last)["woerter"])
             first = st.db.execute("SELECT staerke FROM ueberraschungen WHERE art='neu' ORDER BY nr LIMIT 1").fetchone()[0]

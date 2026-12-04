@@ -8,6 +8,14 @@
   "pause_s": 1.5,
   "neustart": 0.3,
   "zufall": 0.07,
+  "vertiefung": {
+    "chance": 0.04,
+    "chance_wiederkehr": 0.15,
+    "laenge": [
+      10,
+      40
+    ]
+  },
   "phasen": [
     {
       "name": "Kindheit",

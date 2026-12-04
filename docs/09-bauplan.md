@@ -175,3 +175,4 @@ Nach G6 und G7 ersetzt nichts davon unser Original. Jede Änderung läuft als **
 - Darstellung: viz/fluss, oben U-Bahn-Plan mit Gedächtnis als Hauptbahnhof und Ringlinie, alles antippbar, Takt als Innenansicht; oben die aktuelle Variante, darunter die vorherige (v0.16).
 - Startwerte: Größe des Arbeitsraums (5), Schwelle für einen Treffpunkt (3 Überlappungen), Abbruchregel (2 Zusatzannahmen). Für 3 und 5 fand Runde 3 keine Quelle; beide laufen jetzt gegen Herausforderer (P1, P5).
 - Welche der Herausforderer P1–P5 zuerst laufen (Rechenbudget).
+- Eingang später: aktuelle Quellen (Nachrichten, YouTube-Kommentare, Foren) mit Meinungen; Spezialinteressen auch dort vertiefen (Jonah, 05.12.). Umsetzung Gehirn 1 und 2: docs/10.

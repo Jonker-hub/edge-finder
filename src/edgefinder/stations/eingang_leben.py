@@ -5,6 +5,11 @@ seiner Stufe (Kinderlexikon → Wikipedia). Interessen sind nur Startpunkte. Von
 der Streuner über zufällige Links weiter, ab und zu springt er auf einen ganz zufälligen
 Artikel. So kommt breites, unsortiertes Wissen herein, nicht gezielt eine Branche.
 
+Vertiefung (Spezialinteressen): Manchmal bleibt das Gehirn an einem Thema hängen und gräbt sich
+10–40 Artikel tief hinein (Tunnel): kein Neustart, kein Zufall, es folgt Links, die zum bisher im Tunnel
+Gelesenen passen, und liest ausführlicher. Nach einem Tunnel bleibt das Thema als Spezialinteresse und
+kommt in allen späteren Lebensphasen wieder. Themen, die zum zweiten Mal auftauchen, ziehen eher in einen Tunnel.
+
 Jeder gelesene Artikel wird ein Erlebnis (Rohfund: Quelle, Welt, Zeit, Inhalt) und geht
 über das Ereignis-Log weiter ans Gedächtnis.
 """
@@ -17,6 +22,10 @@ from ..events import EventLog
 from ..net import FetchError
 from ..sources import lexikon
 from ..store import Store
+from .ueberraschung_text import begriffe
+
+TIEFER = {"kind": "schueler", "schueler": "schueler", "jugend": "student", "student": "erwachsen", "erwachsen": "erwachsen"}
+VERTIEFUNG = {"chance": 0.04, "chance_wiederkehr": 0.15, "laenge": [10, 40]}
 
 NAME = "eingang"
 
@@ -42,8 +51,8 @@ class EingangLeben:
             return float(b)
         return round(a + (b - a) * min(1.0, z["gelesen"] / p["artikel"]), 2)
 
-    def _interesse(self, p: dict) -> str:
-        items = list(p["interessen"].items())
+    def _interesse(self, p: dict, z: dict | None = None) -> str:
+        items = list(p["interessen"].items()) + [(k, 1 + v) for k, v in ((z or {}).get("spezial") or {}).items()]
         r = self.rnd.random() * sum(w for _, w in items)
         for k, w in items:
             r -= w
@@ -64,13 +73,22 @@ class EingangLeben:
         stufe = p["stufe"]
         quelle = lexikon.STUFEN[stufe]["quelle"]
         if z.get("quelle") != quelle:  # neues Lexikon: der alte Faden reißt ab
-            z["aktuell"], z["welt"] = None, None
+            z["aktuell"], z["welt"], z["tunnel"] = None, None, None
         r = self.rnd.random()
         von = z.get("aktuell")
-        if r < self.c["zufall"]:
+        tun = z.get("tunnel")
+        if tun:
+            stufe = TIEFER[stufe]
+            if not von or not z.get("links"):
+                titel, welt, weg = tun["thema"], tun["thema"], "vertiefung"
+            else:
+                wort = set(tun["begriffe"])
+                passend = [l for l in z["links"] if l in wort or any(x in wort for x in l.split())]
+                titel, welt, weg = self.rnd.choice(passend or z["links"]), tun["thema"], "vertiefung"
+        elif r < self.c["zufall"]:
             titel, welt, weg = lexikon.zufall(quelle), "zufall", "zufall"
         elif not von or r < self.c["zufall"] + self.c["neustart"] or not z.get("links"):
-            welt = self._interesse(p)
+            welt = self._interesse(p, z)
             titel, weg = self._seed(quelle, welt), "interesse"
         else:
             titel, welt, weg = self.rnd.choice(z["links"]), z["welt"], "link"
@@ -82,20 +100,44 @@ class EingangLeben:
             return None
         e = {"ts": int(time.time()), "alter": self._alter(z), "phase": p["name"], "stufe": stufe,
              "quelle": art["quelle"], "welt": welt, "titel": art["titel"], "text": art["text"],
-             "weg": weg, "von": von if weg == "link" else None, "links": art["links"]}
+             "weg": weg, "von": von if weg in ("link", "vertiefung") else None, "links": art["links"]}
+        schon = self.store.db.execute("SELECT COUNT(*) FROM erlebnisse WHERE titel = ?", (art["titel"],)).fetchone()[0]
         e["nr"] = self.store.add_erlebnis(e)
         z.update({"aktuell": art["titel"], "links": art["links"][:300], "welt": welt, "quelle": quelle})
         z["gelesen"] += 1
+        self._vertiefung(z, art, e, schon)
         if z["gelesen"] >= p["artikel"] and z["phase"] < len(self.c["phasen"]) - 1:
             z["phase"] += 1
             z["gelesen"] = 0
             self.log.emit(NAME, "gedaechtnis", "lebensphase", f"Neue Lebensphase: {self._phase(z)['name']}",
                           daten={"phase": self._phase(z)["name"], "alter": self._phase(z)["alter"][0]})
-        wie = {"interesse": f"aus Interesse an {welt}", "link": f"über einen Link aus „{von}“", "zufall": "zufällig"}[weg]
+        wie = {"interesse": f"aus Interesse an {welt}", "link": f"über einen Link aus „{von}“", "zufall": "zufällig",
+               "vertiefung": f"vertieft {welt}"}[weg]
         self.log.emit(NAME, "gedaechtnis", "erlebnis", f"Alter {e['alter']:.1f}: liest „{art['titel']}“ ({wie})",
                       daten={"nr": e["nr"], "titel": art["titel"], "welt": welt, "weg": weg, "von": e["von"],
                              "alter": e["alter"], "phase": p["name"], "quelle": art["quelle"], "zeichen": len(art["text"])})
         return e
+
+    def _vertiefung(self, z: dict, art: dict, e: dict, schon: int) -> None:
+        v = {**VERTIEFUNG, **self.c.get("vertiefung", {})}
+        tun = z.get("tunnel")
+        if tun:
+            tun["rest"] -= 1
+            tun["begriffe"] = sorted(set(tun["begriffe"]) | begriffe(art["text"]))[:400]
+            if tun["rest"] <= 0:
+                sp = z.setdefault("spezial", {})
+                sp[tun["thema"]] = sp.get(tun["thema"], 0) + 1
+                self.log.emit(NAME, "gedaechtnis", "vertiefung_ende", f"Spezialinteresse bleibt: {tun['thema']}",
+                              daten={"thema": tun["thema"], "artikel": tun["laenge"], "alter": e["alter"]})
+                z["tunnel"] = None
+            return
+        chance = v["chance"] + (v["chance_wiederkehr"] if schon else 0)
+        if self.rnd.random() < chance:
+            n = self.rnd.randint(*v["laenge"])
+            z["tunnel"] = {"thema": art["titel"], "rest": n, "laenge": n, "begriffe": sorted(begriffe(art["text"]))[:400]}
+            self.log.emit(NAME, "gedaechtnis", "vertiefung_start",
+                          f"Alter {e['alter']:.1f}: bleibt an „{art['titel']}“ hängen und gräbt sich {n} Artikel tief hinein",
+                          daten={"thema": art["titel"], "laenge": n, "wiederkehr": bool(schon)})
 
     def run(self, n: int | None = None) -> dict:
         z = self._zustand()

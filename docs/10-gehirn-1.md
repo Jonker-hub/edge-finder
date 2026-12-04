@@ -51,6 +51,10 @@ Datei `src/edgefinder/stations/eingang_leben.py`. Solange es aufwächst, liest e
 - 7 % ganz zufälliger Artikel (Streuner),
 - sonst ein zufälliger Link aus dem gerade gelesenen Artikel. So driftet der Faden von selbst in andere Gebiete.
 
+**Vertiefung (Spezialinteressen, v0.20):** Mit 4 % Chance je Artikel (15 %, wenn das Thema schon einmal vorkam) bleibt das Gehirn hängen und gräbt sich 10–40 Artikel tief hinein: kein Neustart, kein Zufall, es folgt Links, die zum im Tunnel Gelesenen passen, und liest eine Stufe ausführlicher. Danach bleibt das Thema als Spezialinteresse und kommt in allen späteren Phasen wieder (z. B. eine bestimmte Epoche, Wirtschaftspolitik, eine Musikrichtung, eine Band).
+
+**Später (geplant):** aktuelle Quellen statt nur Lexikon: Nachrichten, YouTube-Kommentare, Foren, also auch Meinungen. Das Gehirn liest dann täglich, was gerade passiert, und vertieft auch dort einzelne Themen.
+
 Jeder Artikel wird ein **Erlebnis** (Lebensalter, Phase, Quelle, Welt, Titel, Text, Weg, Vorgänger, Links) und geht als Ereignis `eingang → gedaechtnis` ins Log.
 
 Befehle: `python3 -m edgefinder gehirne` (Stand) · `python3 -m edgefinder leben -n 10` (sofort weiterlesen).
