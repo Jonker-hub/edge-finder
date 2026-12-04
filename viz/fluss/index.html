@@ -137,20 +137,26 @@ button:disabled{opacity:.4;cursor:default}
 <section class="band">
 <h1>Edge-Finder: das ganze System als U-Bahn-Plan</h1>
 <p class="lead">Neue Infos fahren in den Hauptbahnhof Gedächtnis. Dort treffen Dinge aufeinander. Nur Treffer fahren auf der Ringlinie durch die Prüfung und kommen mit dem Ergebnis zurück. <b>Tippe auf jede Haltestelle und jede Linie</b>, um zu sehen, was dort passiert.</p>
-<div class="vtag">Aktuelle Variante · v0.15 · mit Vielfaltsschutz</div>
-<div class="newl"><b>Neu gegenüber v0.14:</b> drei Inseln im Gedächtnis mit eigenen Gewichten · Erkundungslinie (fester Anteil für Seltenes) · Nischen-Archiv (je Nische die beste Idee) · Stellwerk Vielfalt mit Sättigung je Familie. Neue Teile tragen im Infofeld den Vermerk „neu“.</div>
-<div class="lgd"><span><i style="border-top:8px solid #378ADD"></i>Zulauf und Ringlinie</span><span><i style="border-top:5px solid #85B7EB"></i>Zubringer</span><span><i style="border-top:2px dashed var(--mut)"></i>Normal-Variante</span><span><i style="border-top:4px dashed #EF9F27"></i>zum Abstellgleis</span><span><i style="border-top:4px dashed #E24B4A"></i>zur Irrtumsliste</span><span><i style="border-top:6px solid #D4537E"></i>Erkundungslinie</span><span><i style="border-top:4px solid #1D9E75"></i>ins Nischen-Archiv</span><span><i style="border-top:2px dotted #888780"></i>Signal-Leitung</span></div>
-<div class="scroll metro"><svg id="nmetro" width="1120" height="540" viewBox="0 0 1120 540" role="img" aria-label="U-Bahn-Plan Variante v0.15, Haltestellen und Linien antippbar"></svg></div>
+<div class="vtag">Aktuelle Variante · v0.16 · mit Prüfstand aus Runde 3</div>
+<div class="newl"><b>Neu gegenüber v0.15:</b> gelbe <b>A/B</b>-Schilder an drei Stellen. Dort fährt neben unserem Original ein Herausforderer aus Runde 3 mit, bei gleichem Budget; die Treffer entscheiden. Dazu das <b>Messbuch</b>: Es vergleicht die Vorab-Note mit dem späteren Datentest, je Agent und Gehirntyp. Neue Teile tragen im Infofeld den Vermerk „neu“.</div>
+<div class="lgd"><span><i style="border-top:8px solid #378ADD"></i>Zulauf und Ringlinie</span><span><i style="border-top:5px solid #85B7EB"></i>Zubringer</span><span><i style="border-top:2px dashed var(--mut)"></i>Normal-Variante</span><span><i style="border-top:4px dashed #EF9F27"></i>zum Abstellgleis</span><span><i style="border-top:4px dashed #E24B4A"></i>zur Irrtumsliste</span><span><i style="border-top:6px solid #D4537E"></i>Erkundungslinie</span><span><i style="border-top:4px solid #1D9E75"></i>ins Nischen-Archiv</span><span><i style="border-top:2px dotted #888780"></i>Signal-Leitung</span><span><i style="border-top:3px dotted #C99A06"></i>Messleitung</span><span><b style="background:#FFD84A;color:#101418;border-radius:8px;padding:0 6px;font-size:11px">A/B</b>Original gegen Herausforderer</span></div>
+<div class="scroll metro"><svg id="nmetro" width="1120" height="540" viewBox="0 0 1120 540" role="img" aria-label="U-Bahn-Plan Variante v0.16, Haltestellen und Linien antippbar"></svg></div>
 <p class="small swipe">← zum Ansehen seitlich wischen →</p>
 <div class="info" id="ninfo" aria-live="polite"></div>
 </section>
 
 <section class="band hr">
-<div class="vtag old">Vorherige Variante · v0.14</div>
+<div class="vtag old">Vorherige Variante · v0.15 · mit Vielfaltsschutz</div>
 <p class="lead">Zum Vergleich, damit der Fortschritt sichtbar bleibt. Auch hier ist alles antippbar.</p>
-<div class="lgd"><span><i style="border-top:8px solid #378ADD"></i>Zulauf und Ringlinie</span><span><i style="border-top:5px solid #85B7EB"></i>Zubringer</span><span><i style="border-top:2px dashed var(--mut)"></i>Normal-Variante</span><span><i style="border-top:4px dashed #EF9F27"></i>zum Abstellgleis</span><span><i style="border-top:4px dashed #E24B4A"></i>zur Irrtumsliste</span></div>
-<div class="scroll metro"><svg id="ometro" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-label="U-Bahn-Plan Variante v0.14"></svg></div>
+<div class="lgd"><span><i style="border-top:8px solid #378ADD"></i>Zulauf und Ringlinie</span><span><i style="border-top:5px solid #85B7EB"></i>Zubringer</span><span><i style="border-top:2px dashed var(--mut)"></i>Normal-Variante</span><span><i style="border-top:4px dashed #EF9F27"></i>zum Abstellgleis</span><span><i style="border-top:4px dashed #E24B4A"></i>zur Irrtumsliste</span><span><i style="border-top:6px solid #D4537E"></i>Erkundungslinie</span><span><i style="border-top:4px solid #1D9E75"></i>ins Nischen-Archiv</span><span><i style="border-top:2px dotted #888780"></i>Signal-Leitung</span></div>
+<div class="scroll metro"><svg id="ometro" width="1120" height="540" viewBox="0 0 1120 540" role="img" aria-label="U-Bahn-Plan Variante v0.15"></svg></div>
 <div class="info" id="oinfo" aria-live="polite"></div>
+</section>
+
+<section class="band hr" id="pruef">
+<h2>Prüfstand: Original gegen Herausforderer</h2>
+<p class="lead">Claude Science hat 161 Systeme und Studien geprüft, die unserem Aufbau ähneln. Viele verbinden auch ferne Welten, aber keines hat seinen Nutzen gegen Zufall <i>und</i> an späteren echten Daten gezeigt. Das tun nur wir. Nichts wird ersetzt: Jeder Vorschlag fährt als zweiter Arm neben dem Original.</p>
+<div class="grid" id="ab"></div>
 </section>
 
 <section class="band hr" id="arbeit">
@@ -180,14 +186,14 @@ button:disabled{opacity:.4;cursor:default}
 
 <section class="band hr">
 <h2>Gehirntypen: jeder an seiner Stelle</h2>
-<p class="lead">Nicht alle gleichzeitig, sondern jeder dort, wo sein Denkstil hilft. Ob er etwas bringt, zeigt der Vergleich mit der Normal-Variante.</p>
+<p class="lead">Nicht alle gleichzeitig, sondern jeder dort, wo sein Denkstil hilft. Ob er etwas bringt, zeigt der Vergleich mit der Normal-Variante. Runde 3 fand niemanden, der Gehirntypen als Agentenprofile getestet hat. Das Messbuch zeigt es bei uns zum ersten Mal.</p>
 <div class="grid" id="types"></div>
 </section>
 
 <section class="band hr">
 <h2>Gedächtnisse und Grundsätze</h2>
 <div class="grid" id="mem2"></div>
-<p class="small" style="margin-top:22px">Stand v0.15 · 04.12.2026 · Grundlage docs/09-bauplan.md (v1.1) · Diese Seite wird bei jeder Änderung am Bauplan mit aktualisiert. „Annahme“ heißt: noch von Jonah zu bestätigen.</p>
+<p class="small" style="margin-top:22px">Stand v0.16 · 04.12.2026 · Grundlage docs/09-bauplan.md (v1.4) und research/runde-3 · Diese Seite wird bei jeder Änderung am Bauplan mit aktualisiert. „Annahme“ heißt: noch von Jonah zu bestätigen.</p>
 </section>
 
 <script>
@@ -244,22 +250,24 @@ const S=[
 const SI=[
 ['Gegenthesen wie Peter Thiel','Zu jedem Gedanken Gegenthesen aufstellen und abwägen, ob sie wirklich anschlagen. Was teilweise anschlägt, wird Prüfpunkt für den Datentest.','Vorbild: Thiel'],
 ['Merkmal für Merkmal','Einzeln vergleichen statt nach Gesamteindruck.','Vorbild: Patentprüfung'],
-['Gegenbeweise zuerst','Zählt, was eine Verbindung widerlegt, nicht was sie stützt.','Vorbild: Geheimdienst-Analyse (Heuer)'],
-['Ankläger, Verteidiger, Richter','Einer schlägt vor, einer zerlegt, ein dritter entscheidet blind.','Vorbild: Gericht, Red Team'],
-['Fangpaare untermischen','Bewusst unsinnige Paare. Nimmt der Richter sie an, ist er nicht verlässlich.','Vorbild: Flughafen-Röntgenkontrolle'],
-['Abbruchregel vorher','Zentraler Teil ohne Gegenstück oder mehr als zwei Zusatzannahmen: Schluss. Startwert, wird nachgestellt.','Vorbild: Pre-mortem'],
+['Gegenbeweise zuerst','Zählt, was eine Verbindung widerlegt, nicht was sie stützt.','Vorbild: Geheimdienst-Analyse (Heuer)','Runde 3: schwach belegt, bleibt als Variante. Gut belegt ist „Gegenteil bedenken“.'],
+['Ankläger, Verteidiger, Richter','Einer schlägt vor, einer zerlegt, ein dritter entscheidet blind.','Vorbild: Gericht, Red Team','A/B: Herausforderer sind 3–5 unabhängige Richter, gemittelt, ohne Debatte.'],
+['Fangpaare untermischen','Bewusst unsinnige Paare. Nimmt der Richter sie an, ist er nicht verlässlich.','Vorbild: Flughafen-Röntgenkontrolle','Neu: in Blöcken mit hoher Quote, sonst übersieht man seltene Fänge. Fehler auch in echten Paaren verstecken.'],
+['Abbruchregel vorher','Zentraler Teil ohne Gegenstück oder mehr als zwei Zusatzannahmen: Schluss. Startwert, wird nachgestellt.','Vorbild: Pre-mortem','Runde 3: Die oft zitierten +30 % sind nicht belegt. Bleibt als Variante.'],
 ['Nein ist normal','Die meisten Paare fallen durch. Sagt der Richter fast immer Ja, ist das ein Warnsignal.','Vorbild: Patentämter, Forschung']];
 const TY=[['ADS · Streuner','1 Eingang','Breite, „undichte“ Aufmerksamkeit. Nimmt nebenbei auf, was andere überlesen.'],['Asperger · Spezialist','3 Erinnerung','Glaubt keiner fertigen Beschreibung, baut aus Details eigene Regeln und Systemkarten. Thiel-These.'],['ADHS · Springer','4 Arbeitsraum','Springt zwischen fernen Wissenskreisen, viele Verbindungen.'],['Mildes Asperger · Querdenker','4 Arbeitsraum, danach','Wählt die ungewöhnlichste Verbindung, die noch trägt. Annahme.'],['Normal · Vergleich','jede Station','Macht jeden Schritt parallel mit, damit sichtbar wird, ob ein Typ etwas bringt. Annahme.']];
 const ME=[['Welt-Tagebücher','Was in jeder Welt normal ist, anfangs leer.'],['Skizzen-Gedächtnis','Grobe Formen statt Zahlen, plus Ereignis-Ticker. Jeder Agent kennt nur die Skizzen seiner Biografie.'],['Systemkarten und Episoden','Wie eine Welt funktioniert und was dort schon passiert ist. Abruf wie im Gedächtnismodell ACT-R.'],['Geparkte Ahnungen','Paare mit zu wenig Fäden. Kommen zurück, wenn eine neue Info passt.'],['Irrtumsliste','Was nicht passte und warum. Dasselbe Paar wird nicht nochmal versucht.'],['Grundsätze','Gedanken zusammenführen kommt vor Handelsideen. Vermutung zuerst, Daten am Ende. Lieber verwerfen als verbiegen.']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('sich').innerHTML=SI.map((s,i)=>`<div class="card"><b>${i+1}. ${s[0]}</b><div class="tag">${s[2]}</div><p>${s[1]}</p></div>`).join('');
+$('sich').innerHTML=SI.map((s,i)=>`<div class="card"><b>${i+1}. ${s[0]}</b><div class="tag">${s[2]}</div><p>${s[1]}</p>${s[3]?`<p class="small" style="border-left:3px solid #FFD84A;padding-left:8px">${s[3]}</p>`:''}</div>`).join('');
+const AB=[['P1 Treffpunkt','Ab 3 gemeinsamen Merkmalen.','Zufallsvergleich: zählt nur, wie viel mehr gemeinsam ist als bei zufällig vertauschten Merkmalen. Allerwelts-Merkmale zählen nicht.','Für die Zahl 3 gibt es keine Quelle. Vorbild: Hetionet.'],['P2 Partnerwahl','2 über Merkmal, 1 Biografie, 1 Zufall.','Zweistufig: erst billig etwa 20 Kandidaten, dann genauer Abgleich nur für diese. Zweck und Mechanismus getrennt.','Vorbild: MAC/FAC, Analogy Mining.'],['P3 Richter','Ankläger, Verteidiger, blinder Richter.','3–5 unabhängige Richter, gemittelt. Jedes Paar auch umgedreht und mit vertauschten Weltnamen. Richter ist ein anderes Modell und kennt die Herkunft nicht.','KI-Richter blieben nach Positionstausch nur zu 65 % bei ihrem Urteil.'],['P4 Weite','Ein Zufallsgast.','Der Zufallsgast kommt gewürfelt aus nah, mittel oder fern. Bewertet werden die besten 5 % je Stufe.','Ferne Paare bringen vor allem mehr Streuung: mehr Flops, aber auch mehr Volltreffer.'],['P5 Arbeitsraum','5 Plätze.','3, 5 oder 10 Plätze. Rein kommen die am stärksten leuchtenden Stücke.','Für die 5 gibt es keine Quelle.'],['Messbuch','Pflicht, kein A/B.','Je Agent, Gehirntyp und Biografie: Vorab-Note, Neuheit, Duplikate und später das Datentest-Ergebnis.','KI-Ideen wirken vorab neuer und verlieren beim Umsetzen. Das Messbuch macht das sichtbar.',['Art:','Schreibt mit:']]];
+$('ab').innerHTML=AB.map(a=>`<div class="card"><b>${a[0]}</b><p><span class="tag">${a[4]?a[4][0]:'Original:'}</span> ${a[1]}</p><p><span class="tag" style="color:#9a6a00">${a[4]?a[4][1]:'Herausforderer:'}</span> ${a[2]}</p><p class="small">${a[3]}</p></div>`).join('');
 $('types').innerHTML=TY.map(t=>`<div class="card"><b>${t[0]}</b><div class="tag">wirkt bei: ${t[1]}</div><p>${t[2]}</p></div>`).join('');
 $('mem2').innerHTML=ME.map(m=>`<div class="card"><b>${m[0]}</b><p>${m[1]}</p></div>`).join('');
 $('stg').innerHTML=STG.map((s,i)=>`<span class="stg" id="g${i}">${i+1} ${s}</span>`).join('');
 $('mems').innerHTML=MEM.map((m,i)=>`<div class="mem" id="m${i}">${esc(m.t)}<span class="tg">${m.w}</span></div>`).join('');
 
 function makeMap(PX,V){
-const N15=V>=15;
+const N15=V>=15,N16=V>=16,nv=v=>V==v?'neu':'geplant';
 const sv=$(PX+'metro');
 const E=[170,245],U=[300,245],HUB={x:380,y:150,w:180,h:190},A=[690,110],G=[870,185],D=[870,335],L=[690,445],P={x:600,y:208,w:120,h:34},R={x:730,y:268,w:120,h:34},NA={x:600,y:300,w:120,h:34},SW={x:230,y:400,w:150,h:40};
 const SRC=['Reddit','Discord','YouTube','Google','Foren','Marktplätze','Messwerte'],SY=[50,80,110,140,170,200,230];
@@ -272,7 +280,9 @@ l_orange:`M690 126 V208 M600 225 H560 M870 185 C820 190 760 225 720 225`,
 l_red:`M870 195 C870 245 862 285 850 285 M870 335 C870 305 862 290 850 290 M730 285 H560`,
 l_erk:`M560 190 C612 190 650 152 674 127`,
 l_nischen:`M690 429 C690 380 680 352 680 334 M600 317 H560`,
-l_signal:`M690 457 V505 H305 V440 M305 400 V330 H380`};
+l_signal:`M690 457 V505 H305 V440 M305 400 V330 H380`,
+l_mess:`M880 193 C905 215 930 225 944 255 M880 327 C905 305 930 295 944 270 M986 279 V470 C986 500 970 512 940 512 H760 C725 512 705 480 697 457`};
+const MB={x:944,y:245,w:84,h:34};
 const INFO={
 quellen:['Quellen','Zubringer',['Plattformen, auf denen Menschen schreiben und handeln: Reddit, Discord, YouTube, Google, Foren, Marktplätze, offene Messwerte.','Jede Plattform ist eine eigene Welt mit eigenem Welt-Tagebuch.','Gebaut sind bisher Pegelonline, SMARD und Steam.'],[],'teils gebaut'],
 eingang:['1 Eingang','Haltestelle · Vorbild Thalamus',['Nimmt alles auf, ohne gezielt zu suchen. Der Streuner liest breit und nebenbei mit.','Jedes Stück bekommt Quelle, Welt und Zeit.','Der Kartograf merkt sich, welche Welten es gibt, und schlägt neue Quellen vor.'],['ADS · Streuner','Sammler','Kartograf'],'teils gebaut'],
@@ -289,14 +299,20 @@ l_ring:['Ringlinie','Linie',['Nur Treffer fahren aus dem Gedächtnis los: Arbeit
 l_normal:['Normal-Variante','Linie',['Fährt jeden Abschnitt parallel mit, aber ohne Gehirntypen.','Nur so lässt sich sehen, ob Streuner, Spezialist, Springer und Querdenker wirklich etwas bringen.'],[],'Annahme'],
 l_orange:['Linie zum Abstellgleis','Linie',['Vom Arbeitsraum, wenn es zu wenig Fäden sind, und vom Gegenprüfen beim Urteil „teilweise“.','Vom Abstellgleis geht es zurück ins Gedächtnis, leicht markiert.'],[],''],
 l_red:['Linie zur Irrtumsliste','Linie',['Vom Gegenprüfen, wenn eine Gegenthese voll anschlägt, und vom Datentest, wenn die Daten nichts zeigen.','Die Irrtumsliste liegt im Gedächtnis, deshalb führt die Linie dorthin zurück.'],[],''],
-insel_g:['Insel „Gamer“','Gleis im Hauptbahnhof',['Ein Denk-Agent mit eigener Biografie, z. B. Job im Handel, Hobbys Gaming, Sneaker, Mode.','Eigene Gewichte, eigener Takt. Lernt nur aus eigenen Treffern, damit ein Erfolg nicht alle Inseln gleich macht.'],[],'neu'],
-insel_l:['Insel „Logistik“','Gleis im Hauptbahnhof',['Ein zweiter Denk-Agent, z. B. Job in der Logistik, Hobbys Angeln, Kochen.','Andere Biografie heißt andere Partner im Arbeitsraum, also andere Begegnungen.'],[],'neu'],
-insel_f:['Insel „frische Augen“','Gleis im Hauptbahnhof',['Ohne Irrtumsliste und ohne gelernte Gewichte. Alte Erfolge geben hier nichts vor.','Die schwächsten Inseln werden regelmäßig neu gestartet.'],[],'neu'],
-l_erk:['Erkundungslinie','Linie',['Ein fester Teil der Takte (Startwert ein Viertel) holt Anker nur aus Welten und Paaren, die selten oder nie dran waren.','Erfolge dürfen diesen Teil nicht auffressen.','Das Stellwerk erhöht ihn, wenn die Vielfalt sinkt.'],[],'neu'],
-nischen:['Nischen-Archiv','Depot im Gedächtnis',['Je Nische (Welt × Rolle × Zeitversatz) bleibt nur die beste geprüfte Idee.','Öltank und Roblox konkurrieren nicht miteinander. Eine neue Nische zählt besonders viel.'],[],'neu'],
-l_nischen:['Linie ins Nischen-Archiv','Linie',['Vom Lernen in das Nischen-Archiv, und von dort zurück ins Gedächtnis.'],[],'neu'],
-stellwerk:['Stellwerk Vielfalt','Steuerung',['Zählt laufend, wie viele Nischen Treffer haben und wie stark sich die Versuche ballen.','Sättigung: jeder weitere Fund aus derselben Familie (z. B. Füllstände) zählt weniger.','Ballt es sich zu sehr, erhöht es die Erkundung im Gedächtnis.'],[],'neu'],
-l_signal:['Signal-Leitung','Linie',['Lernen meldet Treffer ans Stellwerk. Das Stellwerk stellt im Gedächtnis Erkundung und Sättigung nach.','Hier fährt kein Fund, nur Steuersignale.'],[],'neu']};
+insel_g:['Insel „Gamer“','Gleis im Hauptbahnhof',['Ein Denk-Agent mit eigener Biografie, z. B. Job im Handel, Hobbys Gaming, Sneaker, Mode.','Eigene Gewichte, eigener Takt. Lernt nur aus eigenen Treffern, damit ein Erfolg nicht alle Inseln gleich macht.'],[],nv(15)],
+insel_l:['Insel „Logistik“','Gleis im Hauptbahnhof',['Ein zweiter Denk-Agent, z. B. Job in der Logistik, Hobbys Angeln, Kochen.','Andere Biografie heißt andere Partner im Arbeitsraum, also andere Begegnungen.'],[],nv(15)],
+insel_f:['Insel „frische Augen“','Gleis im Hauptbahnhof',['Ohne Irrtumsliste und ohne gelernte Gewichte. Alte Erfolge geben hier nichts vor.','Die schwächsten Inseln werden regelmäßig neu gestartet.'],[],nv(15)],
+l_erk:['Erkundungslinie','Linie',['Ein fester Teil der Takte (Startwert ein Viertel) holt Anker nur aus Welten und Paaren, die selten oder nie dran waren.','Erfolge dürfen diesen Teil nicht auffressen.','Das Stellwerk erhöht ihn, wenn die Vielfalt sinkt.'],[],nv(15)],
+nischen:['Nischen-Archiv','Depot im Gedächtnis',['Je Nische (Welt × Rolle × Zeitversatz) bleibt nur die beste geprüfte Idee.','Öltank und Roblox konkurrieren nicht miteinander. Eine neue Nische zählt besonders viel.'],[],nv(15)],
+l_nischen:['Linie ins Nischen-Archiv','Linie',['Vom Lernen in das Nischen-Archiv, und von dort zurück ins Gedächtnis.'],[],nv(15)],
+stellwerk:['Stellwerk Vielfalt','Steuerung',['Zählt laufend, wie viele Nischen Treffer haben und wie stark sich die Versuche ballen.','Sättigung: jeder weitere Fund aus derselben Familie (z. B. Füllstände) zählt weniger.','Ballt es sich zu sehr, erhöht es die Erkundung im Gedächtnis.'],[],nv(15)],
+l_signal:['Signal-Leitung','Linie',['Lernen meldet Treffer ans Stellwerk. Das Stellwerk stellt im Gedächtnis Erkundung und Sättigung nach.','Hier fährt kein Fund, nur Steuersignale.'],[],nv(15)],
+ab_takt:['A/B im Takt','Prüfstand · Runde 3',['<b>P1 Treffpunkt.</b> Original: ab 3 gemeinsamen Merkmalen. Herausforderer: Zufallsvergleich. Gezählt wird nur, wie viel mehr Merkmale gemeinsam sind als bei zufällig vertauschten. Allerwelts-Merkmale (z. B. „zackig“, „Nachfrage“, „Risiko“) zählen nicht.','<b>P2 Partnerwahl.</b> Original: 2 über Merkmal, 1 Biografie, 1 Zufall. Herausforderer: erst billig etwa 20 Kandidaten, dann genauer Abgleich nur für diese.','Beide Arme bekommen gleich viel Rechenzeit. Es zählen nur bestandene Datentests.','Im Takt unten siehst du beide Urteile nebeneinander.'],['Original','Herausforderer'],nv(16)],
+ab_arb:['A/B im Arbeitsraum','Prüfstand · Runde 3',['<b>P4 Weite.</b> Original: ein Zufallsgast. Herausforderer: Der Gast kommt gewürfelt aus nah, mittel oder fern.','Ferne Paare bringen vor allem mehr Streuung. Deshalb werden die besten 5 % je Stufe verglichen, nicht der Durchschnitt.','<b>P5 Größe.</b> 3, 5 oder 10 Plätze. Für die 5 gibt es keine Quelle.'],['Original','Herausforderer'],nv(16)],
+ab_gegen:['A/B beim Gegenprüfen','Prüfstand · Runde 3',['<b>P3 Richter.</b> Original: Ankläger, Verteidiger, blinder Richter. Herausforderer: 3–5 unabhängige Richter, ihre Urteile gemittelt, keine Debatte.','Jedes Paar auch umgedreht und mit vertauschten Weltnamen. Bleibt das Urteil nicht gleich, ist der Richter unzuverlässig.','Richter ist ein anderes Modell als der Erzeuger und kennt die Herkunft nicht.','Fangpaare in Blöcken mit hoher Quote; Fehler auch in echten Paaren verstecken.'],['Original','Herausforderer'],nv(16)],
+messbuch:['Messbuch','Depot · Runde 3',['Schreibt je Agent, Gehirntyp und Biografie mit: Vorab-Note des Richters, Neuheit, Duplikatquote.','Später kommt das Datentest-Ergebnis dazu. So sieht man, ob gut bewertete Ideen wirklich bestehen.','Grund: KI-Ideen wirken vorab neuer und verlieren beim Umsetzen. Und KI-Richter erkennen Neuheit schlecht.','Damit wird zum ersten Mal messbar, ob die Gehirntypen etwas bringen.'],[],nv(16)],
+l_mess:['Messleitung','Linie',['Gegenprüfen und Datentest melden ihre Urteile ins Messbuch.','Das Messbuch gibt den Vergleich an Lernen weiter. Hier fährt kein Fund, nur Messwerte.'],[],nv(16)]};
+if(N16){INFO.gegen[2].push('Neu: Hier fährt ein Herausforderer mit (gelbes A/B). Beide Urteile gehen ins Messbuch.');INFO.daten[2].push('Neu: Vergleich auch gegen die eigene Vergangenheit der Zielreihe. Im versiegelten Teil nur etwa halb so stark wie bei der Entdeckung ist normal.');INFO.lernen[2].splice(2,0,'Neu: Lernen liest das Messbuch. Ein Regler wird erst nachgestellt, wenn der A/B-Vergleich entschieden ist.');INFO.arbeitsraum[2].push('Neu: Größe und Weite laufen als A/B (gelbes Schild).');INFO.gedaechtnis[2].splice(4,0,'Neu: Im Takt laufen Original und Herausforderer nebeneinander (gelbes A/B).')}
 let h='';
 const hit=(k,d)=>`<path data-k="${k}" d="${d}" fill="none" stroke="transparent" stroke-width="20"/>`;
 const line=(k,d,st)=>`<g class="hot" data-k="${k}" tabindex="0" role="button" aria-label="${INFO[k][0]}"><path d="${d}" fill="none" ${st}/>${hit(k,d)}</g>`;
@@ -306,6 +322,7 @@ if(N15)h+=line('l_signal',PATH.l_signal,'stroke="#888780" stroke-width="2" strok
 h+=line('l_orange',PATH.l_orange,'stroke="#EF9F27" stroke-width="4" stroke-dasharray="7 5"');
 h+=line('l_red',PATH.l_red,'stroke="#E24B4A" stroke-width="4" stroke-dasharray="7 5"');
 if(N15)h+=line('l_nischen',PATH.l_nischen,'stroke="#1D9E75" stroke-width="4"');
+if(N16)h+=line('l_mess',PATH.l_mess,'stroke="#C99A06" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"');
 h+=line('l_zulauf',PATH.l_zulauf,'stroke="#378ADD" stroke-width="10"');
 h+=line('l_ring',PATH.l_ring,'stroke="#378ADD" stroke-width="10" stroke-linecap="round"');
 if(N15)h+=line('l_erk',PATH.l_erk,'stroke="#D4537E" stroke-width="6" stroke-linecap="round"');
@@ -333,6 +350,8 @@ h+=`<g class="hot" data-k="abstell" tabindex="0" role="button" aria-label="Abste
 h+=`<g class="hot" data-k="irrtum" tabindex="0" role="button" aria-label="Irrtumsliste"><rect x="${R.x}" y="${R.y}" width="${R.w}" height="${R.h}" rx="9" fill="var(--bg)" stroke="#E24B4A" stroke-width="2.5"/><text x="${R.x+R.w/2}" y="${R.y+22}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Irrtumsliste</text></g>`;
 if(N15){h+=`<g class="hot" data-k="nischen" tabindex="0" role="button" aria-label="Nischen-Archiv"><rect x="${NA.x}" y="${NA.y}" width="${NA.w}" height="${NA.h}" rx="9" fill="var(--bg)" stroke="#1D9E75" stroke-width="2.5"/><text x="${NA.x+NA.w/2}" y="${NA.y+22}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Nischen-Archiv</text></g>`;
 h+=`<g class="hot" data-k="stellwerk" tabindex="0" role="button" aria-label="Stellwerk Vielfalt"><rect x="${SW.x}" y="${SW.y}" width="${SW.w}" height="${SW.h}" rx="9" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><text x="${SW.x+SW.w/2}" y="${SW.y+25}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Stellwerk Vielfalt</text></g>`}
+if(N16){h+=`<g class="hot" data-k="messbuch" tabindex="0" role="button" aria-label="Messbuch"><rect x="${MB.x}" y="${MB.y}" width="${MB.w}" height="${MB.h}" rx="9" fill="var(--bg)" stroke="#C99A06" stroke-width="2.5"/><text x="${MB.x+MB.w/2}" y="${MB.y+22}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Messbuch</text></g>`;
+[['ab_takt',516,139],['ab_arb',722,128],['ab_gegen',902,150]].forEach(c=>{h+=`<g class="hot" data-k="${c[0]}" tabindex="0" role="button" aria-label="${INFO[c[0]][0]}"><rect x="${c[1]-4}" y="${c[2]-4}" width="48" height="28" fill="transparent"/><rect x="${c[1]}" y="${c[2]}" width="40" height="20" rx="10" fill="#FFD84A" stroke="#9a6a00" stroke-width="1.5"/><text x="${c[1]+20}" y="${c[2]+14}" text-anchor="middle" font-size="11" font-weight="800" fill="#101418">A/B</text></g>`})}
 sv.innerHTML='<g transform="translate(80,0)">'+h+'</g>';
 let cur='';
 function show(k,scroll){const v=INFO[k];if(!v||k==cur)return;cur=k;sv.querySelectorAll('.hot').forEach(e=>e.classList.toggle('sel',e.dataset.k==k));
@@ -360,34 +379,39 @@ const I=[
 {w:'Mode',t:'Hype bei limitierten Drops',f:{akt:'Sammler',form:'Sprung, dann fallend'},a:.15},
 {w:'Geparkt',t:'Ahnung: Robux horten ~ Tankstelle',f:{rol:'Vorrat'},a:.45}];
 const BIO=['Sneaker','Baustoffe','Mode'],ST=['1 Anschalten','2 Anker ziehen','3 Partner holen','4 Alle gegen alle','5 Ergebnis'],HC={Anker:'#854F0B',Erkundung:'#993556',Merkmal:'#0F6E56',Biografie:'#993C1D',Zufall:'#534AB7'},FN={form:'Form',rol:'Rolle',akt:'Akteure',zeit:'Zeit'};
-let st=0,act=[],slots=[],res=null;
+let st=0,act=[],slots=[],res=null,rz=null;
+const STOP=['zackig'];
+const zOf=(a,b)=>{let sh=0,E=0,Vr=0;Object.keys(a.f).forEach(d=>{if(!b.f[d]||STOP.includes(a.f[d]))return;const pop=I.filter(x=>x.f[d]),p=pop.filter(x=>x.f[d]==a.f[d]).length/pop.length;E+=p;Vr+=p*(1-p);if(b.f[d]==a.f[d])sh++});return Vr>0?(sh-E)/Math.sqrt(Vr):0};
+const fmt=z=>z.toFixed(1).replace('.',',');
 const pick=(arr,wf)=>{const ws=arr.map(wf),s=ws.reduce((a,b)=>a+b,0);let r=Math.random()*s;for(let i=0;i<arr.length;i++){r-=ws[i];if(r<=0)return arr[i]}return arr[arr.length-1]};
 const share=(a,b)=>Object.keys(a.f).filter(d=>b.f[d]&&b.f[d]==a.f[d]);
-function nt(){st=0;slots=[];res=null;act=I.map(x=>Math.max(.05,Math.min(1,x.a+(Math.random()-.5)*.3)));dr()}
+function nt(){st=0;slots=[];res=null;rz=null;act=I.map(x=>Math.max(.05,Math.min(1,x.a+(Math.random()-.5)*.3)));dr()}
 function nx(){if(st>=5)return;st++;
 if(st==2){if(N15&&Math.random()<.25){const c=I.map((x,i)=>i).filter(i=>act[i]<.35);slots=[{i:c[Math.floor(Math.random()*c.length)],how:'Erkundung'}]}else{const i=pick(I.map((x,i)=>i),i=>act[i]**2*(I[i].mk?2:1));slots=[{i,how:'Anker'}]}}
 if(st==3){const an=I[slots[0].i],used=new Set([slots[0].i]);
 for(let n=0;n<2;n++){const c=I.map((x,i)=>i).filter(i=>!used.has(i)&&share(an,I[i]).length);if(!c.length)break;const p=pick(c,i=>act[i]+share(an,I[i]).length*.3);used.add(p);slots.push({i:p,how:'Merkmal',why:share(an,I[p]).map(d=>FN[d]).join(', ')})}
 const b=I.map((x,i)=>i).filter(i=>!used.has(i)&&BIO.includes(I[i].w)&&I[i].w!=an.w);if(b.length){const p=pick(b,i=>act[i]+.1);used.add(p);slots.push({i:p,how:'Biografie'})}
-const z=I.map((x,i)=>i).filter(i=>!used.has(i));slots.push({i:pick(z,i=>act[i]+.05),how:'Zufall'})}
-if(st==4){res=null;for(let x=0;x<slots.length;x++)for(let y=x+1;y<slots.length;y++){const a=I[slots[x].i],b=I[slots[y].i];if(a.w==b.w)continue;const s=share(a,b).length;if(!res||s>res.s)res={a,b,s}}}
+let z=I.map((x,i)=>i).filter(i=>!used.has(i)),tier='';
+if(N16){const dims=i=>Object.keys(I[i].f).filter(d=>an.f[d]);const T={nah:z.filter(i=>share(an,I[i]).length>0),mittel:z.filter(i=>dims(i).length>0&&!share(an,I[i]).length&&I[i].w!=an.w),fern:z.filter(i=>!dims(i).length&&I[i].w!=an.w)};const ok=Object.keys(T).filter(k=>T[k].length);if(ok.length){tier=ok[Math.floor(Math.random()*ok.length)];z=T[tier]}}
+slots.push({i:pick(z,i=>act[i]+.05),how:'Zufall',tier})}
+if(st==4){res=null;rz=null;for(let x=0;x<slots.length;x++)for(let y=x+1;y<slots.length;y++){const a=I[slots[x].i],b=I[slots[y].i];if(a.w==b.w)continue;const s=share(a,b).length;if(!res||s>res.s)res={a,b,s};if(N16){const zz=Math.max(zOf(a,b),zOf(b,a));if(!rz||zz>rz.z)rz={a,b,z:zz}}}}
 if(st==5)slots.forEach(s=>act[s.i]*=.8);dr()}
 function dr(){$(PX+'tks').innerHTML=ST.map((s,i)=>`<span class="${i==Math.max(0,st-1)?'on':''}">${s}</span>`).join('');
 const inw=new Set(slots.map(s=>s.i));
 $(PX+'tkm').innerHTML=I.map((x,i)=>`<div class="pc${x.mk?' mk':''}" style="box-shadow:0 0 ${Math.round(act[i]*14)}px rgba(239,159,39,${(act[i]*.8).toFixed(2)});opacity:${inw.has(i)&&st>=3?.35:1}"><span class="small">${x.w}</span><br>${esc(x.t)}</div>`).join('');
-$(PX+'tkw').innerHTML=slots.length?slots.map(s=>`<div class="slot"><span class="how" style="background:${HC[s.how]}">${s.how}</span><span><b>${I[s.i].w}:</b> ${esc(I[s.i].t)}${s.why?` <span class="small">(über ${s.why})</span>`:''}</span></div>`).join(''):'<span class="small">noch leer</span>';
+$(PX+'tkw').innerHTML=slots.length?slots.map(s=>`<div class="slot"><span class="how" style="background:${HC[s.how]}">${s.how}</span><span><b>${I[s.i].w}:</b> ${esc(I[s.i].t)}${s.why?` <span class="small">(über ${s.why})</span>`:''}${s.tier?` <span class="small">(Stufe ${s.tier})</span>`:''}</span></div>`).join(''):'<span class="small">noch leer</span>';
 const a0=slots[0];
 const M=['Alles im Gedächtnis hat eine Aktivierung. Frisch, oft gesehen und überraschend leuchtet stärker. Dazu kommt bei jedem Takt etwas Zufall.',
 'Alles im Gedächtnis hat eine Aktivierung. Frisch, oft gesehen und überraschend leuchtet stärker. Dazu kommt bei jedem Takt etwas Zufall.',
 a0&&a0.how=='Erkundung'?`Erkundungs-Takt: Diesmal kommt der Anker bewusst aus einer wenig beachteten Ecke: <b>${esc(I[a0.i].t)}</b>. Das passiert in etwa jedem vierten Takt.`:`Ein Anker wird gezogen, gewichtet: Markiertes kommt öfter dran, aber nicht immer. Diesmal: <b>${a0?esc(I[a0.i].t):''}</b>.${N15?' In etwa jedem vierten Takt käme er stattdessen aus der Erkundung.':''}`,
-'Der Arbeitsraum füllt sich: 2 Partner über ein gleiches Merkmal, 1 aus der Biografie des Agenten (fremder Wissenskreis), 1 reiner Zufallsgast.',
-res?`Jetzt wird jedes Stück mit jedem verglichen, nicht nur mit dem Anker. Bestes Paar aus zwei Welten: <b>${res.a.w} × ${res.b.w}</b> mit ${res.s} gemeinsamen Merkmal${res.s==1?'':'en'}.`:'Kein Paar aus zwei Welten.',
-res&&res.s>=3?'<b style="color:var(--ok)">Treffpunkt.</b> Das Paar fährt auf der Ringlinie weiter zum Gegenprüfen. Benutzte Stücke leuchten danach etwas schwächer.':res&&res.s==2?'<b style="color:var(--mid)">Ahnung, noch zu wenig.</b> Das Paar kommt aufs Abstellgleis und bleibt leicht markiert.':'<b>Diesmal nichts.</b> Das ist der Normalfall. Der nächste Takt mischt neu.'];
+'Der Arbeitsraum füllt sich: 2 Partner über ein gleiches Merkmal, 1 aus der Biografie des Agenten (fremder Wissenskreis), 1 reiner Zufallsgast.'+(N16&&slots.length&&slots[slots.length-1].tier?` <b>A/B:</b> Die Weite wurde gewürfelt, diesmal Stufe <b>${slots[slots.length-1].tier}</b>.`:''),
+res?`Jetzt wird jedes Stück mit jedem verglichen, nicht nur mit dem Anker. Bestes Paar aus zwei Welten: <b>${res.a.w} × ${res.b.w}</b> mit ${res.s} gemeinsamen Merkmal${res.s==1?'':'en'}.`+(N16&&rz?` <b>A/B:</b> Der Herausforderer fragt dagegen, wie viel mehr das ist als bei zufällig vertauschten Merkmalen. Sein bestes Paar: <b>${rz.a.w} × ${rz.b.w}</b>, z = ${fmt(rz.z)}.`:''):'Kein Paar aus zwei Welten.',
+N16?(()=>{const va=res&&res.s>=3?['ok','Treffpunkt']:res&&res.s==2?['mid','Abstellgleis']:['mut','nichts'],vb=rz&&rz.z>=2?['ok','Treffpunkt']:rz&&rz.z>=1?['mid','Abstellgleis']:['mut','nichts'];return `<b>Original (zählen):</b> ${res?res.a.w+' × '+res.b.w+', '+res.s+' Merkmal'+(res.s==1?'':'e'):'kein Paar'} → <b style="color:var(--${va[0]})">${va[1]}</b><br><b>Herausforderer (Zufallsvergleich):</b> ${rz?rz.a.w+' × '+rz.b.w+', z = '+fmt(rz.z):'kein Paar'} → <b style="color:var(--${vb[0]})">${vb[1]}</b><br><span class="small">„zackig“ steht auf der Stoppliste, weil es fast überall vorkommt. Welcher Arm öfter recht hat, zeigt erst der Datentest.</span>`})():res&&res.s>=3?'<b style="color:var(--ok)">Treffpunkt.</b> Das Paar fährt auf der Ringlinie weiter zum Gegenprüfen. Benutzte Stücke leuchten danach etwas schwächer.':res&&res.s==2?'<b style="color:var(--mid)">Ahnung, noch zu wenig.</b> Das Paar kommt aufs Abstellgleis und bleibt leicht markiert.':'<b>Diesmal nichts.</b> Das ist der Normalfall. Der nächste Takt mischt neu.'];
 $(PX+'tkmsg').innerHTML=M[st];$(PX+'tknx').disabled=st>=5}
 $(PX+'tknx').onclick=nx;$(PX+'tknt').onclick=nt;nt()}
-show(N15?'stellwerk':'gedaechtnis',false);
+show(N16?'gedaechtnis':N15?'stellwerk':'gedaechtnis',false);
 }
-makeMap('n',15);makeMap('o',14);
+makeMap('n',16);makeMap('o',15);
 
 let ci=0,k=0,lastL=[],lastN=0;
 $('sc').innerHTML=C.map((c,i)=>`<button data-i="${i}">${c.n}</button>`).join('');

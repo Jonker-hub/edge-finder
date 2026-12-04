@@ -1,6 +1,6 @@
-# Bauplan v1.3 – das System, wie wir es besprochen haben
+# Bauplan v1.4 – das System, wie wir es besprochen haben
 
-Stand: 04.12.2026 (v1.3: Vielfaltsschutz) · Zusammenführung aus dem gesamten Gespräch (29.11.–01.12.) und docs/01–08.
+Stand: 04.12.2026 (v1.4: Prüfstand aus Runde 3 · v1.3: Vielfaltsschutz) · Zusammenführung aus dem gesamten Gespräch (29.11.–01.12.) und docs/01–08.
 Status je Teil: **gebaut** · **geplant** · *(Annahme: noch von Jonah zu bestätigen)*
 
 ## Grundsätze
@@ -68,7 +68,7 @@ Kein Rohr, durch das ein einzelner Gedanke läuft, sondern ein Raum, in dem **ne
 4. **Abbilden:** Die KI legt die beiden Gedanken nebeneinander und benennt frei, was einander entspricht und wo es bricht. Keine feste Tabelle mit vorgegebenen Rollen (zu eng für die breite Suche).
 5. **Übertragen:** Was in der einen Welt bekannt ist, wird für die andere vorhergesagt. Ergebnis: ein **verschmolzener Gedanke**, der in keiner der beiden Welten stand.
 
-**Vier Arten der Überlappung** (ohne gemeinsame Wörter): Form (Kurvenverlauf, auch aus Bildern) · Rolle (z. B. knappes Gut, Engpass, Vorrat) · Akteure (wer handelt wie) · Zeit (gleichzeitig oder immer nacheinander). Jedes Stück bekommt einen Merkmale über diese Ebenen; verglichen werden Merkmalee.
+**Vier Arten der Überlappung** (ohne gemeinsame Wörter): Form (Kurvenverlauf, auch aus Bildern) · Rolle (z. B. knappes Gut, Engpass, Vorrat) · Akteure (wer handelt wie) · Zeit (gleichzeitig oder immer nacheinander). Jedes Stück bekommt Merkmale auf diesen Ebenen; verglichen werden die Merkmale.
 
 **Wer arbeitet hier:**
 - **Springer · Gehirntyp ADHS:** viele Verbindungen, gezielt und mit Zufallspartnern aus fremden Branchen (E9).
@@ -135,6 +135,32 @@ Problem: Wer nur Treffer belohnt, landet bei dem, was einmal geklappt hat (Einst
 5. **Stellwerk Vielfalt:** misst laufend, wie viele Nischen Treffer haben und wie stark sich die Versuche ballen. Ballt es sich, erhöht es die Erkundung.
 - Gelernt wird der Weg („sichtbarer Füllstand verrät Angebot“), nicht die fertige Idee.
 
+## Prüfstand aus Runde 3 (v1.4)
+
+Claude Science hat 161 Systeme und Studien geprüft, die unserem Aufbau ähneln (research/runde-3). Ergebnis: Getrennte Welten verbinden, Treffer auswählen und Unsinn aussortieren gibt es schon mehrfach (Swanson-Methode, BISON, Analogy Mining, KI-Ideensysteme). Keines hat seinen Nutzen gegen einen Zufallsarm *und* an echten späteren Daten gezeigt. Unser versiegelter Datentest mit Zufallsarm ist die Stelle, an der wir strenger sind als alle anderen.
+
+Nach G6 und G7 ersetzt nichts davon unser Original. Jede Änderung läuft als **zweiter Arm** neben dem Original, mit gleichem Rechenbudget. Endpunkt: bestandene Vorlauftests im versiegelten Datenteil je 100 Treffpunkte.
+
+| # | Original (Arm A, bleibt) | Herausforderer (Arm B) | Wo |
+|---|---|---|---|
+| P1 | Treffpunkt ab 3 gemeinsamen Merkmalen | **Zufallsvergleich:** zählt nur, wie viel mehr Merkmale gemeinsam sind als bei zufällig vertauschten Merkmalen (z-Wert). Allerwelts-Merkmale („Nachfrage“, „Risiko“, „Modell“) stehen auf einer Stoppliste. | Takt 5 |
+| P2 | Partner: 2 über Merkmal + 1 Biografie + 1 Zufall | **Zweistufig:** erst billig ~20 Kandidaten über Zweck, Mechanismus, Form, Zeit (Zweck und Mechanismus getrennt), dann genauer Strukturabgleich nur für diese. | Takt 3 |
+| P3 | Ankläger, Verteidiger, Richter | **3–5 unabhängige Richter**, Urteile als Wahrscheinlichkeit gemittelt, keine Debatte. Jedes Paar in beiden Reihenfolgen und mit vertauschten Weltnamen; Richter ist ein anderes Modell als der Erzeuger und kennt die Herkunft nicht. Fangpaare in Blöcken mit hoher Quote, Fehler auch in echten Paaren versteckt, eine Null-Antwort als Fangfall. | Sicherungen 3–7 |
+| P4 | Zufallsgast fest | **Weite-Regler würfelt:** der Zufallsgast kommt pro Takt zufällig aus nah, mittel oder fern. Bewertet wird die Spitze (beste 5 %) je Stufe, nicht der Durchschnitt, weil ferne Paare vor allem die Streuung erhöhen. | Arbeitsraum, Lernen |
+| P5 | Arbeitsraum 5 Plätze | **Größe 3 / 5 / 10** als Varianten, Zugang nach Aktivierung (die stärksten k). | Arbeitsraum |
+
+**Messbuch (Pflicht, kein A/B):** je Agent, Gehirntyp und Biografie loggen: Richter-Note, Neuheit, Duplikatquote und später das Datentest-Ergebnis. So sieht man, ob vorab gut bewertete Ideen später wirklich bestehen, und ob die Gehirntypen sich unterscheiden (G6 wird messbar). Dazu eine Filterkaskade mit Zählung je Stufe (z. B. 378 → 47 → 6 → 1).
+
+**Datentest ergänzt:** Vergleich gegen die eigene Vergangenheit der Zielreihe; Schrumpfung einplanen (im versiegelten Teil etwa halb so stark wie bei der Entdeckung ist normal).
+
+**Hinweise, die unsere Annahmen nicht kippen, aber einordnen:**
+- Zu G11: Sprachmodelle verbinden ohnehin oft zwei Welten (47–64 % „Brücken-Ideen“). Dass sich zwei Gedanken treffen, ist also Startpunkt, kein Qualitätszeichen. Erst der Datentest entscheidet.
+- Das Sprachmodell wählt den fernen Partner nicht selbst; das macht der Takt.
+- Gegenbeweise zuerst (ACH) und Pre-mortem sind schwach belegt und bleiben als Variante; „Gegenteil bedenken“ ist gut belegt.
+- Die fünf Gehirntypen hat niemand geprüft. Ob sie etwas bringen, zeigt nur unser eigener Vergleich gegen die Normal-Variante.
+
+**Auf keinen Fall:** Erfolg über Wiederentdeckung, KI-Neuheitsurteil oder Rangliste messen · den besten von vielen Begriffen ohne Mehrfachtest-Korrektur nehmen · Selbstkorrektur oder Debatte ohne äußeres Signal als Prüfer.
+
 ## Quer durch alle Stationen
 
 - **Normal · Gehirntyp neurotypisch:** macht jeden Schritt parallel mit, als Vergleich. *(Annahme)*
@@ -146,5 +172,6 @@ Problem: Wer nur Treffer belohnt, landet bei dem, was einmal geklappt hat (Einst
 - Bildgedächtnis: Charts als Bild merken oder als grobe Form? Vorschlag: erst Form, Bild später als Vergleich.
 - Rollen der Gehirntypen bestätigen (vor allem Querdenker und Normal).
 - Anzahl Inseln und Größe des Erkundungsbudgets (O5).
-- Darstellung: viz/fluss, oben U-Bahn-Plan mit Gedächtnis als Hauptbahnhof und Ringlinie, alles antippbar, Takt als Innenansicht; oben die aktuelle Variante, darunter die vorherige (v0.15).
-- Startwerte: Größe des Arbeitsraums (5), Schwelle für einen Treffpunkt (3 Überlappungen), Abbruchregel (2 Zusatzannahmen).
+- Darstellung: viz/fluss, oben U-Bahn-Plan mit Gedächtnis als Hauptbahnhof und Ringlinie, alles antippbar, Takt als Innenansicht; oben die aktuelle Variante, darunter die vorherige (v0.16).
+- Startwerte: Größe des Arbeitsraums (5), Schwelle für einen Treffpunkt (3 Überlappungen), Abbruchregel (2 Zusatzannahmen). Für 3 und 5 fand Runde 3 keine Quelle; beide laufen jetzt gegen Herausforderer (P1, P5).
+- Welche der Herausforderer P1–P5 zuerst laufen (Rechenbudget).

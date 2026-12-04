@@ -2,6 +2,11 @@
 
 Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experiments/2026-11-29-generator-test/raw/out_v4.md`.
 
+## v0.16 – 2026-12-04
+- research/runde-3 von Claude Science übernommen: 161 geprüfte Funde (A 1 · B 25 · C 116 · D 19), Vergleich in 8 Richtungen, fünf Änderungen als A/B-Tests.
+- Bauplan v1.4: Abschnitt „Prüfstand aus Runde 3“. Original bleibt Arm A; Herausforderer P1 Zufallsvergleich (z-Wert, Stoppliste), P2 zweistufige Partnerwahl, P3 unabhängige gemittelte Richter, P4 gewürfelte Weite, P5 Arbeitsraum 3/5/10. Messbuch als Pflicht.
+- U-Bahn-Plan v0.16 oben (A/B-Schilder, Messbuch, Messleitung; Takt zeigt beide Arme), v0.15 darunter; neuer Abschnitt „Prüfstand“; Hinweise an den Sicherungen.
+
 ## v0.15 – 2026-12-04
 - Bauplan v1.3: Vielfaltsschutz (Inseln, Erkundungslinie, Nischen-Archiv, Sättigung je Familie, Stellwerk Vielfalt)
 - viz/fluss: neue Variante v0.15 oben, v0.14 bleibt darunter zum Vergleich
