@@ -1,0 +1,62 @@
+"""Lexika über die MediaWiki-API: Klexikon (Kinderlexikon) und deutsche Wikipedia.
+
+Liefert Text auf der passenden Stufe und die Links eines Artikels, damit der Eingang
+wie ein neugieriges Kind von Artikel zu Artikel streifen kann.
+"""
+from __future__ import annotations
+
+import urllib.parse
+
+from .. import net
+
+API = {
+    "klexikon": "https://klexikon.zum.de/api.php",
+    "wikipedia": "https://de.wikipedia.org/w/api.php",
+}
+
+# Lesestufe: welches Lexikon, wie viel Text
+STUFEN = {
+    "kind": {"quelle": "klexikon", "saetze": 5, "zeichen": 1500},
+    "schueler": {"quelle": "klexikon", "saetze": None, "zeichen": 4000},
+    "jugend": {"quelle": "wikipedia", "saetze": None, "zeichen": 3000, "nur_einleitung": True},
+    "student": {"quelle": "wikipedia", "saetze": None, "zeichen": 8000},
+    "erwachsen": {"quelle": "wikipedia", "saetze": None, "zeichen": 12000},
+}
+
+SKIP = ("Liste ", "Artikelübersicht", "Begriffsklärung")
+
+
+def _q(quelle: str, **params) -> dict:
+    params.update({"action": "query", "format": "json", "formatversion": "2"})
+    return net.get_json(API[quelle] + "?" + urllib.parse.urlencode(params), timeout=30, retries=1, pause=2.0)
+
+
+def suche(quelle: str, begriff: str) -> str | None:
+    """Bester Artikeltitel zu einem Suchbegriff."""
+    d = _q(quelle, list="search", srsearch=begriff, srlimit=1, srnamespace=0)
+    hits = d.get("query", {}).get("search", [])
+    return hits[0]["title"] if hits else None
+
+
+def zufall(quelle: str) -> str | None:
+    d = _q(quelle, list="random", rnnamespace=0, rnlimit=1)
+    r = d.get("query", {}).get("random", [])
+    return r[0]["title"] if r else None
+
+
+def lesen(stufe: str, titel: str) -> dict | None:
+    """Text und Links eines Artikels auf der gegebenen Stufe. None, wenn es ihn nicht gibt."""
+    s = STUFEN[stufe]
+    p = {"prop": "extracts|links", "titles": titel, "explaintext": 1, "redirects": 1,
+         "pllimit": "max", "plnamespace": 0}
+    if s.get("saetze"):
+        p["exsentences"] = s["saetze"]
+    if s.get("nur_einleitung"):
+        p["exintro"] = 1
+    d = _q(s["quelle"], **p)
+    pages = d.get("query", {}).get("pages", [])
+    if not pages or pages[0].get("missing") or not pages[0].get("extract"):
+        return None
+    pg = pages[0]
+    links = [l["title"] for l in pg.get("links", []) if not any(l["title"].startswith(x) or x in l["title"] for x in SKIP)]
+    return {"titel": pg["title"], "text": pg["extract"][: s["zeichen"]], "links": links, "quelle": s["quelle"]}

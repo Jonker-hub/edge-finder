@@ -2,7 +2,7 @@
 
 KI-System, das neue Informationsvorteile findet: Es beobachtet frische Rohdaten aus vielen Branchen, entdeckt Ausreißer, erklärt sie, prüft die Erklärung an echten Daten und lernt aus jedem Irrtum.
 
-**Aktuelle Version: v0.8** · Stationen Eingang + Überraschung laufen, Ereignis-Log aktiv · nächster Schritt: Station Erinnerung (Archiv + Irrtumsliste)
+**Aktuelle Version: v0.17** · Gehirn 0 „Vorbereitung“ sammelt Zahlen (Eingang + Überraschung) · Gehirn 1 „Test 1 · Runde 1“ wächst über einen Lebenslauf auf (Eingang gebaut, docs/10) · nächster Schritt: Station Gedächtnis für Gehirn 1
 
 ## Starten (Mac Mini)
 

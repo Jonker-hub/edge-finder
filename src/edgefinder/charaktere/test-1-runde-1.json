@@ -1,0 +1,59 @@
+{
+  "id": "test-1-runde-1",
+  "name": "Test 1 · Runde 1",
+  "vorbild": "Muster aus den Lebensläufen von Hayek, Keynes, Ricardo, Jevons und Simon (docs/10-gehirn-1.md), ergänzt um Jonahs Liste",
+  "hinweis": "Startwerte. Interessen sind Startpunkte für Streifzüge, keine Grenzen: Von dort folgt der Eingang zufälligen Links.",
+  "lesen_pro_lauf": 6,
+  "neustart": 0.3,
+  "zufall": 0.07,
+  "phasen": [
+    {
+      "name": "Kindheit",
+      "alter": [6, 10],
+      "stufe": "kind",
+      "artikel": 60,
+      "warum": "Draußen sammeln und bestimmen: Hayek mit Pflanzen, Mineralien und Insekten, Simon mit Käfern und Briefmarken, Keynes mit Briefmarken.",
+      "interessen": {"Pflanzen": 3, "Insekten": 3, "Käfer": 2, "Mineral": 2, "Briefmarke": 1, "Schach": 1, "Sterne": 1, "Tiere": 2}
+    },
+    {
+      "name": "5. und 6. Klasse",
+      "alter": [10, 12],
+      "stufe": "schueler",
+      "artikel": 60,
+      "warum": "Erste Naturwissenschaften und Bücher: Keynes sammelt ab 12 alte Bücher.",
+      "interessen": {"Chemie": 3, "Physik": 3, "Mathematik": 2, "Buch": 1, "Erfindung": 1, "Geschichte": 1, "Schach": 1}
+    },
+    {
+      "name": "7. und 8. Klasse",
+      "alter": [12, 14],
+      "stufe": "schueler",
+      "artikel": 60,
+      "warum": "Biologie und Politik (Jonah); Hayek war nur in Biologie gut; Ricardo arbeitet ab 14 an der Börse.",
+      "interessen": {"Biologie": 3, "Politik": 3, "Geld": 2, "Handel": 1, "Geschichte": 1, "Tiere": 1}
+    },
+    {
+      "name": "Jugend",
+      "alter": [14, 18],
+      "stufe": "jugend",
+      "artikel": 120,
+      "warum": "Mathematik, Geschichte und Aufsätze (Keynes), Chemie und Botanik (Jevons), über Bücher zu Gesellschaft und Psychologie (Simon); dazu Musik, Film, Technik.",
+      "interessen": {"Mathematik": 3, "Chemie": 2, "Botanik": 2, "Geschichte": 2, "Psychologie": 2, "Logik": 1, "Musik": 2, "Film": 2, "Computer": 2, "Technik": 1}
+    },
+    {
+      "name": "Studium",
+      "alter": [18, 25],
+      "stufe": "student",
+      "artikel": 150,
+      "warum": "Breit belegen: Philosophie, Psychologie, Recht, Gehirn (Hayek), Logik und Wahrscheinlichkeit (Keynes, Jevons), Politik und Ökonomie (Simon).",
+      "interessen": {"Philosophie": 3, "Psychologie": 2, "Wahrscheinlichkeitsrechnung": 2, "Statistik": 2, "Recht": 1, "Volkswirtschaftslehre": 3, "Gehirn": 2, "Soziologie": 1, "Kunst": 1, "Meteorologie": 1}
+    },
+    {
+      "name": "Erwachsen",
+      "alter": [25, 35],
+      "stufe": "erwachsen",
+      "artikel": 150,
+      "warum": "Geld und Spekulation neben einem Hobby fern der Arbeit: Keynes mit Kunst, Ballett und Theater, Ricardo mit Geologie, Simon mit Computern und Schach.",
+      "interessen": {"Arbitrage": 3, "Spekulation": 2, "Börse": 2, "Kryptowährung": 2, "Technologie": 2, "Kunst": 2, "Ballett": 1, "Theater": 1, "Kultur": 1, "Geologie": 2, "Künstliche Intelligenz": 2, "Schach": 1}
+    }
+  ]
+}

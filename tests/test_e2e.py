@@ -49,6 +49,7 @@ class TestE2E(unittest.TestCase):
             import edgefinder.config as C
             with mock.patch.object(C, "DB_PATH", Path(d) / "db.sqlite"), \
                  mock.patch.object(C, "EVENT_DIR", Path(d) / "events"), \
+                 mock.patch.object(C, "DATA_DIR", Path(d)), \
                  mock.patch.object(C, "STEAM_PAUSE_S", 0), \
                  mock.patch("edgefinder.net.get_json", side_effect=fake_get_json), \
                  mock.patch("edgefinder.sources.pegelonline.get_json", side_effect=fake_get_json), \

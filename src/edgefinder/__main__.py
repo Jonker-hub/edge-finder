@@ -1,6 +1,8 @@
 """Aufruf: python3 -m edgefinder <befehl>
 
-  run        Eingang holt neue Daten, Überraschung prüft (für launchd alle 15 Minuten)
+  run        Gehirn 0: Eingang + Überraschung; Gehirne mit Lebenslauf: ein Stück Leben (launchd, alle 15 Min.)
+  leben      nur ein Stück Leben für ein Gehirn (--gehirn test-1-runde-1, -n Artikel)
+  gehirne    Stand aller Gehirne
   backfill   einmalig Geschichte laden (Pegel 30 Tage, SMARD 12 Wochen)
   status     Datenbestand und letzte Meldungen
   events     letzte Ereignisse aus dem Log
@@ -18,6 +20,8 @@ from .config import DB_PATH, EVENT_DIR
 from .events import EventLog
 from .stations.eingang import Eingang
 from .stations.ueberraschung import Ueberraschung
+from .stations.eingang_leben import EingangLeben
+from . import gehirne
 from .store import Store
 
 
@@ -38,9 +42,50 @@ def cmd_run(backfill: bool, sources: list[str]) -> int:
         print(f"Überraschung: {u['pruefungen']} Prüfungen, {len(u['meldungen'])} Meldungen ({time.time() - t0:.0f} s)")
         for ev in u["meldungen"]:
             print(f"  [{ev['daten']['prioritaet']:.2f}] {ev['inhalt']}")
+    finally:
+        store.close()
+    if not backfill:
+        for g in gehirne.alle():
+            if g.charakter:
+                try:
+                    cmd_leben(g.id, None)
+                except Exception as ex:  # ein Gehirn darf die anderen nie aufhalten
+                    print(f"{g.name}: Fehler {type(ex).__name__}: {ex}")
+    return 0
+
+
+def cmd_leben(gid: str, n: int | None) -> int:
+    g = gehirne.hole(gid)
+    store, log = Store(g.db), EventLog(g.events)
+    try:
+        s = EingangLeben(store, log, g.charakter).run(n)
+        z = s["zustand"]
+        print(f"{g.name}: {len(s['gelesen'])} Artikel gelesen · {z['phase']} · Alter {z['alter']:.1f}" + (f" · Fehler: {s['fehler'][0]}" if s["fehler"] else ""))
+        for e in s["gelesen"]:
+            print(f"  {e['alter']:.1f} J · {e['welt']} · {e['titel']} ({e['weg']})")
         return 0
     finally:
         store.close()
+
+
+def cmd_gehirne() -> int:
+    for g in gehirne.alle():
+        if not g.db.exists():
+            print(f"{g.id} · {g.name}: noch nicht gestartet")
+            continue
+        st = Store(g.db)
+        try:
+            if g.charakter:
+                z = st.recall("eingang", "leben", {})
+                print(f"{g.id} · {g.name}: {st.erlebnis_stats()} · Phase {z.get('phase', 0) + 1}/{len(g.charakter['phasen'])}")
+                for r in st.erlebnisse(8):
+                    print(f"  #{r[0]} {r[1]:.1f} J · {r[3]} · {r[4]} ({r[5]}{', von ' + r[6] if r[6] else ''})")
+            else:
+                c = st.count_points()
+                print(f"{g.id} · {g.name}: {sum(c.values())} Werte in {len(c)} Reihen")
+        finally:
+            st.close()
+    return 0
 
 
 def cmd_status() -> int:
@@ -74,6 +119,10 @@ def main(argv=None) -> int:
     b = sub.add_parser("backfill")
     b.add_argument("--quellen", nargs="+", default=["pegelonline", "smard"])
     sub.add_parser("status")
+    lb = sub.add_parser("leben")
+    lb.add_argument("--gehirn", default="test-1-runde-1")
+    lb.add_argument("-n", type=int, default=None)
+    sub.add_parser("gehirne")
     e = sub.add_parser("events")
     e.add_argument("-n", type=int, default=30)
     a = p.parse_args(argv)
@@ -83,6 +132,10 @@ def main(argv=None) -> int:
         return cmd_run(True, a.quellen)
     if a.cmd == "status":
         return cmd_status()
+    if a.cmd == "leben":
+        return cmd_leben(a.gehirn, a.n)
+    if a.cmd == "gehirne":
+        return cmd_gehirne()
     return cmd_events(a.n)
 
 

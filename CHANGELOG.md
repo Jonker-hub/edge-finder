@@ -2,6 +2,12 @@
 
 Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experiments/2026-11-29-generator-test/raw/out_v4.md`.
 
+## v0.17 – 2026-12-04
+- Mehrere Gehirne: gehirn-0 „Vorbereitung“ (bisheriger Stand) und test-1-runde-1 „Test 1 · Runde 1“ mit leerem Gedächtnis (src/edgefinder/gehirne.py).
+- Charakter für Gehirn 1 aus den Lebensläufen von Hayek, Keynes, Ricardo, Jevons und Simon: sechs Lebensphasen mit Lesestufe und Interessen (charaktere/test-1-runde-1.json, docs/10-gehirn-1.md).
+- Station Eingang für Gehirn 1 (stations/eingang_leben.py, sources/lexikon.py): liest Klexikon und Wikipedia auf Altersstufe, streift über zufällige Links, speichert Erlebnisse. Läuft im 15-Minuten-Takt mit.
+- Befehle `leben` und `gehirne`; Tests test_leben.py.
+
 ## v0.16 – 2026-12-04
 - research/runde-3 von Claude Science übernommen: 161 geprüfte Funde (A 1 · B 25 · C 116 · D 19), Vergleich in 8 Richtungen, fünf Änderungen als A/B-Tests.
 - Bauplan v1.4: Abschnitt „Prüfstand aus Runde 3“. Original bleibt Arm A; Herausforderer P1 Zufallsvergleich (z-Wert, Stoppliste), P2 zweistufige Partnerwahl, P3 unabhängige gemittelte Richter, P4 gewürfelte Weite, P5 Arbeitsraum 3/5/10. Messbuch als Pflicht.

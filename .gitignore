@@ -3,3 +3,4 @@ data/events/
 data/logs/
 __pycache__/
 *.pyc
+data/gehirne/

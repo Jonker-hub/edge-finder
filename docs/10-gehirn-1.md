@@ -1,0 +1,57 @@
+# Gehirn 1 · „Test 1 · Runde 1“
+
+Stand 04.12.2026 · Entscheidung Jonah: neues Gehirn mit leerem Gedächtnis, Stationen werden Stück für Stück gebaut.
+
+## Gehirne
+
+| ID | Name | Was | Daten |
+|---|---|---|---|
+| gehirn-0 | Vorbereitung | Bisheriger Stand seit 30.11.: Pegel, Strom, CS2-Kisten, Detektoren | `data/edgefinder.db` |
+| test-1-runde-1 | Test 1 · Runde 1 | Startet leer und wächst über einen künstlichen Lebenslauf auf | `data/gehirne/test-1-runde-1/` |
+
+Jedes Gehirn hat eigene Datenbank und eigenes Ereignis-Log. Gehirn 0 läuft weiter, beeinflusst Gehirn 1 aber nicht.
+
+## Warum ein Lebenslauf statt gezielter Quellen
+
+Gezielte Quellen (CS2-Kisten, Roblox, Patchnotes) folgen dem, was wir schon vermuten. Gehirn 1 soll stattdessen breites, unsortiertes Allgemeinwissen aufnehmen wie ein Mensch, der sich im Lauf seines Lebens für vieles interessiert, und erst durch das Mischen auf Spezielles kommen.
+
+## Vorbild: wofür sich große Ökonomen im Lauf ihres Lebens interessiert haben
+
+| Ökonom | Kindheit | Schule, Studium | Später, neben der Arbeit |
+|---|---|---|---|
+| Hayek | Mit dem Vater Pflanzen, Mineralien, Insekten sammeln; nur in Biologie gut | Recht, Philosophie, Psychologie, Biologie, Anatomie, Nervensystem | Psychologie des Gehirns, Rechtsgeschichte |
+| Keynes | Briefmarken mit dem Vater; ab 12 alte Bücher sammeln | Mathematik, Geschichte, Aufsatz; Logik, Wahrscheinlichkeit | Spekulation, Kunstsammlung, Ballett, Theater |
+| Ricardo | Ab 14 an der Börse beim Vater | kaum Schule | Mathematik, Chemie, Mineralogie, Geologie |
+| Jevons | Chemie, Botanik | Chemie, Mathematik, Logik | Als Münzprüfer in Sydney: Wetter, Botanik, Geologie, Fotografie |
+| Simon | Briefmarken, Käfer, Schach | erst Naturwissenschaft, dann über die Bücher des Onkels Gesellschaft und Psychologie | Computer, KI, Schach, viele Sprachen |
+
+**Gemeinsames Muster:** früh sammeln und bestimmen (Natur), dann Mathematik und Logik, dann Mensch und Gesellschaft. Geld kommt spät oder über die Praxis. Fast alle behalten ein Hobby fern der Arbeit.
+
+Quellen: Biografien bei NYRB, Britannica, MacTutor (St Andrews), Australian Dictionary of Biography, Nobelpreis-Autobiografie Simon, Liberty Fund.
+
+## Der Charakter
+
+Datei `src/edgefinder/charaktere/test-1-runde-1.json`. Sechs Phasen: Kindheit (6–10), 5.–6. Klasse, 7.–8. Klasse, Jugend, Studium, Erwachsen. Jede Phase hat eine Lesestufe, eine Anzahl Artikel und gewichtete Interessen. Alles Startwerte.
+
+| Stufe | Lexikon | Textmenge |
+|---|---|---|
+| kind | Klexikon | 5 Sätze |
+| schueler | Klexikon | ganzer Artikel (max. 4.000 Zeichen) |
+| jugend | Wikipedia | Einleitung |
+| student | Wikipedia | bis 8.000 Zeichen |
+| erwachsen | Wikipedia | bis 12.000 Zeichen |
+
+## Station Eingang (gebaut, v0.17)
+
+Datei `src/edgefinder/stations/eingang_leben.py`. Pro Lauf (alle 15 Minuten) 6 Artikel:
+- 30 % Neustart bei einem gewichteten Interesse der aktuellen Phase,
+- 7 % ganz zufälliger Artikel (Streuner),
+- sonst ein zufälliger Link aus dem gerade gelesenen Artikel. So driftet der Faden von selbst in andere Gebiete.
+
+Jeder Artikel wird ein **Erlebnis** (Lebensalter, Phase, Quelle, Welt, Titel, Text, Weg, Vorgänger, Links) und geht als Ereignis `eingang → gedaechtnis` ins Log. Ein ganzes Leben (600 Artikel) dauert etwa 25 Stunden.
+
+Befehle: `python3 -m edgefinder gehirne` (Stand) · `python3 -m edgefinder leben -n 10` (sofort weiterlesen).
+
+## Nächste Station
+
+Gedächtnis: Erlebnisse in Stücke mit Merkmalen (Form, Rolle, Akteure, Zeit) zerlegen, Aktivierung nach ACT-R über das Lebensalter.

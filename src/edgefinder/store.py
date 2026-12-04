@@ -24,6 +24,12 @@ CREATE TABLE IF NOT EXISTS anomalies (
   score REAL NOT NULL, priority REAL NOT NULL, details TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_anom_series ON anomalies(series, detector, ts);
+CREATE TABLE IF NOT EXISTS erlebnisse (
+  nr INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, alter_j REAL NOT NULL, phase TEXT NOT NULL,
+  stufe TEXT NOT NULL, quelle TEXT NOT NULL, welt TEXT NOT NULL, titel TEXT NOT NULL, text TEXT NOT NULL,
+  weg TEXT NOT NULL, von TEXT, links TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_erl_titel ON erlebnisse(titel);
 """
 
 
@@ -101,3 +107,22 @@ class Store:
         return list(self.db.execute(
             "SELECT ts, detector, series, score, priority, details FROM anomalies ORDER BY ts DESC LIMIT ?", (limit,)
         ))
+
+    # Erlebnisse (Rohfunde aus Texten, Gehirne ab Test 1)
+    def add_erlebnis(self, e: dict) -> int:
+        cur = self.db.execute(
+            "INSERT INTO erlebnisse(ts,alter_j,phase,stufe,quelle,welt,titel,text,weg,von,links) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+            (int(e["ts"]), float(e["alter"]), e["phase"], e["stufe"], e["quelle"], e["welt"], e["titel"], e["text"],
+             e["weg"], e.get("von"), json.dumps(e.get("links", []), ensure_ascii=False)),
+        )
+        self.db.commit()
+        return int(cur.lastrowid)
+
+    def erlebnisse(self, limit: int = 20) -> list[tuple]:
+        return list(self.db.execute(
+            "SELECT nr, alter_j, phase, welt, titel, weg, von, length(text) FROM erlebnisse ORDER BY nr DESC LIMIT ?", (limit,)
+        ))
+
+    def erlebnis_stats(self) -> dict:
+        n, welten, titel = self.db.execute("SELECT COUNT(*), COUNT(DISTINCT welt), COUNT(DISTINCT titel) FROM erlebnisse").fetchone()
+        return {"erlebnisse": n, "welten": welten, "verschiedene_titel": titel}
