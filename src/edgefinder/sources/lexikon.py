@@ -28,7 +28,7 @@ SKIP = ("Liste ", "Artikelübersicht", "Begriffsklärung")
 
 def _q(quelle: str, **params) -> dict:
     params.update({"action": "query", "format": "json", "formatversion": "2"})
-    return net.get_json(API[quelle] + "?" + urllib.parse.urlencode(params), timeout=30, retries=1, pause=2.0)
+    return net.get_json(API[quelle] + "?" + urllib.parse.urlencode(params), timeout=30, retries=3, pause=5.0)  # bei 429: 20, 40, 60 s warten
 
 
 def suche(quelle: str, begriff: str) -> str | None:

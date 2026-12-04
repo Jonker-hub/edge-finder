@@ -43,7 +43,7 @@ Datei `src/edgefinder/charaktere/test-1-runde-1.json`. Sechs Phasen: Kindheit (6
 
 ## Station Eingang (gebaut, v0.17)
 
-Datei `src/edgefinder/stations/eingang_leben.py`. Solange es aufwächst, liest es pro Lauf bis zu 300 Artikel (0,5 s Pause je Artikel), das ganze Leben ist also nach zwei bis drei Läufen durch. Danach 40 Artikel pro Lauf. Ein Sperrschloss verhindert, dass zwei Läufe gleichzeitig lesen.
+Datei `src/edgefinder/stations/eingang_leben.py`. Solange es aufwächst, liest es pro Lauf bis zu 300 Artikel (1,5 s Pause je Artikel, Wikipedia drosselt sonst mit Fehler 429), das ganze Leben ist also nach zwei bis drei Läufen durch. Danach 40 Artikel pro Lauf. Ein Sperrschloss verhindert, dass zwei Läufe gleichzeitig lesen.
 - 30 % Neustart bei einem gewichteten Interesse der aktuellen Phase,
 - 7 % ganz zufälliger Artikel (Streuner),
 - sonst ein zufälliger Link aus dem gerade gelesenen Artikel. So driftet der Faden von selbst in andere Gebiete.

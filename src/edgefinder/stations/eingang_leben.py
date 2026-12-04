@@ -103,17 +103,22 @@ class EingangLeben:
         erwachsen = z["phase"] >= letzte and z["gelesen"] >= self.c["phasen"][letzte]["artikel"]
         n = n or (self.c.get("lesen_pro_lauf", 6) if erwachsen else self.c.get("lesen_pro_lauf_aufwachsen", self.c.get("lesen_pro_lauf", 6)))
         stats = {"gelesen": [], "fehler": []}
+        reihe = 0  # Fehler hintereinander
         for _ in range(n):
             try:
                 e = self.schritt(z)
+                reihe = 0
                 if e:
                     stats["gelesen"].append(e)
                 if self.pause:
                     time.sleep(self.pause)  # höflich zum Lexikon
             except FetchError as ex:
                 stats["fehler"].append(str(ex)[:200])
-                self.log.emit(NAME, NAME, "fehler", "Lexikon nicht erreichbar", daten={"fehler": str(ex)[:200]})
-                break
+                self.log.emit(NAME, NAME, "fehler", "Lexikon nicht erreichbar", daten={"fehler": str(ex)[-200:]})
+                z["aktuell"], z["links"] = None, []  # Faden neu anfangen
+                reihe += 1
+                if reihe >= 3:
+                    break
             finally:
                 self.store.remember(NAME, "leben", z)
         stats["zustand"] = {"phase": self._phase(z)["name"], "alter": self._alter(z), "gelesen_in_phase": z["gelesen"]}

@@ -98,7 +98,7 @@ class LebenTest(unittest.TestCase):
         with mock.patch("edgefinder.net.get_json", side_effect=FetchError("weg")):
             s = EingangLeben(self.store, self.log, CHAR, random.Random(1)).run(5)
         self.assertEqual(s["gelesen"], [])
-        self.assertEqual(len(s["fehler"]), 1)
+        self.assertEqual(len(s["fehler"]), 3)
 
 
 if __name__ == "__main__":
