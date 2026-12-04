@@ -150,7 +150,7 @@ class GedaechtnisTest(unittest.TestCase):
                 st.add_erlebnis({"ts": 0, "alter": alter, "phase": "P", "stufe": "s", "quelle": "q", "welt": "W",
                                  "titel": titel, "text": text, "weg": "link"})
             add(6, "Pflanzen", "Die Pflanze braucht Wasser.")
-            add(30, "Börse", "An der Börse bilden sich Preise aus Nachfrage.")
+            add(31, "Börse", "An der Börse bilden sich Preise aus Nachfrage.")
             add(31, "Kaffee", "Kaffee hat Preise.")
             g = Gedaechtnis(st, rnd=random.Random(1))
             self.assertGreater(g.aktivierung("Kaffee"), g.aktivierung("Pflanzen"), "Frisches leuchtet stärker")
