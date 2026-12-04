@@ -139,7 +139,7 @@ button:disabled{opacity:.4;cursor:default}
 <h1>Edge-Finder: das ganze System als U-Bahn-Plan</h1>
 <p class="lead">Neue Infos fahren in den Hauptbahnhof Gedächtnis. Dort treffen Dinge aufeinander. Nur Treffer fahren auf der Ringlinie durch die Prüfung und kommen mit dem Ergebnis zurück. <b>Tippe auf jede Haltestelle und jede Linie</b>, um zu sehen, was dort passiert.</p>
 <div class="vtag">Aktuelle Variante · v0.16 · mit Prüfstand aus Runde 3</div>
-<div class="newl"><b>Neu gegenüber v0.15:</b> gelbe <b>A/B</b>-Schilder an drei Stellen. Dort fährt neben unserem Original ein Herausforderer aus Runde 3 mit, bei gleichem Budget; die Treffer entscheiden. Dazu das <b>Messbuch</b>: Es vergleicht die Vorab-Note mit dem späteren Datentest, je Agent und Gehirntyp. Neue Teile tragen im Infofeld den Vermerk „neu“.<br><b>Gebaut (v0.20):</b> Jede Haltestelle zeigt jetzt ihre Datei im Code. Grün läuft, orange teilweise, grau geplant. Gehirn 1 und 2 haben Eingang, Überraschung und ein erstes Gedächtnis: Sie lesen wie ein Mensch, der aufwächst, und merken sich, welche Begriffe in einer Welt fremd sind.</div>
+<div class="newl"><b>Neu gegenüber v0.15:</b> gelbe <b>A/B</b>-Schilder an drei Stellen. Dort fährt neben unserem Original ein Herausforderer aus Runde 3 mit, bei gleichem Budget; die Treffer entscheiden. Dazu das <b>Messbuch</b>: Es vergleicht die Vorab-Note mit dem späteren Datentest, je Agent und Gehirntyp. Neue Teile tragen im Infofeld den Vermerk „neu“.<br><b>Gebaut (v0.21):</b> Jede Haltestelle zeigt jetzt ihre Datei im Code. Grün läuft, orange teilweise, grau geplant. Gehirn 1 und 2 haben Eingang, Überraschung und ein erstes Gedächtnis: Sie lesen wie ein Mensch, der aufwächst, und merken sich, welche Begriffe in einer Welt fremd sind.</div>
 <div class="lgd"><span><i style="border-top:8px solid #378ADD"></i>Zulauf und Ringlinie</span><span><i style="border-top:5px solid #85B7EB"></i>Zubringer</span><span><i style="border-top:2px dashed var(--mut)"></i>Normal-Variante</span><span><i style="border-top:4px dashed #EF9F27"></i>zum Abstellgleis</span><span><i style="border-top:4px dashed #E24B4A"></i>zur Irrtumsliste</span><span><i style="border-top:6px solid #D4537E"></i>Erkundungslinie</span><span><i style="border-top:4px solid #1D9E75"></i>ins Nischen-Archiv</span><span><i style="border-top:2px dotted #888780"></i>Signal-Leitung</span><span><i style="border-top:3px dotted #C99A06"></i>Messleitung</span><span><b style="background:#FFD84A;color:#101418;border-radius:8px;padding:0 6px;font-size:11px">A/B</b>Original gegen Herausforderer</span></div>
 <div class="scroll metro"><svg id="nmetro" width="1120" height="540" viewBox="0 0 1120 540" role="img" aria-label="U-Bahn-Plan Variante v0.16, Haltestellen und Linien antippbar"></svg></div>
 <p class="small swipe">← zum Ansehen seitlich wischen →</p>
@@ -194,7 +194,7 @@ button:disabled{opacity:.4;cursor:default}
 <section class="band hr">
 <h2>Gedächtnisse und Grundsätze</h2>
 <div class="grid" id="mem2"></div>
-<p class="small" style="margin-top:22px">Stand v0.20 · 05.12.2026 · Grundlage docs/09-bauplan.md (v1.4) und research/runde-3 · Diese Seite wird bei jeder Änderung am Bauplan mit aktualisiert. „Annahme“ heißt: noch von Jonah zu bestätigen.</p>
+<p class="small" style="margin-top:22px">Stand v0.21 · 05.12.2026 · Grundlage docs/09-bauplan.md (v1.4) und research/runde-3 · Diese Seite wird bei jeder Änderung am Bauplan mit aktualisiert. „Annahme“ heißt: noch von Jonah zu bestätigen.</p>
 </section>
 
 <script>
@@ -357,7 +357,7 @@ sv.innerHTML='<g transform="translate(80,0)">'+h+'</g>';
 const FILES={quellen:[['sources/lexikon.py','Gehirn 1: Klexikon und Wikipedia','ok'],['sources/pegelonline.py · smard.py · steam.py','Gehirn 0: Zahlen','ok']],
 eingang:[['stations/eingang_leben.py','Gehirn 1: liest nach Lebensphase, läuft seit 04.12.','ok'],['stations/eingang.py','Gehirn 0: Zahlen, läuft seit 30.11.','ok']],
 ueberraschung:[['stations/ueberraschung_text.py','Gehirn 1 und 2: Texte, Welt-Tagebuch, neu und fremd','ok'],['stations/ueberraschung.py','Gehirn 0: Zahlen','ok']],
-gedaechtnis:[['stations/gedaechtnis.py','v1: Spuren, Aktivierung nach ACT-R, Abruf über Begriffe. Merkmale kommen in v2','teil']],arbeitsraum:[['stations/arbeitsraum.py','geplant','plan']],gegen:[['stations/gegenpruefen.py','geplant','plan']],
+gedaechtnis:[['stations/gedaechtnis.py','Spuren, Aktivierung nach ACT-R, Abruf über Begriffe','ok'],['stations/merkmale.py','Merkmale mit Claude Haiku: Form, Rolle, Akteure, Zeit, Zweck, Mechanismus. Wartet auf API-Schlüssel','teil']],arbeitsraum:[['stations/arbeitsraum.py','geplant','plan']],gegen:[['stations/gegenpruefen.py','geplant','plan']],
 daten:[['stations/datentest.py','geplant','plan']],lernen:[['stations/lernen.py','geplant','plan']]};
 let cur='';
 function show(k,scroll){const v=INFO[k];if(!v||k==cur)return;cur=k;sv.querySelectorAll('.hot').forEach(e=>e.classList.toggle('sel',e.dataset.k==k));

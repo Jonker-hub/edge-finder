@@ -81,7 +81,10 @@ Datei `src/edgefinder/stations/gedaechtnis.py`. Läuft nach Eingang und Überras
 - **Abruf (Teil weckt Ganzes):** Hinweis-Begriffe verteilen Aktivierung auf Stücke, die sie enthalten; ein Begriff an vielen Stücken verteilt sich dünn (Fächer-Effekt); dazu Rauschen (s = 0,25). Beispiel Gehirn 1 mit „Preise, Nachfrage“: Börse, Arbitrage, Bergbau, Volkswirtschaftslehre, Arbeitsmarkt.
 - **Stand:** nach jedem Lauf die 15 hellsten Stücke und 20 hellsten Begriffe (Ereignis `gedaechtnis → arbeitsraum`).
 
-**v2 (nächster Schritt):** Merkmale je Stück (Form, Rolle, Akteure, Zeit) mit einem Sprachmodell, damit Partner auch ohne gleiche Wörter gefunden werden; Wortformen zusammenführen (Pflanze/Pflanzen).
+**v2 Merkmale (gebaut, wartet auf API-Schlüssel):** Datei `src/edgefinder/stations/merkmale.py`. Claude Haiku 5.5 beschreibt jedes Stück abstrakt, ohne Fachwörter der eigenen Welt: Form (Verlauf), Rolle, Akteure, Zeit, Zweck, Mechanismus (Zweck und Mechanismus getrennt, Runde 3 P2). Damit finden Partner auch ohne gleiche Wörter zusammen. Bis 150 Stücke je Lauf. Kosten Haiku 5.5: 0,10 $ je Million Eingabe-Tokens, 0,50 $ je Million Ausgabe; für das ganze bisherige Leben von Gehirn 1 (rund 470 Stücke) etwa 0,15 $. Modell austauschbar (`llm.SONNET`).
+Schlüssel: Datei `data/anthropic_key.txt` (nicht im Git) oder Umgebungsvariable `ANTHROPIC_API_KEY`.
+
+Offen: Wortformen zusammenführen (Pflanze/Pflanzen).
 
 ## Nächste Station
 

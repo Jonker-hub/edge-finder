@@ -4,3 +4,4 @@ data/logs/
 __pycache__/
 *.pyc
 data/gehirne/
+data/anthropic_key.txt

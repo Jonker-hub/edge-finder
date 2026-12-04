@@ -5,6 +5,9 @@ Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experi
 
 
 
+
+## v0.21 – 2026-12-05
+- Gedächtnis v2: Merkmale je Stück mit Claude Haiku 5.5 (stations/merkmale.py, llm.py ohne Fremdpakete). Schlüssel aus data/anthropic_key.txt.
 ## v0.20 – 2026-12-05
 - Überraschung v2: fremd nur, wenn typisch für eine erfahrene andere Welt; Allerweltsbegriffe auch über Artikelhäufigkeit; Zufallsfäden als eigene Welt; Namen raus; Neuberechnung des ganzen Lebens.
 - Eingang: Vertiefung (Tunnel 10–40 Artikel, ausführlicher) und bleibende Spezialinteressen.

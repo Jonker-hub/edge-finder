@@ -163,5 +163,27 @@ class GedaechtnisTest(unittest.TestCase):
             st.close()
 
 
+class MerkmaleTest(unittest.TestCase):
+    def test_merkmale_mit_falschem_modell(self):
+        from edgefinder.stations.merkmale import Merkmale
+        antwort = json.dumps({"form": "Sprung, dann fallend", "rolle": ["knappes Gut"], "akteure": ["Sammler horten"],
+                              "zeit": ["nach Ereignis"], "zweck": "Werte tauschen", "mechanismus": "Knappheit treibt Preise"})
+        with tempfile.TemporaryDirectory() as d:
+            st = Store(Path(d) / "g.db")
+            for t in ("Sneaker", "Sneaker", "Roblox"):
+                st.add_erlebnis({"ts": 0, "alter": 30, "phase": "P", "stufe": "s", "quelle": "q", "welt": "W",
+                                 "titel": t, "text": "Text", "weg": "link"})
+            with mock.patch("edgefinder.llm.schluessel", return_value="x"), \
+                 mock.patch("edgefinder.llm.frage", return_value=("Hier: " + antwort, {"input_tokens": 10, "output_tokens": 5})):
+                r = Merkmale(st).run()
+            self.assertEqual(r["erledigt"], 2, "jedes Stück nur einmal, auch wenn zweimal gelesen")
+            self.assertEqual(r["offen"], 0)
+            row = st.db.execute("SELECT rolle FROM merkmale WHERE titel='Roblox'").fetchone()
+            self.assertEqual(json.loads(row[0]), ["knappes Gut"])
+            with mock.patch("edgefinder.llm.schluessel", return_value=None):
+                self.assertEqual(Merkmale(st).run()["erledigt"], 0)
+            st.close()
+
+
 if __name__ == "__main__":
     unittest.main()
