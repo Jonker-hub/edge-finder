@@ -99,7 +99,9 @@ class EingangLeben:
 
     def run(self, n: int | None = None) -> dict:
         z = self._zustand()
-        n = n or self.c.get("lesen_pro_lauf", 6)
+        letzte = len(self.c["phasen"]) - 1
+        erwachsen = z["phase"] >= letzte and z["gelesen"] >= self.c["phasen"][letzte]["artikel"]
+        n = n or (self.c.get("lesen_pro_lauf", 6) if erwachsen else self.c.get("lesen_pro_lauf_aufwachsen", self.c.get("lesen_pro_lauf", 6)))
         stats = {"gelesen": [], "fehler": []}
         for _ in range(n):
             try:

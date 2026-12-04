@@ -4,6 +4,7 @@
   "vorbild": "Muster aus den Lebensläufen von Hayek, Keynes, Ricardo, Jevons und Simon (docs/10-gehirn-1.md), ergänzt um Jonahs Liste",
   "hinweis": "Startwerte. Interessen sind Startpunkte für Streifzüge, keine Grenzen: Von dort folgt der Eingang zufälligen Links.",
   "lesen_pro_lauf": 40,
+  "lesen_pro_lauf_aufwachsen": 300,
   "neustart": 0.3,
   "zufall": 0.07,
   "phasen": [
