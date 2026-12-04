@@ -72,13 +72,50 @@ button:disabled{opacity:.4;cursor:default}
 .card b{font-weight:800}
 .card p{margin:6px 0 0;font-size:14px}
 .tag{font-size:12px;font-weight:700;color:var(--mut)}
+.lp{position:relative;margin-top:18px;--main:light-dark(#1f3fa8,#7ea0ff);--back:#6a5cd6}
+.lp .row{display:grid;grid-template-columns:70px minmax(0,1fr);position:relative}
+.lp .rc0{position:relative}
+.lp .rc0::before{content:'';position:absolute;left:30px;top:0;bottom:0;width:8px;background:var(--main)}
+.lp .row:first-child .rc0::before{top:22px}.lp .row:last-child .rc0::before{bottom:calc(100% - 26px)}
+.lp .rc0::after{content:'';position:absolute;left:50px;top:0;bottom:0;border-left:2px dashed var(--mut);opacity:.6}
+.lp .row:first-child .rc0::after{top:22px}.lp .row:last-child .rc0::after{bottom:calc(100% - 26px)}
+.lp .dt{position:absolute;left:21px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:5px solid var(--main);z-index:1;transition:background .3s}
+.lp .row.big .dt{width:34px;height:34px;left:17px;top:8px;border-radius:10px}
+.lp .row.on .dt{background:var(--hi)}
+.lp .bd{padding:10px 0 26px 6px}
+.lp h3{margin:0;font-size:18px;font-weight:800;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.lp h3 .v{font-size:13px;font-weight:500;color:var(--mut)}
+.lp h3 .st{margin:0 0 0 auto}
+.lp .wer{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lp .wer span{font-size:13px;padding:2px 9px;border-radius:20px;border:1px solid var(--line)}
+.lp .wer span.bt{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lp p{margin:6px 0 0;font-size:14px}
+.lp .fr{margin-top:8px;font-size:14px;padding:6px 10px;border-radius:8px;background:var(--card);display:inline-block;transition:background .3s}
+.lp .row.on .fr{background:var(--hi);color:var(--hiInk)}
+.lp .fr b{font-weight:800}
+.lp .br{margin-top:8px;font-size:13px;padding:4px 0 4px 12px;border-left:4px dashed var(--mut);color:var(--mut)}
+.lp .br.no{border-color:var(--no);color:var(--ink)}.lp .br.mid{border-color:var(--mid);color:var(--ink)}.lp .br.back{border-color:var(--back);color:var(--ink)}.lp .br.dep{border-color:var(--rol);color:var(--ink)}
+.lp .src{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.lp .src span{font-size:13px;padding:2px 9px;border-radius:20px;border:1px solid var(--line)}
+.lp .loop{position:absolute;left:4px;width:22px;border:3px dashed var(--back);border-right:0;border-radius:12px 0 0 12px}
+.lp .tr{position:absolute;left:24px;width:20px;height:20px;border-radius:5px;background:var(--hi);border:3px solid var(--hiInk);z-index:2;transition:top .7s cubic-bezier(.4,.1,.2,1)}
+.lgd{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;margin-top:12px}
+.lgd span{display:inline-flex;align-items:center;gap:6px}
+.lgd i{display:inline-block;width:22px;height:0}
 @media(max-width:600px){.it,.mem{font-size:13px;padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <section class="band">
-<h1>Wo sich im Edge-Finder Gedanken treffen</h1>
+<h1>Edge-Finder: das ganze System als Linienplan</h1>
+<p class="lead">Eine Linie von den Quellen bis zum Lernen. An jeder Haltestelle steht, wer dort arbeitet und was der Fund danach mit sich trägt. Der gelbe Zug zeigt, wie aus einem Rohstück Schritt für Schritt ein geprüfter Gedanke wird.</p>
+<div class="lgd"><span><i style="border-top:8px solid light-dark(#1f3fa8,#7ea0ff)"></i>Hauptlinie</span><span><i style="border-top:2px dashed var(--mut)"></i>Normal-Variante fährt parallel mit</span><span><i style="border-top:4px dashed var(--mid)"></i>Abstellgleis</span><span><i style="border-top:4px dashed var(--no)"></i>Irrtumsliste</span><span><i style="border-top:3px dashed #6a5cd6"></i>Rückmeldung</span></div>
+<div class="bar"><button id="tplay" aria-pressed="true">❚❚ Pause</button><span class="small">Tippe eine Haltestelle an, um dort anzuhalten.</span></div>
+<div class="lp" id="lp"><div class="loop" id="loop"></div><div class="tr" id="tr" aria-hidden="true"></div><div id="rows"></div></div>
+</section>
+
+<section class="band hr">
+<h2>Im Arbeitsraum: wo sich Gedanken treffen</h2>
 <p class="lead">Kreativität entsteht, wo sich mindestens zwei Gedanken treffen. Im Arbeitsraum liegen neue Infos und das Wissen des Agenten gleichzeitig nebeneinander. Fäden zeigen, wo sie sich überlappen. Erst wenn sich genug Fäden sammeln, wird daraus ein neuer Gedanke, und der muss dann gegen Gegenthesen bestehen.</p>
 <div class="bar" id="sc" role="group" aria-label="Beispiel wählen"></div>
 <div class="stages" id="stg"></div>
@@ -95,11 +132,6 @@ button:disabled{opacity:.4;cursor:default}
 <div class="cards" id="cards"></div>
 </section>
 
-<section class="band hr">
-<h2>Wo der Arbeitsraum in der Strecke sitzt</h2>
-<p class="lead">Jede Station ist ein eigener Agent mit eigenem Gedächtnis. Erinnerung und Arbeitsraum arbeiten hin und her, alles andere läuft der Reihe nach.</p>
-<div class="st-grid" id="strecke"></div>
-</section>
 
 <section class="band hr">
 <h2>Sieben Sicherungen gegen Zurechtbiegen</h2>
@@ -116,7 +148,7 @@ button:disabled{opacity:.4;cursor:default}
 <section class="band hr">
 <h2>Gedächtnisse und Grundsätze</h2>
 <div class="grid" id="mem2"></div>
-<p class="small" style="margin-top:22px">Stand v0.11 · 04.12.2026 · Grundlage docs/09-bauplan.md (v1.1) · Diese Seite wird bei jeder Änderung am Bauplan mit aktualisiert. „Annahme“ heißt: noch von Jonah zu bestätigen.</p>
+<p class="small" style="margin-top:22px">Stand v0.12 · 04.12.2026 · Grundlage docs/09-bauplan.md (v1.1) · Diese Seite wird bei jeder Änderung am Bauplan mit aktualisiert. „Annahme“ heißt: noch von Jonah zu bestätigen.</p>
 </section>
 
 <script>
@@ -181,12 +213,32 @@ const SI=[
 const TY=[['ADS · Streuner','1 Eingang','Breite, „undichte“ Aufmerksamkeit. Nimmt nebenbei auf, was andere überlesen.'],['Asperger · Spezialist','3 Erinnerung','Glaubt keiner fertigen Beschreibung, baut aus Details eigene Regeln und Systemkarten. Thiel-These.'],['ADHS · Springer','4 Arbeitsraum','Springt zwischen fernen Wissenskreisen, viele Verbindungen.'],['Mildes Asperger · Querdenker','4 Arbeitsraum, danach','Wählt die ungewöhnlichste Verbindung, die noch trägt. Annahme.'],['Normal · Vergleich','jede Station','Macht jeden Schritt parallel mit, damit sichtbar wird, ob ein Typ etwas bringt. Annahme.']];
 const ME=[['Welt-Tagebücher','Was in jeder Welt normal ist, anfangs leer.'],['Skizzen-Gedächtnis','Grobe Formen statt Zahlen, plus Ereignis-Ticker. Jeder Agent kennt nur die Skizzen seiner Biografie.'],['Systemkarten und Episoden','Wie eine Welt funktioniert und was dort schon passiert ist. Abruf wie im Gedächtnismodell ACT-R.'],['Geparkte Ahnungen','Paare mit zu wenig Fäden. Kommen zurück, wenn eine neue Info passt.'],['Irrtumsliste','Was nicht passte und warum. Dasselbe Paar wird nicht nochmal versucht.'],['Grundsätze','Gedanken zusammenführen kommt vor Handelsideen. Vermutung zuerst, Daten am Ende. Lieber verwerfen als verbiegen.']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('strecke').innerHTML=S.map(s=>`<div class="sb${s[5]?' core':''}"><b>${s[0]}</b> <span class="small">${s[1]}</span><p>${s[2]}</p><div class="who">${s[3].map(w=>`<span>${w[0]?'<b style="font-size:13px">'+w[0]+'</b> · ':''}${w[1]}</span>`).join('')}</div><div class="st">${s[4]}</div></div>`).join('');
 $('sich').innerHTML=SI.map((s,i)=>`<div class="card"><b>${i+1}. ${s[0]}</b><div class="tag">${s[2]}</div><p>${s[1]}</p></div>`).join('');
 $('types').innerHTML=TY.map(t=>`<div class="card"><b>${t[0]}</b><div class="tag">wirkt bei: ${t[1]}</div><p>${t[2]}</p></div>`).join('');
 $('mem2').innerHTML=ME.map(m=>`<div class="card"><b>${m[0]}</b><p>${m[1]}</p></div>`).join('');
 $('stg').innerHTML=STG.map((s,i)=>`<span class="stg" id="g${i}">${i+1} ${s}</span>`).join('');
 $('mems').innerHTML=MEM.map((m,i)=>`<div class="mem" id="m${i}">${esc(m.t)}<span class="tg">${m.w}</span></div>`).join('');
+
+const LP=[
+{n:'Quellen',v:'',src:['Reddit','Discord','YouTube','Google','Foren','Fan-Seiten','Patchnotes','Marktplätze','Pegelonline','SMARD'],fr:'Rohes: Beiträge, Zahlen, Bilder',st:'teils gebaut'},
+{n:'1 Eingang',v:'Thalamus',w:[['ADS · Streuner',1],['Sammler'],['Kartograf']],p:'Liest breit und nebenbei mit. Ordnet jedem Stück Quelle, Welt und Zeit zu.',fr:'Rohstück mit Quelle, Welt, Zeit',st:'teils gebaut'},
+{n:'2 Überraschung',v:'Salienznetz',w:[['Detektoren']],p:'Vergleicht mit dem Welt-Tagebuch: Was hätte ich hier nicht erwartet?',fr:'+ was daran überrascht und wie stark',br:[['','Unauffällig → Archiv. Nichts wird weggeworfen.']],st:'teils gebaut'},
+{n:'3 Erinnerung',v:'Hippocampus',w:[['Asperger · Spezialist',1]],p:'Baut den Steckbrief (Form, Rolle, Akteure, Zeit) und holt passende Erinnerungen herein, sobald ein Merkmal übereinstimmt.',fr:'+ Steckbrief und passende Erinnerungen',br:[['dep','Depot: Welt-Tagebücher · Systemkarten · Skizzen · Episoden']],st:'geplant'},
+{n:'4 Arbeitsraum',v:'Ruhenetz · Umsteigen',big:1,w:[['1. ADHS · Springer',1],['2. Mildes Asperger · Querdenker',1]],p:'Neue Infos und Wissen gleichzeitig. Fäden sammeln sich zum Treffpunkt, dann Abbilden und Übertragen. Erst springt der Springer, danach wählt der Querdenker.',fr:'= verschmolzener Gedanke, mit Entsprechungen und Brüchen',br:[['mid','Zu wenig Fäden → Abstellgleis: geparkte Ahnungen'],['back','Nachts: Mischphase holt Geparktes und Altes zurück in den Arbeitsraum']],st:'geplant'},
+{n:'5 Gegenprüfen',v:'Kontrollnetz',w:[['Gegenanwalt'],['blinder Richter']],p:'Gegenthesen nach Thiel, Gegenbeweise zuerst, Fangpaare, Abbruchregel. Urteil grob: passt, geparkt oder verworfen.',fr:'+ Gegenthesen und Urteil',br:[['no','Passt nicht → Irrtumsliste, kein zweiter Versuch']],st:'geplant'},
+{n:'6 Datentest',v:'Kontrollnetz',w:[['Prüfer']],p:'Erst jetzt wählt die Vermutung Daten, Takt und Versatz. Versiegelt, gegen Zufallsvermutungen getestet.',fr:'+ Ergebnis aus echten Daten',br:[['no','Durchgefallen → Irrtumsliste, mit „wo die Kette bricht“']],st:'spezifiziert'},
+{n:'7 Lernen',v:'Dopamin',w:[['Rückmeldung']],p:'Wer hatte Treffer? Mehr Zeit für gute Varianten, Regeln aus Irrtümern, in der Nähe weitersuchen.',fr:'= Lehre für das ganze System',br:[['back','↺ Rückmeldung an 3 Erinnerung']],st:'geplant'}];
+$('rows').innerHTML=LP.map((r,i)=>`<div class="row${r.big?' big':''}" id="r${i}" tabindex="0" role="button" aria-label="Haltestelle ${r.n}"><div class="rc0"><span class="dt"></span></div><div class="bd"><h3>${r.n}${r.v?` <span class="v">${r.v}</span>`:''}<span class="st">${r.st}</span></h3>${r.w?`<div class="wer">${r.w.map(w=>`<span${w[1]?' class="bt"':''}>${w[0]}</span>`).join('')}</div>`:''}${r.src?`<div class="src">${r.src.map(x=>`<span>${x}</span>`).join('')}</div>`:''}${r.p?`<p>${r.p}</p>`:''}<div class="fr"><b>Fracht:</b> ${r.fr}</div>${(r.br||[]).map(b=>`<div class="br ${b[0]}">${b[1]}</div>`).join('')}</div></div>`).join('');
+let tk=0,tt=null;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tpos(){const m=$('lp').getBoundingClientRect();const d=$('r'+tk).querySelector('.dt').getBoundingClientRect();$('tr').style.top=(d.top-m.top+d.height/2-10)+'px';
+const a=$('r3').querySelector('.dt').getBoundingClientRect(),b=$('r7').querySelector('.dt').getBoundingClientRect();$('loop').style.top=(a.top-m.top+a.height/2)+'px';$('loop').style.height=(b.top-a.top)+'px'}
+function tset(i){tk=i;LP.forEach((r,j)=>$('r'+j).classList.toggle('on',j==tk));tpos()}
+function tstop(){clearInterval(tt);tt=null;$('tplay').textContent='▶ Abspielen';$('tplay').setAttribute('aria-pressed','false')}
+function tgo(){tt=setInterval(()=>tset((tk+1)%LP.length),2400);$('tplay').textContent='❚❚ Pause';$('tplay').setAttribute('aria-pressed','true')}
+$('tplay').onclick=()=>{tt?tstop():tgo()};
+LP.forEach((r,i)=>{const e=$('r'+i);e.onclick=()=>{tstop();tset(i)};e.onkeydown=ev=>{if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();tstop();tset(i)}}});
+const ro2=new ResizeObserver(tpos);ro2.observe($('lp'));
+tset(0);if(red)tstop();else tgo();
 let ci=0,k=0,lastL=[],lastN=0;
 $('sc').innerHTML=C.map((c,i)=>`<button data-i="${i}">${c.n}</button>`).join('');
 function shown(){let n=0;for(let i=0;i<=k;i++)if(C[ci].steps[i].in)n=C[ci].steps[i].in;return n}

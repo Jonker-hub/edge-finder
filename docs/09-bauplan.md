@@ -121,5 +121,5 @@ Kein Rohr, durch das ein einzelner Gedanke läuft, sondern ein Raum, in dem **ne
 - Bildgedächtnis: Charts als Bild merken oder als grobe Form? Vorschlag: erst Form, Bild später als Vergleich.
 - Rollen der Gehirntypen bestätigen (vor allem Querdenker und Normal).
 - Anzahl Inseln und Größe des Erkundungsbudgets (O5).
-- Darstellung: viz/fluss, Arbeitsraum als Mittelpunkt (v0.11).
+- Darstellung: viz/fluss, oben Linienplan des ganzen Systems, darunter der Arbeitsraum (v0.12).
 - Startwerte: Größe des Arbeitsraums (5), Schwelle für einen Treffpunkt (3 Überlappungen), Abbruchregel (2 Zusatzannahmen).

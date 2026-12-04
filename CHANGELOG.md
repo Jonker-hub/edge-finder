@@ -2,6 +2,9 @@
 
 Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experiments/2026-11-29-generator-test/raw/out_v4.md`.
 
+## v0.12 – 2026-12-04
+- viz/fluss: Linienplan des ganzen Systems oben (Haltestellen mit Gehirntyp, Fracht nach jeder Station, Abstellgleis, Irrtumsliste, Rückmeldung, Normal-Variante parallel); ersetzt die alte Stationsliste
+
 ## v0.11 – 2026-12-04
 ### Neu
 - docs/09 Bauplan v1.1: Arbeitsraum statt Rohr (Gedanken treffen sich in 5 Schritten), vier Arten der Überlappung, sieben Sicherungen gegen Zurechtbiegen inkl. Gegenthesen nach Thiel, grobes Urteil passt/geparkt/verworfen, Grundsätze G11–G13
