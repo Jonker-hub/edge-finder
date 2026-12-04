@@ -2,6 +2,10 @@
 
 Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experiments/2026-11-29-generator-test/raw/out_v4.md`.
 
+## v0.15 – 2026-12-04
+- Bauplan v1.3: Vielfaltsschutz (Inseln, Erkundungslinie, Nischen-Archiv, Sättigung je Familie, Stellwerk Vielfalt)
+- viz/fluss: neue Variante v0.15 oben, v0.14 bleibt darunter zum Vergleich
+
 ## v0.14 – 2026-12-04
 - Bauplan v1.2: Takt-Algorithmus (Gedächtnis als Mitte, Anker, Partner über Merkmal/Biografie/Zufall, alle gegen alle, Nachwirkung); „Steckbrief“ heißt jetzt „Merkmale“
 - viz/fluss: Gedächtnis als Hauptbahnhof, Ringlinie für Treffer, jede Haltestelle und Linie antippbar mit Kurzbeschreibung, Takt als Innenansicht im Gedächtnis

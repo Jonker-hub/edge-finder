@@ -1,6 +1,6 @@
-# Bauplan v1.2 – das System, wie wir es besprochen haben
+# Bauplan v1.3 – das System, wie wir es besprochen haben
 
-Stand: 04.12.2026 (v1.2: Gedächtnis als Mitte, Takt-Algorithmus) · Zusammenführung aus dem gesamten Gespräch (29.11.–01.12.) und docs/01–08.
+Stand: 04.12.2026 (v1.3: Vielfaltsschutz) · Zusammenführung aus dem gesamten Gespräch (29.11.–01.12.) und docs/01–08.
 Status je Teil: **gebaut** · **geplant** · *(Annahme: noch von Jonah zu bestätigen)*
 
 ## Grundsätze
@@ -124,6 +124,17 @@ Nicht ein Gedanke wird abgearbeitet, sondern im Gedächtnis treffen ständig Din
 - Nachts: mehr Takte, mehr Rauschen, Anker öfter aus dem Abstellgleis und aus offenen Fragen.
 - Alle Zahlen sind Startwerte; Varianten laufen parallel, die Treffer entscheiden (G7).
 
+## Vielfaltsschutz (v1.3)
+
+Problem: Wer nur Treffer belohnt, landet bei dem, was einmal geklappt hat (Einstellungseffekt, vorzeitige Konvergenz). Nach einem Öltank-Fund würde das System nur noch Füllstände absuchen und z. B. Roblox nie finden.
+
+1. **Inseln:** mehrere Denk-Agenten (Startwert 3: „Gamer“, „Logistik“, „frische Augen“) nutzen dasselbe Gedächtnis, aber mit eigenen Gewichten und eigenem Takt. Ein Erfolg auf einer Insel überschwemmt nicht die anderen. Die Insel „frische Augen“ hat keine Irrtumsliste und keine gelernten Gewichte. Die schwächsten Inseln werden regelmäßig neu gestartet.
+2. **Erkundungslinie:** ein fester Anteil der Takte (Startwert ein Viertel) zieht Anker nur aus Welten und Paaren, die selten oder nie dran waren. Erfolge dürfen diesen Anteil nicht auffressen.
+3. **Nischen-Archiv:** je Nische (Welt × Rolle × Zeitversatz) bleibt nur die beste geprüfte Idee. Nischen konkurrieren nicht miteinander; eine neue Nische zählt besonders viel. Belohnt wird auch Neuheit, nicht nur Treffer.
+4. **Sättigung je Familie:** jeder weitere Fund aus derselben Familie (z. B. Füllstände) zählt weniger.
+5. **Stellwerk Vielfalt:** misst laufend, wie viele Nischen Treffer haben und wie stark sich die Versuche ballen. Ballt es sich, erhöht es die Erkundung.
+- Gelernt wird der Weg („sichtbarer Füllstand verrät Angebot“), nicht die fertige Idee.
+
 ## Quer durch alle Stationen
 
 - **Normal · Gehirntyp neurotypisch:** macht jeden Schritt parallel mit, als Vergleich. *(Annahme)*
@@ -135,5 +146,5 @@ Nicht ein Gedanke wird abgearbeitet, sondern im Gedächtnis treffen ständig Din
 - Bildgedächtnis: Charts als Bild merken oder als grobe Form? Vorschlag: erst Form, Bild später als Vergleich.
 - Rollen der Gehirntypen bestätigen (vor allem Querdenker und Normal).
 - Anzahl Inseln und Größe des Erkundungsbudgets (O5).
-- Darstellung: viz/fluss, oben U-Bahn-Plan mit Gedächtnis als Hauptbahnhof und Ringlinie, alles antippbar, Takt als Innenansicht (v0.14).
+- Darstellung: viz/fluss, oben U-Bahn-Plan mit Gedächtnis als Hauptbahnhof und Ringlinie, alles antippbar, Takt als Innenansicht; oben die aktuelle Variante, darunter die vorherige (v0.15).
 - Startwerte: Größe des Arbeitsraums (5), Schwelle für einen Treffpunkt (3 Überlappungen), Abbruchregel (2 Zusatzannahmen).
