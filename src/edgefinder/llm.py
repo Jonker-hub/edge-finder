@@ -82,8 +82,14 @@ def frage(system: str, text: str, modell: str = HAIKU, timeout: int = 180, versu
                 return str(d.get("result", ""))
             except json.JSONDecodeError:
                 return r.stdout
-        err = (r.stderr or r.stdout)[-400:]
-        if "limit" in err.lower():
+        try:
+            d = json.loads(r.stdout)
+            err = str(d.get("result") or d)[:300]
+        except json.JSONDecodeError:
+            err = (r.stderr or r.stdout)[-300:]
+        if "authenticate" in err.lower() or "login" in err.lower():
+            raise LLMError(f"Claude Code nicht angemeldet: {err}")
+        if "usage limit" in err.lower() or "rate limit" in err.lower():
             raise LLMError(f"Abo-Limit erreicht: {err}")
         time.sleep(10 * (i + 1))
     raise LLMError(f"Claude Code antwortet nicht: {err}")
