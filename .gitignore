@@ -5,3 +5,5 @@ __pycache__/
 *.pyc
 data/gehirne/
 data/anthropic_key.txt
+*.command
+data/llm_status.json
