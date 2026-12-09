@@ -163,5 +163,46 @@ class GedaechtnisTest(unittest.TestCase):
             st.close()
 
 
+class ArbeitsraumTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.st = Store(Path(self.tmp.name) / "g.db")
+        def add(welt, titel, text):
+            self.st.add_erlebnis({"ts": 0, "alter": 30, "phase": "P", "stufe": "s", "quelle": "q", "welt": welt,
+                                  "titel": titel, "text": text, "weg": "link"})
+        add("Spiele", "Roblox", "Seltene Gegenstände steigen nach einem Drop im Preis, Sammler horten die Knappheit "
+            "und der Preis fällt danach langsam, weil Händler verkaufen. " * 2)
+        add("Mode", "Sneaker", "Nach einem Drop horten Sammler die Schuhe, die Knappheit treibt den Preis, "
+            "danach fallen die Preise langsam. " * 2)
+        add("Wetter", "Regen", "Regen fällt aus Wolken. Das Wasser sammelt sich in Flüssen und Seen. " * 3)
+
+    def tearDown(self):
+        self.st.close()
+        self.tmp.cleanup()
+
+    def test_takt_mit_claude_treffer_wird_gedanke(self):
+        from edgefinder.stations.arbeitsraum import Arbeitsraum, absaetze
+        self.assertEqual(len(absaetze("kurz\n" + "x" * 200)), 1)
+        antwort = json.dumps({"urteil": "treffer", "verbindung": "Beide: Knappheit nach Drop", "entsprechungen": [],
+                              "uebertragung": "Sneaker-Preise nach Roblox-Muster", "dagegen": "andere Käufer", "pruefbar": ""})
+        lg = EventLog(Path(self.tmp.name) / "ev")
+        with mock.patch("edgefinder.llm.frage", return_value=antwort):
+            r = Arbeitsraum(self.st, lg, {"arbeitsraum": {"claude_pro_tag": 1}}, random.Random(2)).run(3)
+        ok = [x for x in r if x.get("status") == "ok"]
+        self.assertEqual(len(ok), 1, "Tagesbudget 1: nur ein Claude-Aufruf")
+        self.assertIn("Tagesbudget", r[1]["status"])
+        self.assertNotEqual(ok[0]["welt_a"], ok[0]["welt_b"], "nur Paare aus verschiedenen Welten")
+        n = self.st.db.execute("SELECT COUNT(*) FROM erlebnisse WHERE weg='gedanke'").fetchone()[0]
+        self.assertEqual(n, 1, "Treffer wird selbst ein Stück im Gedächtnis")
+        self.assertIn("treffer", [e["art"] for e in lg.read()])
+
+    def test_ohne_claude_kein_absturz(self):
+        from edgefinder.stations.arbeitsraum import Arbeitsraum
+        from edgefinder import llm
+        with mock.patch("edgefinder.llm.frage", side_effect=llm.LLMError("nicht angemeldet")):
+            r = Arbeitsraum(self.st, None, {}, random.Random(1)).run(2)
+        self.assertTrue(all("nicht erreichbar" in x["status"] for x in r))
+
+
 if __name__ == "__main__":
     unittest.main()

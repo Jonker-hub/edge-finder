@@ -87,6 +87,17 @@ Datei `src/edgefinder/stations/gedaechtnis.py`. Läuft nach Eingang und Überras
 
 Offen: Wortformen zusammenführen (Pflanze/Pflanzen).
 
+## Station Arbeitsraum mit Takt (v1 gebaut, v0.23)
+
+Datei `src/edgefinder/stations/arbeitsraum.py`. Läuft nach dem Gedächtnis mit, 2 Takte je Lauf und Gehirn.
+1. **Anker:** geordneter Zufall über die Aktivierung (Temperatur 0,5); Markiertes zählt doppelt; oft benutzte Anker leuchten schwächer.
+2. **Absatz:** Gedanken treffen sich als Absätze, nicht als ganze Artikel. Vom Anker der Absatz mit den seltensten Begriffen.
+3. **Partner aus anderen Welten:** 2 über gemeinsame Begriffe, 1 aus einer anderen Welt des eigenen Lebens (Biografie), 1 Zufall.
+4. **Claude vergleicht frei** (Abo über Claude Code, Haiku): Verbindung, Entsprechungen, Übertragung, stärkster Einwand, wie prüfbar. Urteil treffer / ahnung / nichts; „nichts“ ist normal. Höchstens 48 Aufrufe je Gehirn und Tag.
+5. **Ergebnis:** Tabelle `gedanken`; Treffer → Ereignis zum Gegenprüfen, Ahnung → Abstellgleis. Beide werden als Weg „gedanke“ selbst wieder Stücke im Gedächtnis.
+
+Noch nicht drin (besprochen, nicht freigegeben): Bedeutungsnähe über ein kleines lokales Modell (Ollama, ~300 MB).
+
 ## Nächste Station
 
-Arbeitsraum mit Takt: Anker ziehen (Markiertes doppelt), Partner über das Gedächtnis abrufen, alle gegen alle vergleichen.
+Gegenprüfen: die 7 Sicherungen auf Treffer anwenden.

@@ -142,5 +142,11 @@
         "Schach": 1
       }
     }
-  ]
+  ],
+  "arbeitsraum": {
+    "takte_pro_lauf": 2,
+    "claude_pro_tag": 48,
+    "modell": "haiku",
+    "temperatur": 0.5
+  }
 }

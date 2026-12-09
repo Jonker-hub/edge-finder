@@ -24,6 +24,7 @@ from .stations.ueberraschung import Ueberraschung
 from .stations.eingang_leben import EingangLeben
 from .stations.ueberraschung_text import UeberraschungText
 from .stations.gedaechtnis import Gedaechtnis
+from .stations.arbeitsraum import Arbeitsraum
 from . import gehirne
 from .store import Store
 
@@ -87,9 +88,14 @@ def cmd_leben(gid: str, n: int | None) -> int:
         print(f"{g.name} · Überraschung: {u['geprueft']} Erlebnisse geprüft, {len(u['markiert'])} markiert")
         for nr, art, wert, titel in u["markiert"][-5:]:
             print(f"  [{art}] {titel} ({wert})")
-        st = Gedaechtnis(store, log).run()
+        gd = Gedaechtnis(store, log)
+        st = gd.run()
         print(f"{g.name} · Gedächtnis: {st['stuecke']} Stücke, {st['begriffe']} Begriffe · am hellsten: "
               + ", ".join(t for t, _ in st["leuchtend"][:3]))
+        for r in Arbeitsraum(store, log, g.charakter, gedaechtnis=gd).run():
+            if r.get("anker"):
+                print(f"{g.name} · Takt: {r['anker']} ({r['welt_a']}) × {r['partner']} ({r['welt_b']}) über {r['wie']}"
+                      f" → {r.get('urteil', r['status'])}" + (f": {r['verbindung']}" if r.get("verbindung") else ""))
         return 0
     finally:
         store.close()
