@@ -9,6 +9,10 @@ Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experi
 
 
 
+
+## v0.25 – 2026-12-10
+- Quellen-Vielfalt im Eingang (sources/vielfalt.py): Wikibooks, Wikiversity, OpenAlex, arXiv, Hacker-News-Kommentare, Stack Exchange, Lemmy, Mastodon, Bluesky; Mix je Lesestufe, Ausfall fällt aufs Lexikon zurück, Statistik je Quelle.
+- net: gzip selbst entpacken; Lexikon: Suche in weiteren MediaWikis, englischer Begriff über Sprachverknüpfung.
 ## v0.24 – 2026-12-10
 - Arbeitsraum: Welten nach Inhalt (Links, seltene gemeinsame Links, Kategorien) statt Lesefaden; Claude-Limit 200 je Gehirn und Tag, über den Tag verteilt; Pause bei Abo-Limit.
 - Eingang speichert Wikipedia-Kategorien und alle Links.

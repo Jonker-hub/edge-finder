@@ -53,6 +53,17 @@ Datei `src/edgefinder/stations/eingang_leben.py`. Solange es aufwächst, liest e
 
 **Vertiefung (Spezialinteressen, v0.20):** Mit 4 % Chance je Artikel (15 %, wenn das Thema schon einmal vorkam) bleibt das Gehirn hängen und gräbt sich 10–40 Artikel tief hinein: kein Neustart, kein Zufall, es folgt Links, die zum im Tunnel Gelesenen passen, und liest eine Stufe ausführlicher. Danach bleibt das Thema als Spezialinteresse und kommt in allen späteren Phasen wieder (z. B. eine bestimmte Epoche, Wirtschaftspolitik, eine Musikrichtung, eine Band).
 
+**Quellen-Vielfalt (v0.25):** Datei `src/edgefinder/sources/vielfalt.py`. Je Lesestufe liest das Gehirn einen Teil seiner Artikel nicht im Lexikon, sondern in anderen freien Quellen (ohne Schlüssel, ohne Anmeldung), mit demselben Suchbegriff:
+
+| Niveau | Quellen |
+|---|---|
+| Schule | Wikibooks |
+| Studium | Wikiversity |
+| Forschung | OpenAlex (Paper-Zusammenfassungen), arXiv |
+| Szene / Meinungen | Hacker-News-Kommentare, Stack-Exchange-Fachforen (25 Seiten), Lemmy, Mastodon, Bluesky |
+
+Erwachsen: etwa die Hälfte der Lesezüge aus diesen Quellen, der Rest Wikipedia. Englische Quellen bekommen den Begriff über die Sprachverknüpfung der Wikipedia. Fällt eine Quelle aus, liest das Gehirn stattdessen im Lexikon; Erfolg und Fehler je Quelle stehen im Stationsgedächtnis (`quellen`). Reddit und X kommen später über ein eigenes Konto (Jonah, 10.12.).
+
 **Später (geplant):** aktuelle Quellen statt nur Lexikon: Nachrichten, YouTube-Kommentare, Foren, also auch Meinungen. Das Gehirn liest dann täglich, was gerade passiert, und vertieft auch dort einzelne Themen.
 
 Jeder Artikel wird ein **Erlebnis** (Lebensalter, Phase, Quelle, Welt, Titel, Text, Weg, Vorgänger, Links) und geht als Ereignis `eingang → gedaechtnis` ins Log.

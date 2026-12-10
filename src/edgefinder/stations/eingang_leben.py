@@ -20,7 +20,7 @@ import time
 
 from ..events import EventLog
 from ..net import FetchError
-from ..sources import lexikon
+from ..sources import lexikon, vielfalt
 from ..store import Store
 from .ueberraschung_text import begriffe
 
@@ -94,7 +94,12 @@ class EingangLeben:
             titel, welt, weg = self.rnd.choice(z["links"]), z["welt"], "link"
         if not titel:
             return None
-        art = lexikon.lesen(stufe, titel)
+        art = self._andere_quelle(stufe, titel)
+        if not art:
+            art = lexikon.lesen(stufe, titel)
+        if not art:  # Begriff aus einer anderen Quelle: im Lexikon suchen
+            t2 = lexikon.suche(quelle, titel)
+            art = lexikon.lesen(stufe, t2) if t2 else None
         if not art:
             z["aktuell"], z["links"] = None, []
             return None
@@ -118,6 +123,23 @@ class EingangLeben:
                       daten={"nr": e["nr"], "titel": art["titel"], "welt": welt, "weg": weg, "von": e["von"],
                              "alter": e["alter"], "phase": p["name"], "quelle": art["quelle"], "zeichen": len(art["text"])})
         return e
+
+    def _andere_quelle(self, stufe: str, begriff: str) -> dict | None:
+        """Manchmal statt Lexikon: Lehrbuch, Forschung, Fachforum, Meinungen (Mix je Lesestufe)."""
+        fq = vielfalt.waehle(stufe, self.rnd, self.c.get("quellenmix"))
+        if not fq:
+            return None
+        st = self.store.recall(NAME, "quellen", {})
+        q = st.setdefault(fq, {"ok": 0, "leer": 0, "fehler": 0})
+        try:
+            art = vielfalt.QUELLEN[fq](begriff, self.rnd)
+            q["ok" if art else "leer"] += 1
+        except Exception as ex:  # eine Quelle darf das Lesen nie aufhalten
+            q["fehler"] += 1
+            q["zuletzt"] = f"{type(ex).__name__}: {str(ex)[-160:]}"
+            art = None
+        self.store.remember(NAME, "quellen", st)
+        return art
 
     def _vertiefung(self, z: dict, art: dict, e: dict, schon: int) -> None:
         v = {**VERTIEFUNG, **self.c.get("vertiefung", {})}

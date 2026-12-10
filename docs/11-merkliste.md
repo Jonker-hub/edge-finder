@@ -5,8 +5,8 @@ Stand 10.12.2026. Abarbeiten von oben nach unten, Reihenfolge entscheidet Jonah.
 ## Jetzt
 - [x] Welten nach Inhalt statt Lesefaden (10.12., v0.24)
 - [x] Claude-Limit hoch (200 je Gehirn und Tag, über den Tag verteilt) (10.12., v0.24)
-- [ ] Viele Quellen in den Eingang, alle Niveaus: Schule, Studium, Professoren/Profi, Szene/Meinungen, Aktuelles (10.12., „am wichtigsten“)
-- [ ] Gesperrte Plattformen trotzdem erreichen (Reddit, X), ohne Geld; Discord-ähnliche Quelle, die ein Bot frei mitlesen kann (10.12.)
+- [~] Viele Quellen in den Eingang, alle Niveaus (10.12., „am wichtigsten“): v0.25 Wikibooks, Wikiversity, OpenAlex, arXiv, Hacker News, Stack Exchange, Lemmy, Mastodon, Bluesky; offen: Aktuelles (Nachrichten), Discourse-Foren, Telegram
+- [ ] Reddit und X über ein eigenes Konto, das Jonah bereitstellt, per Browser (10.12.); Discord-Ersatz: offene Gemeinschaften (Lemmy läuft)
 
 ## Danach (Stationen)
 - [ ] Gegenprüfen: Gegenthesen nach Thiel + Sicherungen aus anderen Branchen (04.12.)

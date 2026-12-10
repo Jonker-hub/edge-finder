@@ -220,5 +220,28 @@ class ArbeitsraumTest(unittest.TestCase):
         self.assertTrue(all("nicht erreichbar" in x["status"] for x in r))
 
 
+class VielfaltTest(LebenTest):
+    def test_andere_quellen_und_fallback(self):
+        from edgefinder.sources import vielfalt
+        c = {**CHAR, "quellenmix": {"kind": {"openalex": 0.5, "hackernews": 0.5}}}
+        oa = {"results": [{"display_name": "Scarcity and prices", "abstract_inverted_index": {"Scarcity": [0], "drives": [1], "prices": [2]},
+                           "topics": [{"display_name": "Market Microstructure"}], "keywords": [{"display_name": "scarcity"}]}]}
+        def f(url, **k):
+            if "openalex" in url:
+                return oa
+            if "algolia" in url:
+                raise vielfalt.net.FetchError("403")
+            return fake(url)
+        with mock.patch("edgefinder.net.get_json", side_effect=f):
+            EingangLeben(self.store, self.log, c, random.Random(4)).run(12)
+        qs = {r[0] for r in self.store.db.execute("SELECT quelle FROM erlebnisse")}
+        self.assertIn("openalex", qs)
+        self.assertIn("klexikon", qs, "bei Fehlern und sonst: Lexikon")
+        st = self.store.recall("eingang", "quellen")
+        self.assertGreater(st["hackernews"]["fehler"], 0)
+        txt = self.store.db.execute("SELECT text FROM erlebnisse WHERE quelle='openalex'").fetchone()[0]
+        self.assertEqual(txt, "Scarcity drives prices", "Zusammenfassung aus OpenAlex-Index zurückgebaut")
+
+
 if __name__ == "__main__":
     unittest.main()
