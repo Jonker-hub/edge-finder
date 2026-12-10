@@ -10,6 +10,11 @@ Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experi
 
 
 
+## v0.26 – 2026-12-10
+- Reddit und X über Jonahs Extra-Konto (sources/konten.py): eigenes Browser-Profil, unsichtbar gelesen, sparsam im Mix; Anmeldung per „Reddit und X anmelden.command“.
+## v0.25.1 – 2026-12-10
+- Neue Quellen: Tagesschau (Niveau „aktuell“) und offene Discourse-Fachforen (Python, Julia, OpenStreetMap, fast.ai, Mozilla).
+- llm.json_aus: liest auch Claude-Antworten mit unescapten Anführungszeichen (vorher 3 Takte verloren).
 ## v0.25 – 2026-12-10
 - Quellen-Vielfalt im Eingang (sources/vielfalt.py): Wikibooks, Wikiversity, OpenAlex, arXiv, Hacker-News-Kommentare, Stack Exchange, Lemmy, Mastodon, Bluesky; Mix je Lesestufe, Ausfall fällt aufs Lexikon zurück, Statistik je Quelle.
 - net: gzip selbst entpacken; Lexikon: Suche in weiteren MediaWikis, englischer Begriff über Sprachverknüpfung.

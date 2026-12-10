@@ -99,7 +99,30 @@ def json_aus(txt: str) -> dict:
     m = re.search(r"\{.*\}", txt, re.S)
     if not m:
         raise LLMError(f"keine JSON-Antwort: {txt[:200]}")
-    return json.loads(m.group(0))
+    roh = m.group(0)
+    try:
+        return json.loads(roh)
+    except json.JSONDecodeError:
+        pass
+    # Claude setzt manchmal Anführungszeichen ohne Escape in Texte: Felder einzeln herauslösen,
+    # ein Wert endet erst vor dem nächsten '", "schlüssel":' oder vor der schließenden Klammer.
+    d = {}
+    for k in re.finditer(r'"(\w+)"\s*:\s*', roh):
+        rest = roh[k.end():]
+        if rest.startswith('"'):
+            e = re.search(r'"\s*(?:,\s*"\w+"\s*:|\}\s*$)', rest[1:], re.S)
+            if e:
+                d[k.group(1)] = rest[1:1 + e.start()].replace('\\"', '"')
+        else:
+            v = re.match(r'[^,}\n]+', rest)
+            if v:
+                try:
+                    d[k.group(1)] = json.loads(v.group(0).strip())
+                except json.JSONDecodeError:
+                    d[k.group(1)] = v.group(0).strip()
+    if not d:
+        raise LLMError(f"JSON nicht lesbar: {roh[:200]}")
+    return d
 
 
 def status_pruefen(neu_nach_s: int = 6 * 3600) -> str | None:

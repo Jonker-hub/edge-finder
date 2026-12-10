@@ -7,3 +7,4 @@ data/gehirne/
 data/anthropic_key.txt
 *.command
 data/llm_status.json
+data/browser-profil/

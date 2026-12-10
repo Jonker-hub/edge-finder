@@ -15,7 +15,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 
 from .. import net
-from . import lexikon
+from . import konten, lexikon
 
 TAG = re.compile(r"<[^>]+>")
 
@@ -145,20 +145,65 @@ def bluesky(q: str, rnd: random.Random) -> dict | None:
             "kategorien": [], "quelle": "bluesky", "niveau": "szene"}
 
 
+def tagesschau(q: str, rnd: random.Random) -> dict | None:
+    """Aktuelle Nachrichten (deutsch, frei, ohne Schlüssel)."""
+    d = net.get_json(_url("https://www.tagesschau.de/api2u/search/", searchText=q, pageSize=15), retries=1)
+    rs = d.get("searchResults") or d.get("news") or [] if isinstance(d, dict) else []
+    rs = [r for r in rs if r.get("title")]
+    if not rs:
+        return None
+    r = rnd.choice(rs)
+    text = ""
+    if r.get("details"):  # ganzer Artikel: Textbausteine aus dem Detail-Abruf
+        try:
+            det = net.get_json(r["details"], retries=0)
+            text = " ".join(_sauber(c.get("value", "")) for c in det.get("content", []) if c.get("type") == "text")
+        except net.FetchError:
+            pass
+    text = text or _sauber(r.get("firstSentence") or r.get("shorttext") or r.get("teaserText") or "")
+    if len(text) < 60:
+        return None
+    tags = [t.get("tag", "") for t in (r.get("tags") or []) if t.get("tag")]
+    return {"titel": f"Nachricht: {_sauber(r.get('title', q))}"[:200], "text": text[:4000],
+            "links": tags or [q], "kategorien": tags, "quelle": "tagesschau", "niveau": "aktuell"}
+
+
+# Offene Discourse-Foren: Fach-Gemeinschaften, öffentlich lesbar, Suche als JSON
+DISCOURSE = ["https://discuss.python.org", "https://discourse.julialang.org",
+             "https://community.openstreetmap.org", "https://forums.fast.ai", "https://discourse.mozilla.org"]
+
+
+def discourse(q: str, rnd: random.Random) -> dict | None:
+    """Beiträge aus offenen Fachforen (Discourse)."""
+    base = rnd.choice(DISCOURSE)
+    d = net.get_json(_url(f"{base}/search.json", q=lexikon.englisch(q)), retries=1)
+    topics = {t.get("id"): t.get("title", "") for t in (d.get("topics") or [])}
+    ps = [p for p in (d.get("posts") or []) if len(_sauber(p.get("blurb", ""))) > 120]
+    if not ps:
+        return None
+    p = rnd.choice(ps)
+    forum = base.split("//")[1]
+    titel = topics.get(p.get("topic_id"), q)
+    return {"titel": f"Forum {forum}: {titel}"[:200], "text": _sauber(p["blurb"])[:3000],
+            "links": [titel, q], "kategorien": [forum], "quelle": "discourse", "niveau": "szene"}
+
+
 QUELLEN = {"wikibooks": wikibooks, "wikiversity": wikiversity, "openalex": openalex, "arxiv": arxiv,
            "hackernews": hackernews, "stackexchange": stackexchange, "lemmy": lemmy, "mastodon": mastodon,
-           "bluesky": bluesky}
+           "bluesky": bluesky, "tagesschau": tagesschau, "discourse": discourse,
+           "reddit": konten.reddit, "x": konten.x}
 
 # Anteil je Lesestufe (Rest: Klexikon bzw. Wikipedia). Im Charakter überschreibbar („quellenmix“).
 MIX = {
     "kind": {},
     "schueler": {"wikibooks": 0.10},
-    "jugend": {"wikibooks": 0.10, "hackernews": 0.05, "lemmy": 0.05},
+    "jugend": {"wikibooks": 0.10, "hackernews": 0.05, "lemmy": 0.05, "tagesschau": 0.04},
     "student": {"wikibooks": 0.08, "wikiversity": 0.05, "openalex": 0.08, "arxiv": 0.04, "stackexchange": 0.06,
-                "hackernews": 0.05, "lemmy": 0.05},
+                "hackernews": 0.05, "lemmy": 0.05, "tagesschau": 0.04, "discourse": 0.03, "reddit": 0.04, "x": 0.02},
     # Bluesky seit 10.12. aus dem Mix: öffentliche Suche antwortet mit 403
     "erwachsen": {"openalex": 0.12, "arxiv": 0.05, "stackexchange": 0.07, "hackernews": 0.10, "lemmy": 0.07,
-                  "mastodon": 0.04, "wikibooks": 0.03, "wikiversity": 0.02},
+                  "mastodon": 0.04, "wikibooks": 0.03, "wikiversity": 0.02, "tagesschau": 0.06,
+                  "discourse": 0.04, "reddit": 0.05, "x": 0.03},
 }
 
 
