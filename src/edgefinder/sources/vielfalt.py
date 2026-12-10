@@ -69,7 +69,8 @@ def arxiv(q: str, rnd: random.Random) -> dict | None:
 
 
 def hackernews(q: str, rnd: random.Random) -> dict | None:
-    d = net.get_json(_url("https://hn.algolia.com/api/v1/search", query=lexikon.englisch(q), tags="comment",
+    ende = rnd.choice(["search", "search_by_date"])  # halb nach Relevanz, halb ganz frisch
+    d = net.get_json(_url(f"https://hn.algolia.com/api/v1/{ende}", query=lexikon.englisch(q), tags="comment",
                           hitsPerPage=20), retries=1)
     hits = [h for h in d.get("hits", []) if len(_sauber(h.get("comment_text", ""))) > 200]
     if not hits:
@@ -102,8 +103,17 @@ def lemmy(q: str, rnd: random.Random) -> dict | None:
     d = net.get_json(_url("https://lemmy.world/api/v3/search", q=lexikon.englisch(q), type_="Posts",
                           sort="TopAll", limit=15), retries=1)
     ps = [p for p in d.get("posts", []) if len((p.get("post") or {}).get("body") or "") > 150]
-    if not ps:
-        return None
+    if not ps:  # viele Posts sind nur Links: dann Kommentare nehmen
+        d = net.get_json(_url("https://lemmy.world/api/v3/search", q=lexikon.englisch(q), type_="Comments",
+                              sort="TopAll", limit=15), retries=1)
+        cs = [c for c in d.get("comments", []) if len((c.get("comment") or {}).get("content") or "") > 150]
+        if not cs:
+            return None
+        c = rnd.choice(cs)
+        gem = (c.get("community") or {}).get("name", "")
+        titel = (c.get("post") or {}).get("name", q)
+        return {"titel": f"Lemmy-Kommentar {gem}: {titel}"[:200], "text": _sauber(c["comment"]["content"])[:4000],
+                "links": [gem, titel], "kategorien": [gem], "quelle": "lemmy", "niveau": "szene"}
     p = rnd.choice(ps)
     gem = (p.get("community") or {}).get("name", "")
     return {"titel": f"Lemmy {gem}: {p['post'].get('name', q)}"[:200], "text": _sauber(p["post"]["body"])[:4000],
@@ -146,8 +156,9 @@ MIX = {
     "jugend": {"wikibooks": 0.10, "hackernews": 0.05, "lemmy": 0.05},
     "student": {"wikibooks": 0.08, "wikiversity": 0.05, "openalex": 0.08, "arxiv": 0.04, "stackexchange": 0.06,
                 "hackernews": 0.05, "lemmy": 0.05},
-    "erwachsen": {"openalex": 0.12, "arxiv": 0.05, "stackexchange": 0.06, "hackernews": 0.08, "lemmy": 0.06,
-                  "mastodon": 0.04, "bluesky": 0.04, "wikibooks": 0.03, "wikiversity": 0.02},
+    # Bluesky seit 10.12. aus dem Mix: öffentliche Suche antwortet mit 403
+    "erwachsen": {"openalex": 0.12, "arxiv": 0.05, "stackexchange": 0.07, "hackernews": 0.10, "lemmy": 0.07,
+                  "mastodon": 0.04, "wikibooks": 0.03, "wikiversity": 0.02},
 }
 
 

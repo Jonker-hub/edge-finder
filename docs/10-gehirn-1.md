@@ -60,7 +60,7 @@ Datei `src/edgefinder/stations/eingang_leben.py`. Solange es aufwächst, liest e
 | Schule | Wikibooks |
 | Studium | Wikiversity |
 | Forschung | OpenAlex (Paper-Zusammenfassungen), arXiv |
-| Szene / Meinungen | Hacker-News-Kommentare, Stack-Exchange-Fachforen (25 Seiten), Lemmy, Mastodon, Bluesky |
+| Szene / Meinungen | Hacker-News-Kommentare (halb relevant, halb frisch), Stack-Exchange-Fachforen (25 Seiten), Lemmy (Posts, sonst Kommentare), Mastodon; Bluesky raus (403 seit 10.12.) |
 
 Erwachsen: etwa die Hälfte der Lesezüge aus diesen Quellen, der Rest Wikipedia. Englische Quellen bekommen den Begriff über die Sprachverknüpfung der Wikipedia. Fällt eine Quelle aus, liest das Gehirn stattdessen im Lexikon; Erfolg und Fehler je Quelle stehen im Stationsgedächtnis (`quellen`). Reddit und X kommen später über ein eigenes Konto (Jonah, 10.12.).
 
