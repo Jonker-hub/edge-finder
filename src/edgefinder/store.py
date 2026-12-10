@@ -38,6 +38,9 @@ class Store:
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(str(path))
         self.db.executescript(SCHEMA)
+        cols = {r[1] for r in self.db.execute("PRAGMA table_info(erlebnisse)")}
+        if "kategorien" not in cols:
+            self.db.execute("ALTER TABLE erlebnisse ADD COLUMN kategorien TEXT NOT NULL DEFAULT '[]'")
 
     def close(self) -> None:
         self.db.commit()
@@ -111,9 +114,10 @@ class Store:
     # Erlebnisse (Rohfunde aus Texten, Gehirne ab Test 1)
     def add_erlebnis(self, e: dict) -> int:
         cur = self.db.execute(
-            "INSERT INTO erlebnisse(ts,alter_j,phase,stufe,quelle,welt,titel,text,weg,von,links) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT INTO erlebnisse(ts,alter_j,phase,stufe,quelle,welt,titel,text,weg,von,links,kategorien) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
             (int(e["ts"]), float(e["alter"]), e["phase"], e["stufe"], e["quelle"], e["welt"], e["titel"], e["text"],
-             e["weg"], e.get("von"), json.dumps(e.get("links", []), ensure_ascii=False)),
+             e["weg"], e.get("von"), json.dumps(e.get("links", []), ensure_ascii=False),
+             json.dumps(e.get("kategorien", []), ensure_ascii=False)),
         )
         self.db.commit()
         return int(cur.lastrowid)

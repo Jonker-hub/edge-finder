@@ -8,6 +8,11 @@ Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experi
 
 
 
+
+## v0.24 – 2026-12-10
+- Arbeitsraum: Welten nach Inhalt (Links, seltene gemeinsame Links, Kategorien) statt Lesefaden; Claude-Limit 200 je Gehirn und Tag, über den Tag verteilt; Pause bei Abo-Limit.
+- Eingang speichert Wikipedia-Kategorien und alle Links.
+- docs/11-merkliste.md: alles, was Jonah gesagt hat und noch offen ist.
 ## v0.23 – 2026-12-09
 - Station Arbeitsraum mit Takt v1 (stations/arbeitsraum.py): Anker per geordnetem Zufall, Absätze statt Artikel, Partner aus anderen Welten (Begriff, Biografie, Zufall), Claude vergleicht frei, Gedanken zurück ins Gedächtnis, Tagesbudget für Claude.
 - Anmelde-Skript „Claude anmelden.command“ für Claude Code (nicht im Git).

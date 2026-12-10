@@ -100,7 +100,8 @@ class EingangLeben:
             return None
         e = {"ts": int(time.time()), "alter": self._alter(z), "phase": p["name"], "stufe": stufe,
              "quelle": art["quelle"], "welt": welt, "titel": art["titel"], "text": art["text"],
-             "weg": weg, "von": von if weg in ("link", "vertiefung") else None, "links": art["links"]}
+             "weg": weg, "von": von if weg in ("link", "vertiefung") else None,
+             "links": art.get("alle_links") or art["links"], "kategorien": art.get("kategorien", [])}
         schon = self.store.db.execute("SELECT COUNT(*) FROM erlebnisse WHERE titel = ?", (art["titel"],)).fetchone()[0]
         e["nr"] = self.store.add_erlebnis(e)
         z.update({"aktuell": art["titel"], "links": art["links"][:300], "welt": welt, "quelle": quelle})

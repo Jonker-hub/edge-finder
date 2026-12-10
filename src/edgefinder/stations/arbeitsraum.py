@@ -11,7 +11,13 @@ Ein Takt:
    was entspricht sich, was folgt daraus für die andere Welt, was spricht dagegen? Keine festen Steckbriefe.
 5. Ergebnis: Treffer → weiter zum Gegenprüfen; Ahnung → Abstellgleis; nichts → vergessen.
    Treffer und Ahnungen werden selbst wieder Stücke im Gedächtnis (Weg „gedanke“).
-Claude wird nur einmal je Takt gefragt und höchstens `claude_pro_tag` Mal am Tag (Abo schonen).
+Claude wird nur einmal je Takt gefragt, höchstens `claude_pro_tag` Mal am Tag, gleichmäßig über den Tag verteilt.
+Meldet Claude Code ein Abo-Limit, pausiert der Arbeitsraum eine Stunde.
+
+Welten nach Inhalt (v2): Zwei Stücke gelten als dieselbe Welt, wenn sie dasselbe Welt-Etikett tragen, einander
+verlinken, viele gemeinsame Links haben (Jaccard ≥ 0,1), mindestens zwei seltene Links teilen (z. B. dieselben
+kleinen Orte) oder eine Wikipedia-Kategorie teilen. Nur Paare, die
+nach all dem fremd sind, kommen in den Vergleich.
 """
 from __future__ import annotations
 
@@ -28,7 +34,7 @@ from .gedaechtnis import Gedaechtnis
 from .ueberraschung_text import begriffe
 
 NAME = "arbeitsraum"
-STANDARD = {"takte_pro_lauf": 2, "claude_pro_tag": 48, "modell": "haiku", "temperatur": 0.5}
+STANDARD = {"takte_pro_lauf": 2, "claude_pro_tag": 200, "modell": "haiku", "temperatur": 0.5}
 
 SYSTEM = """Du bist der Arbeitsraum eines künstlichen Gehirns. Du bekommst zwei Absätze aus völlig verschiedenen
 Wissensgebieten. Prüfe ehrlich, ob es zwischen ihnen eine echte, nicht offensichtliche Verbindung gibt, die man
@@ -62,9 +68,17 @@ class Arbeitsraum:
           nr INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, alter_j REAL NOT NULL,
           anker TEXT NOT NULL, partner TEXT NOT NULL, welt_a TEXT NOT NULL, welt_b TEXT NOT NULL, wie TEXT NOT NULL,
           absatz_a TEXT NOT NULL, absatz_b TEXT NOT NULL, urteil TEXT NOT NULL, antwort TEXT NOT NULL, modell TEXT);""")
-        self.texte = {}
-        for nr, titel, text in store.db.execute("SELECT nr, titel, text FROM erlebnisse ORDER BY nr"):
+        self.texte, self.links, self.kat = {}, {}, {}
+        for titel, text, links, kat in store.db.execute("SELECT titel, text, links, kategorien FROM erlebnisse ORDER BY nr"):
             self.texte[titel] = text  # neuester Text je Titel
+            try:
+                self.links.setdefault(titel, set()).update(json.loads(links or "[]"))
+                self.kat.setdefault(titel, set()).update(json.loads(kat or "[]"))
+            except json.JSONDecodeError:
+                pass
+        from collections import Counter
+        self.link_df = Counter(l for ls in self.links.values() for l in ls)
+        self.selten = max(3, int(0.002 * len(self.links)))
 
     # 1. Anker
     def anker(self) -> str | None:
@@ -101,8 +115,22 @@ class Arbeitsraum:
                 best, bset, bscore = a, B, s
         return best[:1500], bset
 
-    def _anders(self, titel: str, welten: set[str]) -> bool:
-        return titel in self.g.stuecke and not (self.g.stuecke[titel]["welten"] & welten)
+    def nah(self, a: str, b: str) -> bool:
+        """Gleiche Welt nach Inhalt: verlinken sich, teilen viele Links oder eine Kategorie."""
+        la, lb = self.links.get(a, set()), self.links.get(b, set())
+        if b in la or a in lb:
+            return True
+        gemeinsam = la & lb
+        if la and lb and len(gemeinsam) / len(la | lb) >= 0.1:
+            return True
+        if sum(1 for l in gemeinsam if self.link_df[l] <= self.selten) >= 2:  # teilen seltene, spezielle Links
+            return True
+        return bool(self.kat.get(a, set()) & self.kat.get(b, set()))
+
+    def _anders(self, titel: str, welten: set[str], anker: str | None = None) -> bool:
+        if titel not in self.g.stuecke or (self.g.stuecke[titel]["welten"] & welten):
+            return False
+        return not (anker and self.nah(anker, titel))
 
     # 3. Partner
     def partner(self, anker: str, B: set[str]) -> list[dict]:
@@ -111,9 +139,9 @@ class Arbeitsraum:
         hinweise = [b for b in selten if len(self.g.begriffe[b]["stuecke"]) > 1][:8]
         out = []
         for r in self.g.abruf(hinweise, k=15, ausser={anker}):
-            if self._anders(r["titel"], welten) and len(out) < 2:
+            if self._anders(r["titel"], welten, anker) and len(out) < 2:
                 out.append({"titel": r["titel"], "wie": "begriff", "ueber": r["ueber"], "score": max(0.1, r["score"] + 5)})
-        fremde = [t for t in self.g.stuecke if self._anders(t, welten)]
+        fremde = [t for t in self.g.stuecke if self._anders(t, welten, anker)]
         if fremde:
             # Biografie: eine andere Welt des eigenen Lebens, darin das hellste Stück
             alle_welten = sorted({w for st in self.g.stuecke.values() for w in st["welten"]} - welten)
@@ -127,9 +155,15 @@ class Arbeitsraum:
         return out
 
     def _budget_ok(self) -> bool:
+        """Tagesbudget gleichmäßig verteilt: bis jetzt erlaubt ist der Anteil des Tages, der schon vorbei ist."""
+        if time.time() < self.store.recall(NAME, "pause_bis", 0):
+            return False
         heute = time.strftime("%Y-%m-%d")
         b = self.store.recall(NAME, "claude_heute", {"tag": heute, "n": 0})
-        return b["tag"] != heute or b["n"] < self.cfg["claude_pro_tag"]
+        n = b["n"] if b["tag"] == heute else 0
+        lt = time.localtime()
+        anteil = (lt.tm_hour * 3600 + lt.tm_min * 60 + lt.tm_sec) / 86400
+        return n < min(self.cfg["claude_pro_tag"], self.cfg["claude_pro_tag"] * anteil + self.cfg["takte_pro_lauf"])
 
     def _budget_zaehlen(self) -> None:
         heute = time.strftime("%Y-%m-%d")
@@ -172,6 +206,8 @@ class Arbeitsraum:
             self._budget_zaehlen()
             ant = llm.json_aus(txt)
         except (llm.LLMError, json.JSONDecodeError, ValueError) as ex:
+            if "Abo-Limit" in str(ex):
+                self.store.remember(NAME, "pause_bis", time.time() + 3600)
             return {**erg, "status": f"Claude nicht erreichbar: {str(ex)[:120]}"}
         urteil = str(ant.get("urteil", "nichts")).lower()
         if urteil not in ("treffer", "ahnung", "nichts"):

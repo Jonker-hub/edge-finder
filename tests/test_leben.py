@@ -196,6 +196,22 @@ class ArbeitsraumTest(unittest.TestCase):
         self.assertEqual(n, 1, "Treffer wird selbst ein Stück im Gedächtnis")
         self.assertIn("treffer", [e["art"] for e in lg.read()])
 
+    def test_welten_nach_inhalt(self):
+        from edgefinder.stations.arbeitsraum import Arbeitsraum
+        def add(welt, titel, links, kat=()):
+            self.st.add_erlebnis({"ts": 0, "alter": 30, "phase": "P", "stufe": "s", "quelle": "q", "welt": welt,
+                                  "titel": titel, "text": "Ein Text über " + titel + ". " * 30, "weg": "link",
+                                  "links": list(links), "kategorien": list(kat)})
+        add("Europa", "Glarner Alpen", ["Andermatt", "Disentis", "Alpen"])
+        add("zufall", "Gotthardpass", ["Andermatt", "Disentis", "Pass"])
+        add("KI", "Expertensystem", ["Computer"], ["Informatik"])
+        add("Handel", "Seidenstraße", ["China"], ["Handelsweg"])
+        add("Börse", "Aktie", ["Seidenstraße"])
+        a = Arbeitsraum(self.st, None, {}, random.Random(1))
+        self.assertTrue(a.nah("Glarner Alpen", "Gotthardpass"), "teilen seltene Ortslinks")
+        self.assertTrue(a.nah("Aktie", "Seidenstraße"), "direkter Link")
+        self.assertFalse(a.nah("Expertensystem", "Seidenstraße"))
+
     def test_ohne_claude_kein_absturz(self):
         from edgefinder.stations.arbeitsraum import Arbeitsraum
         from edgefinder import llm

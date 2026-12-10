@@ -96,6 +96,8 @@ Datei `src/edgefinder/stations/arbeitsraum.py`. Läuft nach dem Gedächtnis mit,
 4. **Claude vergleicht frei** (Abo über Claude Code, Haiku): Verbindung, Entsprechungen, Übertragung, stärkster Einwand, wie prüfbar. Urteil treffer / ahnung / nichts; „nichts“ ist normal. Höchstens 48 Aufrufe je Gehirn und Tag.
 5. **Ergebnis:** Tabelle `gedanken`; Treffer → Ereignis zum Gegenprüfen, Ahnung → Abstellgleis. Beide werden als Weg „gedanke“ selbst wieder Stücke im Gedächtnis.
 
+**v0.24:** Welten nach Inhalt: zwei Stücke gelten als dieselbe Welt, wenn sie einander verlinken, viele gemeinsame Links oder mindestens zwei seltene Links teilen oder eine Wikipedia-Kategorie gemeinsam haben (Kategorien ab jetzt beim Lesen gespeichert). Bei zufälligen Paaren trifft das auf 0,2 % zu; Glarner Alpen × Gotthardpass gilt jetzt als eine Welt. Claude-Limit 200 je Gehirn und Tag, gleichmäßig über den Tag verteilt; bei Abo-Limit eine Stunde Pause.
+
 Noch nicht drin (besprochen, nicht freigegeben): Bedeutungsnähe über ein kleines lokales Modell (Ollama, ~300 MB).
 
 ## Nächste Station

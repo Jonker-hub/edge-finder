@@ -115,6 +115,8 @@ def status_pruefen(neu_nach_s: int = 6 * 3600) -> str | None:
             st["version"] = (v.stdout or v.stderr).strip()[:100]
             st["test"] = frage("Antworte nur mit dem Wort OK.", "Test", HAIKU, timeout=60, versuche=1)[:100]
             st["ok"] = "OK" in st["test"].upper()
+            if st["ok"]:
+                st.pop("fehler", None)
         except Exception as ex:
             st["ok"], st["fehler"] = False, f"{type(ex).__name__}: {str(ex)[:300]}"
     else:

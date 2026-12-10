@@ -47,8 +47,8 @@ def zufall(quelle: str) -> str | None:
 def lesen(stufe: str, titel: str) -> dict | None:
     """Text und Links eines Artikels auf der gegebenen Stufe. None, wenn es ihn nicht gibt."""
     s = STUFEN[stufe]
-    p = {"prop": "extracts|links", "titles": titel, "explaintext": 1, "redirects": 1,
-         "pllimit": 200, "plnamespace": 0}
+    p = {"prop": "extracts|links|categories", "titles": titel, "explaintext": 1, "redirects": 1,
+         "pllimit": 200, "plnamespace": 0, "cllimit": 50, "clshow": "!hidden"}
     if s.get("saetze"):
         p["exsentences"] = s["saetze"]
     if s.get("nur_einleitung"):
@@ -63,4 +63,6 @@ def lesen(stufe: str, titel: str) -> dict | None:
     # Nur Links folgen, die im gelesenen Text vorkommen (nicht Quellenangaben, Navigationsleisten)
     low = text.lower()
     im_text = [t for t in links if t.split(" (")[0].lower() in low]
-    return {"titel": pg["title"], "text": text, "links": im_text if len(im_text) >= 3 else links, "quelle": s["quelle"]}
+    kat = [c["title"].split(":", 1)[-1] for c in pg.get("categories", [])]
+    return {"titel": pg["title"], "text": text, "links": im_text if len(im_text) >= 3 else links, "quelle": s["quelle"],
+            "alle_links": links[:300], "kategorien": kat}
