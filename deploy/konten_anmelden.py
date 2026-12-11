@@ -1,29 +1,45 @@
-"""Öffnet einen Browser mit dem eigenen Edge-Finder-Profil. Dort bei Reddit und X mit dem Extra-Konto anmelden."""
+"""Öffnet das Agenten-Chrome (Google-Konto jokom33ger) mit Reddit und X. Dort „Mit Google fortfahren“."""
 import json
-import os
-import sys
+import subprocess
+import time
+import urllib.request
 from pathlib import Path
 
-PROFIL = Path(__file__).resolve().parent.parent / "data" / "browser-profil"
-PROFIL.mkdir(parents=True, exist_ok=True)
-kanal = "chrome" if Path("/Applications/Google Chrome.app").exists() else None
+DATA = Path(__file__).resolve().parent.parent / "data"
+CDP = "http://127.0.0.1:9222"
+
+
+def laeuft():
+    try:
+        urllib.request.urlopen(CDP + "/json/version", timeout=2).read()
+        return True
+    except Exception:
+        return False
+
+
+if not laeuft():
+    subprocess.run(["bash", str(Path.home() / "Agent" / "chrome-starten.command")])
+    for _ in range(30):
+        if laeuft():
+            break
+        time.sleep(1)
 
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as p:
-    ctx = p.chromium.launch_persistent_context(str(PROFIL / "chrome"), headless=False, channel=kanal,
-                                               locale="de-DE", no_viewport=True)
-    ctx.pages[0].goto("https://www.reddit.com/login")
-    ctx.new_page().goto("https://x.com/i/flow/login")
-    input("\n  Im Browser bei Reddit UND X anmelden (je ein Tab). Fertig? Dann hier Enter drücken. ")
-    namen = {"kanal": kanal}
+    b = p.chromium.connect_over_cdp(CDP)
+    ctx = b.contexts[0]
+    ctx.new_page().goto("https://www.reddit.com/register/")
+    ctx.new_page().goto("https://x.com/i/flow/signup")
+    input("\n  Im Agenten-Chrome bei Reddit UND X „Mit Google fortfahren“ (jokom33ger@gmail.com).\n"
+          "  Fertig? Dann hier Enter drücken. ")
+    st = {"reddit": False, "x": False}
     for c in ctx.cookies():
         if c["domain"].endswith("reddit.com") and c["name"] == "reddit_session":
-            namen["reddit"] = True
+            st["reddit"] = True
         if c["domain"].endswith("x.com") and c["name"] == "auth_token":
-            namen["x"] = True
-    ctx.close()
+            st["x"] = True
 
-(PROFIL / "angemeldet.json").write_text(json.dumps(namen))
-print("\n  Reddit:", "✅ angemeldet" if namen.get("reddit") else "❌ nicht angemeldet")
-print("  X:     ", "✅ angemeldet" if namen.get("x") else "❌ nicht angemeldet")
+(DATA / "konten.json").write_text(json.dumps(st))
+print("\n  Reddit:", "✅ angemeldet" if st["reddit"] else "❌ nicht angemeldet")
+print("  X:     ", "✅ angemeldet" if st["x"] else "❌ nicht angemeldet")

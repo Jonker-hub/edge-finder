@@ -1,8 +1,9 @@
-"""Reddit und X über Jonahs Extra-Konto: ein eigenes Browser-Profil (data/browser-profil), einmal von Hand
-angemeldet mit „Reddit und X anmelden.command“. Danach liest der Eingang unsichtbar mit diesem Profil.
+"""Reddit und X über das Agenten-Google-Konto (jokom33ger@gmail.com) im Agenten-Chrome (~/Agent/chrome).
+Einmal von Hand angemeldet mit „Reddit und X anmelden.command“ (dort „Mit Google fortfahren“).
 
-Kein API-Schlüssel, kein Geld. Sparsam: wenige Abrufe, damit das Konto nicht auffällt.
-Das Profil kann nur ein Prozess zugleich öffnen; ist es belegt (anderes Gehirn liest gerade), kommt nichts.
+Läuft das Agenten-Chrome (Port 9222), liest der Eingang darüber in einem eigenen Tab. Sonst öffnet er
+dasselbe Profil kurz unsichtbar. Kein API-Schlüssel, kein Geld, sparsam.
+Nur ein Prozess zugleich; ist das Profil belegt (anderes Gehirn liest gerade), kommt nichts.
 """
 from __future__ import annotations
 
@@ -11,22 +12,34 @@ import json
 import random
 import re
 import urllib.parse
+import urllib.request
 from contextlib import contextmanager
+from pathlib import Path
 
 from .. import config
 from . import lexikon
 
-PROFIL = config.DATA_DIR / "browser-profil"
+PROFIL = Path.home() / "Agent" / "chrome"
+MARKE = config.DATA_DIR / "konten.json"
+CDP = "http://127.0.0.1:9222"
 
 
 def angemeldet() -> bool:
-    return (PROFIL / "angemeldet.json").exists()
+    return MARKE.exists() and PROFIL.exists()
+
+
+def _cdp_laeuft() -> bool:
+    try:
+        urllib.request.urlopen(CDP + "/json/version", timeout=2).read()
+        return True
+    except Exception:
+        return False
 
 
 @contextmanager
 def _browser():
-    """Unsichtbarer Browser mit dem angemeldeten Profil, oder None, wenn belegt."""
-    lock = open(PROFIL / ".lock", "w")
+    """Browser-Kontext mit dem angemeldeten Agenten-Profil, oder None, wenn belegt."""
+    lock = open(config.DATA_DIR / ".konten.lock", "w")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
@@ -34,15 +47,25 @@ def _browser():
         yield None
         return
     from playwright.sync_api import sync_playwright
-    kanal = json.loads((PROFIL / "angemeldet.json").read_text()).get("kanal")
     try:
         with sync_playwright() as p:
-            ctx = p.chromium.launch_persistent_context(str(PROFIL / "chrome"), headless=True, channel=kanal,
-                                                       locale="de-DE", viewport={"width": 1280, "height": 1600})
-            try:
-                yield ctx
-            finally:
-                ctx.close()
+            if _cdp_laeuft():
+                b = p.chromium.connect_over_cdp(CDP)
+                ctx = b.contexts[0]
+                offen = list(ctx.pages)
+                try:
+                    yield ctx
+                finally:
+                    for pg in ctx.pages:  # nur eigene Tabs schließen
+                        if pg not in offen:
+                            pg.close()
+            else:
+                ctx = p.chromium.launch_persistent_context(str(PROFIL), headless=True, channel="chrome",
+                                                           locale="de-DE", viewport={"width": 1280, "height": 1600})
+                try:
+                    yield ctx
+                finally:
+                    ctx.close()
     finally:
         fcntl.flock(lock, fcntl.LOCK_UN)
         lock.close()

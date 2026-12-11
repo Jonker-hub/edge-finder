@@ -11,7 +11,7 @@ Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experi
 
 
 ## v0.26 – 2026-12-10
-- Reddit und X über Jonahs Extra-Konto (sources/konten.py): eigenes Browser-Profil, unsichtbar gelesen, sparsam im Mix; Anmeldung per „Reddit und X anmelden.command“.
+- Reddit und X über das Agenten-Google-Konto im Agenten-Chrome (sources/konten.py, CDP 9222 oder Profil unsichtbar), unsichtbar gelesen, sparsam im Mix; Anmeldung per „Reddit und X anmelden.command“.
 ## v0.25.1 – 2026-12-10
 - Neue Quellen: Tagesschau (Niveau „aktuell“) und offene Discourse-Fachforen (Python, Julia, OpenStreetMap, fast.ai, Mozilla).
 - llm.json_aus: liest auch Claude-Antworten mit unescapten Anführungszeichen (vorher 3 Takte verloren).

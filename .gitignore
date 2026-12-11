@@ -8,3 +8,5 @@ data/anthropic_key.txt
 *.command
 data/llm_status.json
 data/browser-profil/
+data/konten.json
+data/.konten.lock
