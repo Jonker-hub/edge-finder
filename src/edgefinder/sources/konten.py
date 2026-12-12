@@ -24,8 +24,14 @@ MARKE = config.DATA_DIR / "konten.json"
 CDP = "http://127.0.0.1:9222"
 
 
-def angemeldet() -> bool:
-    return MARKE.exists() and PROFIL.exists()
+def angemeldet(dienst: str) -> bool:
+    """True nur, wenn konten.json den Dienst ausdrücklich als angemeldet führt."""
+    if not (MARKE.exists() and PROFIL.exists()):
+        return False
+    try:
+        return bool(json.loads(MARKE.read_text()).get(dienst))
+    except (ValueError, OSError):
+        return False
 
 
 def _cdp_laeuft() -> bool:
@@ -76,7 +82,7 @@ def _sauber(t: str) -> str:
 
 
 def reddit(q: str, rnd: random.Random) -> dict | None:
-    if not angemeldet():
+    if not angemeldet("reddit"):
         return None
     such = lexikon.englisch(q)
     with _browser() as ctx:
@@ -109,7 +115,7 @@ def reddit(q: str, rnd: random.Random) -> dict | None:
 
 
 def x(q: str, rnd: random.Random) -> dict | None:
-    if not angemeldet():
+    if not angemeldet("x"):
         return None
     such = rnd.choice([q, lexikon.englisch(q)]) + " min_faves:20 -filter:replies"
     with _browser() as ctx:
