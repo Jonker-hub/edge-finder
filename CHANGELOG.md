@@ -16,6 +16,7 @@ Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experi
 - Fünf Gehirntypen + Kette als eigene Gehirne (charaktere/typ-*.json): Kopie von Runde 1 als gleicher Start, gleiches Budget, gleicher Prüfer; Unterschiede nur in Eingang (Zufall, Neustart, Vertiefung) und Arbeitsraum (Plätze und Gewichte je Partner-Art, Temperatur). Charaktere mit „basis“ (Lebenslauf erben) und „start_von“ (Gedächtnis kopieren).
 - Messbuch (messbuch.py, `python3 -m edgefinder messbuch`, data/messbuch.json): je Gehirn Takte, Treffer, Neuheit, Duplikate, Richter-Note, Fangpaare, Datentests, Filterkaskade.
 - 15-Minuten-Lauf: je Gehirn Datentest → Gegenprüfen → Arbeitsraum.
+- U-Bahn-Plan (viz/fluss): Arbeitsraum, Gegenprüfen, Datentest, Messbuch als gebaut mit Dateien; Gehirntypen mit ihrem Gehirn (typ-1 … typ-6).
 - Claude-Tagesbudget in Töpfe je Station (stations/budget.py): Arbeitsraum 120, Gegenprüfen 60, Datentest 20 je Gehirn und Tag (zusammen wie bisher 200).
 ## v0.27 – 2026-12-12
 - Konten: Agenten-Chrome startet im Hintergrund (`open -g`, ohne Startfenster) und liest in einem festen eigenen Tab, angelegt per CDP Target.createTarget mit background und ohne focus, danach wiederverwendet. Vorher holte new_page das Fenster nach vorn und nahm Jonah den Fokus. Live geprüft: vorderstes Programm vor und nach Reddit+X-Abruf unverändert.
