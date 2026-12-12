@@ -1,9 +1,11 @@
 """Reddit und X über das Agenten-Google-Konto (jokom33ger@gmail.com) im Agenten-Chrome (~/Agent/chrome).
 Einmal von Hand angemeldet mit „Reddit und X anmelden.command“ (dort „Mit Google fortfahren“).
 
-Der Eingang liest über das Agenten-Chrome (Port 9222) in einem eigenen Tab. Läuft es nicht, startet er es
-selbst mit ~/Agent/chrome-starten.command (unsichtbar/headless blocken Reddit und X). Kein API-Schlüssel, kein Geld.
-Nur ein Prozess zugleich; ist das Profil belegt (anderes Gehirn liest gerade), kommt nichts.
+Der Eingang liest über das Agenten-Chrome (Port 9222) in einem eigenen, festen Hintergrund-Tab. Läuft es nicht,
+startet er es selbst im Hintergrund (`open -g`, ohne Startfenster; headless blocken Reddit und X). Nichts davon holt
+ein Fenster nach vorn oder nimmt Jonah den Fokus: Der Tab wird per CDP Target.createTarget mit background und ohne
+focus angelegt (new_page würde das Fenster nach vorn holen) und danach immer wiederverwendet.
+Kein API-Schlüssel, kein Geld. Nur ein Prozess zugleich; ist das Profil belegt (anderes Gehirn liest gerade), kommt nichts.
 """
 from __future__ import annotations
 
@@ -24,7 +26,11 @@ from . import lexikon
 PROFIL = Path.home() / "Agent" / "chrome"
 MARKE = config.DATA_DIR / "konten.json"
 CDP = "http://127.0.0.1:9222"
-STARTER = Path.home() / "Agent" / "chrome-starten.command"
+TAB = config.DATA_DIR / "konten_tab.json"  # targetId des eigenen Tabs
+START = ["open", "-g", "-na", "Google Chrome", "--args", f"--user-data-dir={PROFIL}",
+         "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=9222", "--no-startup-window",
+         "--disable-background-timer-throttling", "--disable-renderer-backgrounding",
+         "--disable-backgrounding-occluded-windows"]
 
 
 def angemeldet(dienst: str) -> bool:
@@ -49,9 +55,9 @@ def _chrome_bereit() -> bool:
     """Agenten-Chrome erreichbar machen; startet es bei Bedarf (bis 30 s warten)."""
     if _cdp_laeuft():
         return True
-    if not STARTER.exists():
+    if not PROFIL.exists():
         return False
-    subprocess.run(["bash", str(STARTER)], timeout=30, check=False)
+    subprocess.run(START, timeout=30, check=False)  # -g: Chrome startet im Hintergrund, wird nicht aktiviert
     for _ in range(30):
         if _cdp_laeuft():
             return True
@@ -74,17 +80,51 @@ def _browser():
         with sync_playwright() as p:
             if not _chrome_bereit():
                 raise RuntimeError("Agenten-Chrome startet nicht (Port 9222)")
-            ctx = p.chromium.connect_over_cdp(CDP).contexts[0]
-            offen = list(ctx.pages)
+            browser = p.chromium.connect_over_cdp(CDP)
+            page = _eigener_tab(browser)
             try:
-                yield ctx
+                yield page
             finally:
-                for pg in ctx.pages:  # nur eigene Tabs schließen
-                    if pg not in offen:
-                        pg.close()
+                try:
+                    page.goto("about:blank", timeout=10000)  # Tab bleibt, aber ohne laufende Seite
+                except Exception:
+                    pass
     finally:
         fcntl.flock(lock, fcntl.LOCK_UN)
         lock.close()
+
+
+def _tab_id(ctx, pg) -> str | None:
+    try:
+        s = ctx.new_cdp_session(pg)
+        tid = s.send("Target.getTargetInfo")["targetInfo"]["targetId"]
+        s.detach()
+        return tid
+    except Exception:
+        return None
+
+
+def _eigener_tab(browser):
+    """Den festen eigenen Tab holen oder einmalig im Hintergrund anlegen, ohne Fenster nach vorn zu holen."""
+    ctx = browser.contexts[0]
+    alt = json.loads(TAB.read_text()).get("id") if TAB.exists() else None
+    if alt:
+        for pg in ctx.pages:
+            if _tab_id(ctx, pg) == alt:
+                return pg
+    cdp = browser.new_browser_cdp_session()
+    fenster = any(t.get("type") == "page" for t in cdp.send("Target.getTargets")["targetInfos"])
+    neu = {"url": "about:blank", "background": True, "focus": False}
+    if not fenster:  # Chrome ohne Startfenster: eigenes, minimiertes Fenster
+        neu.update(newWindow=True, windowState="minimized")
+    tid = cdp.send("Target.createTarget", neu)["targetId"]
+    TAB.write_text(json.dumps({"id": tid}))
+    for _ in range(50):
+        for pg in ctx.pages:
+            if _tab_id(ctx, pg) == tid:
+                return pg
+        time.sleep(0.1)
+    raise RuntimeError("eigener Tab nicht gefunden")
 
 
 def _sauber(t: str) -> str:
@@ -103,10 +143,9 @@ def reddit(q: str, rnd: random.Random) -> dict | None:
     if not angemeldet("reddit"):
         return None
     such = lexikon.englisch(q)
-    with _browser() as ctx:
-        if ctx is None:
+    with _browser() as page:
+        if page is None:
             return None
-        page = ctx.new_page()
         # search.json ist gesperrt -> Suche über old.reddit (HTML), Inhalte über comments/<id>.json
         r = page.goto("https://old.reddit.com/search?" + urllib.parse.urlencode(
             {"q": such, "sort": rnd.choice(["top", "relevance", "new"]), "t": "all"}), timeout=45000)
@@ -135,10 +174,9 @@ def x(q: str, rnd: random.Random) -> dict | None:
     if not angemeldet("x"):
         return None
     such = rnd.choice([q, lexikon.englisch(q)]) + " min_faves:20 -filter:replies"
-    with _browser() as ctx:
-        if ctx is None:
+    with _browser() as page:
+        if page is None:
             return None
-        page = ctx.new_page()
         page.goto("https://x.com/search?" + urllib.parse.urlencode({"q": such, "f": "top"}), timeout=45000)
         try:
             page.wait_for_selector("article div[lang]", timeout=25000)  # data-testid gibt es nicht mehr

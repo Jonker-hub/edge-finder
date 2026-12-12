@@ -10,6 +10,8 @@ Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experi
 
 
 
+## v0.27 – 2026-12-12
+- Konten: Agenten-Chrome startet im Hintergrund (`open -g`, ohne Startfenster) und liest in einem festen eigenen Tab, angelegt per CDP Target.createTarget mit background und ohne focus, danach wiederverwendet. Vorher holte new_page das Fenster nach vorn und nahm Jonah den Fokus. Live geprüft: vorderstes Programm vor und nach Reddit+X-Abruf unverändert.
 ## v0.26 – 2026-12-10
 - Reddit und X über das Agenten-Google-Konto im Agenten-Chrome (sources/konten.py, CDP 9222 oder Profil unsichtbar), unsichtbar gelesen, sparsam im Mix; Anmeldung per „Reddit und X anmelden.command“.
 ## v0.25.1 – 2026-12-10
