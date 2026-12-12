@@ -2,7 +2,7 @@
   "id": "typ-1-normal",
   "name": "Typ 1 · Normal",
   "typ": "T1 Neurotypisch: Vergleichsarm, alle Werte wie Runde 1.",
-  "hinweis": "Denkstil-Profil, keine Diagnose (docs/08). Startet als Kopie von Test 1 · Runde 1 (Stand 12.12.), gleiches Claude-Budget wie alle Typen (60/Tag); der Prüfer ist für alle gleich.",
+  "hinweis": "Denkstil-Profil, keine Diagnose (docs/08). Startet als Kopie von Test 1 · Runde 1 (Stand 12.12.), gleiches Claude-Budget wie alle Typen (60/Tag); der Prüfer ist für alle gleich. Liest 10 Artikel je Lauf (Wikipedia drosselt bei 8 Gehirnen gleichzeitig mit 429).",
   "basis": "test-1-runde-1",
   "start_von": "test-1-runde-1",
   "gegenpruefen": {
@@ -13,5 +13,6 @@
   },
   "arbeitsraum": {
     "claude_pro_tag": 40
-  }
+  },
+  "lesen_pro_lauf": 10
 }

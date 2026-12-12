@@ -2,7 +2,7 @@
   "id": "typ-2-asperger",
   "name": "Typ 2 · Asperger (Spezialist)",
   "typ": "T2: wirkt in der Erinnerung. Taucht lange in Themen ein (lange, häufige Vertiefungen), wenig Zufall, wenige tiefe Verbindungen über Details (gemeinsame Begriffe).",
-  "hinweis": "Denkstil-Profil, keine Diagnose (docs/08). Startet als Kopie von Test 1 · Runde 1 (Stand 12.12.), gleiches Claude-Budget wie alle Typen (60/Tag); der Prüfer ist für alle gleich.",
+  "hinweis": "Denkstil-Profil, keine Diagnose (docs/08). Startet als Kopie von Test 1 · Runde 1 (Stand 12.12.), gleiches Claude-Budget wie alle Typen (60/Tag); der Prüfer ist für alle gleich. Liest 10 Artikel je Lauf (Wikipedia drosselt bei 8 Gehirnen gleichzeitig mit 429).",
   "basis": "test-1-runde-1",
   "start_von": "test-1-runde-1",
   "gegenpruefen": {
@@ -28,5 +28,6 @@
       "begriff": 3.0,
       "zufall": 0.5
     }
-  }
+  },
+  "lesen_pro_lauf": 10
 }

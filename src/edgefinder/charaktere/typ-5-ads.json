@@ -2,7 +2,7 @@
   "id": "typ-5-ads",
   "name": "Typ 5 · ADS (Streuner)",
   "typ": "T5: wirkt am Anfang, im Eingang. Breite, undichte Aufmerksamkeit: liest viel Zufälliges nebenbei, wechselt langsam, kaum Vertiefung.",
-  "hinweis": "Denkstil-Profil, keine Diagnose (docs/08). Startet als Kopie von Test 1 · Runde 1 (Stand 12.12.), gleiches Claude-Budget wie alle Typen (60/Tag); der Prüfer ist für alle gleich.",
+  "hinweis": "Denkstil-Profil, keine Diagnose (docs/08). Startet als Kopie von Test 1 · Runde 1 (Stand 12.12.), gleiches Claude-Budget wie alle Typen (60/Tag); der Prüfer ist für alle gleich. Liest 10 Artikel je Lauf (Wikipedia drosselt bei 8 Gehirnen gleichzeitig mit 429).",
   "basis": "test-1-runde-1",
   "start_von": "test-1-runde-1",
   "gegenpruefen": {
@@ -19,5 +19,6 @@
   },
   "arbeitsraum": {
     "claude_pro_tag": 40
-  }
+  },
+  "lesen_pro_lauf": 10
 }

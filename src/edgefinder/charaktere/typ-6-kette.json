@@ -2,7 +2,7 @@
   "id": "typ-6-kette",
   "name": "Typ 6 · Kette (nacheinander)",
   "typ": "Die Typen nacheinander an ihrer Station: ADS im Eingang, Asperger in der Erinnerung (Vertiefung), ADHS beim Sammeln der Kandidaten, mildes Asperger bei der Wahl im Arbeitsraum.",
-  "hinweis": "Denkstil-Profil, keine Diagnose (docs/08). Startet als Kopie von Test 1 · Runde 1 (Stand 12.12.), gleiches Claude-Budget wie alle Typen (60/Tag); der Prüfer ist für alle gleich.",
+  "hinweis": "Denkstil-Profil, keine Diagnose (docs/08). Startet als Kopie von Test 1 · Runde 1 (Stand 12.12.), gleiches Claude-Budget wie alle Typen (60/Tag); der Prüfer ist für alle gleich. Liest 10 Artikel je Lauf (Wikipedia drosselt bei 8 Gehirnen gleichzeitig mit 429).",
   "basis": "test-1-runde-1",
   "start_von": "test-1-runde-1",
   "gegenpruefen": {
@@ -32,5 +32,6 @@
       "biografie": 2.0,
       "zufall": 3.0
     }
-  }
+  },
+  "lesen_pro_lauf": 10
 }

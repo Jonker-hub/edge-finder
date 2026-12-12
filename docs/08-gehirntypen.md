@@ -34,7 +34,7 @@ Alle fünf Inseln bekommen dieselben Anomalien. Gemessen wird je Insel: Anzahl H
 
 ## Umsetzung (v0.28, 12.12.2026)
 
-Jeder Typ ist ein eigenes Gehirn im Mehr-Gehirn-System (`src/edgefinder/charaktere/typ-*.json`). Alle starten als **Kopie von Test 1 · Runde 1** (Stand 12.12., gleiches Gedächtnis), haben **dasselbe Claude-Budget** (Arbeitsraum 40, Gegenprüfen 16, Datentest 4 je Tag) und **denselben Prüfer** (Gegenprüfen, Datentest sind kein Gehirntyp). Unterschiede nur in den Stellschrauben ihrer Station:
+Jeder Typ ist ein eigenes Gehirn im Mehr-Gehirn-System (`src/edgefinder/charaktere/typ-*.json`). Alle starten als **Kopie von Test 1 · Runde 1** (Stand 12.12., gleiches Gedächtnis), haben **dasselbe Claude-Budget** (Arbeitsraum 40, Gegenprüfen 16, Datentest 4 je Tag), lesen 10 Artikel je Lauf (statt 40; bei 8 Gehirnen gleichzeitig drosselt Wikipedia sonst mit 429) und **denselben Prüfer** (Gegenprüfen, Datentest sind kein Gehirntyp). Unterschiede nur in den Stellschrauben ihrer Station:
 
 | Gehirn | Wirkt in | Stellschrauben (gegen Normal) |
 |---|---|---|
