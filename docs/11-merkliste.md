@@ -10,7 +10,7 @@ Stand 12.12.2026. Abarbeiten von oben nach unten, Reihenfolge entscheidet Jonah.
 
 ## Danach (Stationen)
 - [x] Gegenprüfen: Gegenthesen nach Thiel + Sicherungen aus anderen Branchen (04.12.; gebaut 12.12., v0.28)
-- [ ] Datentest: erst Vermutung, Daten/Takt/Zeitversatz ganz am Ende wählen (01.12.)
+- [x] Datentest: erst Vermutung, Daten/Takt/Zeitversatz ganz am Ende wählen (01.12.; gebaut 12.12., v0.28; offen: „Schon bekannt?“-Suche, echte Vorhersagen abwarten)
 - [ ] Lernen
 - [ ] Fünf Gehirntypen einzeln nachbilden und gegen die Normal-Variante vergleichen; wirken einzeln und teils nacheinander, ADS = Streuner am Anfang (30.11., 01.12.)
 
