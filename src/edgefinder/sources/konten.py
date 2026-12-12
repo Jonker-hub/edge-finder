@@ -81,6 +81,14 @@ def _sauber(t: str) -> str:
     return re.sub(r"\s+", " ", t or "").strip()
 
 
+def _json(page, url: str):
+    """JSON per Seitenaufruf holen (ctx.request und fetch werden von Reddit mit 403 geblockt)."""
+    r = page.goto(url, timeout=45000)
+    if not r or not r.ok:
+        raise RuntimeError(f"Reddit {r.status if r else '?'}")
+    return json.loads(page.locator("body").inner_text())
+
+
 def reddit(q: str, rnd: random.Random) -> dict | None:
     if not angemeldet("reddit"):
         return None
@@ -88,23 +96,22 @@ def reddit(q: str, rnd: random.Random) -> dict | None:
     with _browser() as ctx:
         if ctx is None:
             return None
-        r = ctx.request.get("https://www.reddit.com/search.json?" + urllib.parse.urlencode(
-            {"q": such, "sort": rnd.choice(["top", "relevance", "new"]), "t": "all", "limit": 25}))
-        if not r.ok:
-            raise RuntimeError(f"Reddit {r.status}")
-        posts = [c["data"] for c in r.json().get("data", {}).get("children", [])]
-        if not posts:
+        page = ctx.new_page()
+        # search.json ist gesperrt -> Suche über old.reddit (HTML), Inhalte über comments/<id>.json
+        r = page.goto("https://old.reddit.com/search?" + urllib.parse.urlencode(
+            {"q": such, "sort": rnd.choice(["top", "relevance", "new"]), "t": "all"}), timeout=45000)
+        if not r or not r.ok:
+            raise RuntimeError(f"Reddit {r.status if r else '?'}")
+        ids = page.evaluate("""() => [...document.querySelectorAll('.search-result-link')]
+            .map(e => (e.getAttribute('data-fullname') || '').replace('t3_', '')).filter(Boolean)""")
+        if not ids:
             return None
-        lang = [p for p in posts if len(p.get("selftext", "")) > 200]
-        if lang:
-            p = rnd.choice(lang)
+        daten = _json(page, f"https://www.reddit.com/comments/{rnd.choice(ids[:10])}.json?sort=top&limit=15&depth=1")
+        p = daten[0]["data"]["children"][0]["data"]
+        if len(p.get("selftext", "")) > 200:
             text = p["selftext"]
-        else:  # Linkposts: die besten Kommentare lesen
-            p = rnd.choice(posts[:10])
-            r2 = ctx.request.get(f"https://www.reddit.com/comments/{p['id']}.json?sort=top&limit=15&depth=1")
-            if not r2.ok:
-                raise RuntimeError(f"Reddit {r2.status}")
-            kom = [c["data"].get("body", "") for c in r2.json()[1]["data"]["children"] if c.get("kind") == "t1"]
+        else:  # Linkpost: die besten Kommentare lesen
+            kom = [c["data"].get("body", "") for c in daten[1]["data"]["children"] if c.get("kind") == "t1"]
             kom = [k for k in kom if len(k) > 150]
             if not kom:
                 return None
@@ -124,14 +131,14 @@ def x(q: str, rnd: random.Random) -> dict | None:
         page = ctx.new_page()
         page.goto("https://x.com/search?" + urllib.parse.urlencode({"q": such, "f": "top"}), timeout=45000)
         try:
-            page.wait_for_selector('[data-testid="tweetText"]', timeout=20000)
+            page.wait_for_selector("article div[lang]", timeout=25000)  # data-testid gibt es nicht mehr
         except Exception:
             if "login" in page.url:
                 raise RuntimeError("X: nicht mehr angemeldet")
             return None
         page.mouse.wheel(0, 2500)
         page.wait_for_timeout(1500)
-        texte = [_sauber(t) for t in page.locator('[data-testid="tweetText"]').all_inner_texts()]
+        texte = [_sauber(t) for t in page.locator("article div[lang]").all_inner_texts()]
     texte = [t for t in texte if len(t) > 100]
     if not texte:
         return None
