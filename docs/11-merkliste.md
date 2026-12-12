@@ -9,7 +9,7 @@ Stand 12.12.2026. Abarbeiten von oben nach unten, Reihenfolge entscheidet Jonah.
 - [x] Reddit und X über ein eigenes Konto, das Jonah bereitstellt, per Browser (10.12.; angemeldet 12.12., liest seit v0.27 im Hintergrund ohne Fokusklau); Discord-Ersatz: offene Gemeinschaften (Lemmy läuft)
 
 ## Danach (Stationen)
-- [ ] Gegenprüfen: Gegenthesen nach Thiel + Sicherungen aus anderen Branchen (04.12.)
+- [x] Gegenprüfen: Gegenthesen nach Thiel + Sicherungen aus anderen Branchen (04.12.; gebaut 12.12., v0.28)
 - [ ] Datentest: erst Vermutung, Daten/Takt/Zeitversatz ganz am Ende wählen (01.12.)
 - [ ] Lernen
 - [ ] Fünf Gehirntypen einzeln nachbilden und gegen die Normal-Variante vergleichen; wirken einzeln und teils nacheinander, ADS = Streuner am Anfang (30.11., 01.12.)

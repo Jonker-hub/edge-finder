@@ -145,8 +145,14 @@
   ],
   "arbeitsraum": {
     "takte_pro_lauf": 2,
-    "claude_pro_tag": 200,
+    "claude_pro_tag": 120,
     "modell": "haiku",
     "temperatur": 0.5
+  },
+  "gegenpruefen": {
+    "claude_pro_tag": 60
+  },
+  "datentest": {
+    "claude_pro_tag": 20
   }
 }

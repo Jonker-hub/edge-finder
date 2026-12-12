@@ -10,6 +10,9 @@ Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experi
 
 
 
+## v0.28 – 2026-12-12
+- Station Gegenprüfen (stations/gegenpruefen.py): jeder Treffer und jede Ahnung durch die sieben Sicherungen: Gegenthesen nach Thiel (teilweise anschlagende werden Prüfpunkte), Merkmal für Merkmal, Gegenbeweise zuerst, Ankläger+Verteidiger (Haiku) und blinder Richter (Sonnet, Weltnamen verborgen, Reihenfolge zufällig), Fangpaare (15 %), Abbruchregel vorab (zentrales Merkmal ohne Gegenstück oder > 2 Zusatzannahmen), Ja-Quote mit Warnung. passt → Datentest, teilweise → Abstellgleis, passt nicht → Irrtumsliste.
+- Claude-Tagesbudget in Töpfe je Station (stations/budget.py): Arbeitsraum 120, Gegenprüfen 60, Datentest 20 je Gehirn und Tag (zusammen wie bisher 200).
 ## v0.27 – 2026-12-12
 - Konten: Agenten-Chrome startet im Hintergrund (`open -g`, ohne Startfenster) und liest in einem festen eigenen Tab, angelegt per CDP Target.createTarget mit background und ohne focus, danach wiederverwendet. Vorher holte new_page das Fenster nach vorn und nahm Jonah den Fokus. Live geprüft: vorderstes Programm vor und nach Reddit+X-Abruf unverändert.
 ## v0.26 – 2026-12-10

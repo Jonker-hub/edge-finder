@@ -11,7 +11,7 @@ Ein Takt:
    was entspricht sich, was folgt daraus für die andere Welt, was spricht dagegen? Keine festen Steckbriefe.
 5. Ergebnis: Treffer → weiter zum Gegenprüfen; Ahnung → Abstellgleis; nichts → vergessen.
    Treffer und Ahnungen werden selbst wieder Stücke im Gedächtnis (Weg „gedanke“).
-Claude wird nur einmal je Takt gefragt, höchstens `claude_pro_tag` Mal am Tag, gleichmäßig über den Tag verteilt.
+Claude wird nur einmal je Takt gefragt, höchstens `claude_pro_tag` Mal am Tag (Topf des Arbeitsraums, stations/budget.py), gleichmäßig über den Tag verteilt.
 Meldet Claude Code ein Abo-Limit, pausiert der Arbeitsraum eine Stunde.
 
 Welten nach Inhalt (v2): Zwei Stücke gelten als dieselbe Welt, wenn sie dasselbe Welt-Etikett tragen, einander
@@ -30,11 +30,15 @@ import time
 from .. import llm
 from ..events import EventLog
 from ..store import Store
+from . import budget
 from .gedaechtnis import Gedaechtnis
 from .ueberraschung_text import begriffe
 
 NAME = "arbeitsraum"
-STANDARD = {"takte_pro_lauf": 2, "claude_pro_tag": 200, "modell": "haiku", "temperatur": 0.5}
+STANDARD = {"takte_pro_lauf": 2, "claude_pro_tag": 120, "modell": "haiku", "temperatur": 0.5,
+            # Gehirntypen (docs/08) stellen hier um: wie viele Plätze je Art und wie stark sie gezogen werden
+            "plaetze": {"begriff": 2, "biografie": 1, "zufall": 1},
+            "gewicht": {"begriff": 1.0, "biografie": 1.0, "zufall": 1.0}}
 
 SYSTEM = """Du bist der Arbeitsraum eines künstlichen Gehirns. Du bekommst zwei Absätze aus völlig verschiedenen
 Wissensgebieten. Prüfe ehrlich, ob es zwischen ihnen eine echte, nicht offensichtliche Verbindung gibt, die man
@@ -59,7 +63,10 @@ class Arbeitsraum:
     def __init__(self, store: Store, log: EventLog | None, charakter: dict, rnd: random.Random | None = None,
                  gedaechtnis: Gedaechtnis | None = None):
         self.store, self.log = store, log
-        self.cfg = {**STANDARD, **(charakter.get("arbeitsraum") or {})}
+        eigen = charakter.get("arbeitsraum") or {}
+        self.cfg = {**STANDARD, **eigen}
+        for k in ("plaetze", "gewicht"):
+            self.cfg[k] = {**STANDARD[k], **eigen.get(k, {})}
         self.c = charakter
         self.rnd = rnd or random.Random()
         self.g = gedaechtnis or Gedaechtnis(store, rnd=self.rnd)
@@ -137,39 +144,25 @@ class Arbeitsraum:
         welten = self.g.stuecke[anker]["welten"]
         selten = sorted(B, key=lambda b: len(self.g.begriffe[b]["stuecke"]))
         hinweise = [b for b in selten if len(self.g.begriffe[b]["stuecke"]) > 1][:8]
+        pl, gw = self.cfg["plaetze"], self.cfg["gewicht"]
         out = []
         for r in self.g.abruf(hinweise, k=15, ausser={anker}):
-            if self._anders(r["titel"], welten, anker) and len(out) < 2:
-                out.append({"titel": r["titel"], "wie": "begriff", "ueber": r["ueber"], "score": max(0.1, r["score"] + 5)})
+            if self._anders(r["titel"], welten, anker) and len(out) < pl.get("begriff", 2):
+                out.append({"titel": r["titel"], "wie": "begriff", "ueber": r["ueber"],
+                            "score": max(0.1, r["score"] + 5) * gw.get("begriff", 1.0)})
         fremde = [t for t in self.g.stuecke if self._anders(t, welten, anker)]
         if fremde:
             # Biografie: eine andere Welt des eigenen Lebens, darin das hellste Stück
             alle_welten = sorted({w for st in self.g.stuecke.values() for w in st["welten"]} - welten)
-            if alle_welten:
+            for _ in range(pl.get("biografie", 1) if alle_welten else 0):
                 bw = self.rnd.choice(alle_welten)
                 in_w = [t for t in fremde if bw in self.g.stuecke[t]["welten"]]
                 if in_w:
                     t = max(in_w, key=lambda x: self.g._B(self.g.stuecke[x]["spuren"]) + self.g.rauschen())
-                    out.append({"titel": t, "wie": "biografie", "ueber": [bw], "score": 1.0})
-            out.append({"titel": self.rnd.choice(fremde), "wie": "zufall", "ueber": [], "score": 1.0})
+                    out.append({"titel": t, "wie": "biografie", "ueber": [bw], "score": gw.get("biografie", 1.0)})
+            for _ in range(pl.get("zufall", 1)):
+                out.append({"titel": self.rnd.choice(fremde), "wie": "zufall", "ueber": [], "score": gw.get("zufall", 1.0)})
         return out
-
-    def _budget_ok(self) -> bool:
-        """Tagesbudget gleichmäßig verteilt: bis jetzt erlaubt ist der Anteil des Tages, der schon vorbei ist."""
-        if time.time() < self.store.recall(NAME, "pause_bis", 0):
-            return False
-        heute = time.strftime("%Y-%m-%d")
-        b = self.store.recall(NAME, "claude_heute", {"tag": heute, "n": 0})
-        n = b["n"] if b["tag"] == heute else 0
-        lt = time.localtime()
-        anteil = (lt.tm_hour * 3600 + lt.tm_min * 60 + lt.tm_sec) / 86400
-        return n < min(self.cfg["claude_pro_tag"], self.cfg["claude_pro_tag"] * anteil + self.cfg["takte_pro_lauf"])
-
-    def _budget_zaehlen(self) -> None:
-        heute = time.strftime("%Y-%m-%d")
-        b = self.store.recall(NAME, "claude_heute", {"tag": heute, "n": 0})
-        b = {"tag": heute, "n": (b["n"] if b["tag"] == heute else 0) + 1}
-        self.store.remember(NAME, "claude_heute", b)
 
     def takt(self) -> dict:
         a = self.anker()
@@ -197,17 +190,16 @@ class Arbeitsraum:
         if self.log:
             self.log.emit(NAME, NAME, "takt", f"Anker „{a}“ ({welt_a}) trifft „{wahl['titel']}“ ({welt_b}) über {wahl['wie']}",
                           daten=erg)
-        if not self._budget_ok():
+        if not budget.ok(self.store, NAME, self.cfg["claude_pro_tag"], self.cfg["takte_pro_lauf"]):
             return {**erg, "status": "Tagesbudget für Claude verbraucht"}
         try:
             txt = llm.frage(SYSTEM, f"Absatz A (Gebiet: {welt_a}, Thema: {a}):\n{abs_a}\n\n"
                                     f"Absatz B (Gebiet: {welt_b}, Thema: {wahl['titel']}):\n{abs_b}",
                             self.cfg["modell"], timeout=120, versuche=1)
-            self._budget_zaehlen()
+            budget.zaehlen(self.store, NAME)
             ant = llm.json_aus(txt)
         except (llm.LLMError, json.JSONDecodeError, ValueError) as ex:
-            if "Abo-Limit" in str(ex):
-                self.store.remember(NAME, "pause_bis", time.time() + 3600)
+            budget.bei_fehler(self.store, ex)
             return {**erg, "status": f"Claude nicht erreichbar: {str(ex)[:120]}"}
         urteil = str(ant.get("urteil", "nichts")).lower()
         if urteil not in ("treffer", "ahnung", "nichts"):
