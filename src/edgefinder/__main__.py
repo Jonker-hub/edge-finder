@@ -3,6 +3,7 @@
   run        Gehirn 0: Eingang + Überraschung; Gehirne mit Lebenslauf: ein Stück Leben (launchd, alle 15 Min.)
   leben      nur ein Stück Leben für ein Gehirn (--gehirn test-1-runde-1, -n Artikel)
   gehirne    Stand aller Gehirne
+  messbuch   Vergleich der Gehirne/Gehirntypen (Takte, Treffer, Gegenprüfen, Datentest)
   backfill   einmalig Geschichte laden (Pegel 30 Tage, SMARD 12 Wochen)
   status     Datenbestand und letzte Meldungen
   events     letzte Ereignisse aus dem Log
@@ -25,6 +26,8 @@ from .stations.eingang_leben import EingangLeben
 from .stations.ueberraschung_text import UeberraschungText
 from .stations.gedaechtnis import Gedaechtnis
 from .stations.arbeitsraum import Arbeitsraum
+from .stations.gegenpruefen import Gegenpruefen
+from .stations.datentest import Datentest
 from . import gehirne
 from .store import Store
 
@@ -64,6 +67,11 @@ def cmd_run(backfill: bool, sources: list[str]) -> int:
                 print(f"Sprachmodell: {st}")
         except Exception as ex:
             print(f"Sprachmodell-Prüfung: {type(ex).__name__}: {ex}")
+        try:
+            from . import messbuch
+            messbuch.alle()
+        except Exception as ex:
+            print(f"Messbuch: {type(ex).__name__}: {ex}")
     return 0
 
 
@@ -77,6 +85,8 @@ def cmd_leben(gid: str, n: int | None) -> int:
     except BlockingIOError:
         print(f"{g.name}: liest gerade schon (anderer Lauf), übersprungen")
         return 0
+    if gehirne.anlegen(g):
+        print(f"{g.name}: neu angelegt als Kopie von {g.charakter['start_von']}")
     store, log = Store(g.db), EventLog(g.events)
     try:
         s = EingangLeben(store, log, g.charakter).run(n)
@@ -92,6 +102,19 @@ def cmd_leben(gid: str, n: int | None) -> int:
         st = gd.run()
         print(f"{g.name} · Gedächtnis: {st['stuecke']} Stücke, {st['begriffe']} Begriffe · am hellsten: "
               + ", ".join(t for t, _ in st["leuchtend"][:3]))
+        # Ringlinie rückwärts: erst Datentest, dann Gegenprüfen, dann neue Takte (jede Station hat ihren Budget-Topf)
+        for r in Datentest(store, log, g.charakter).run():
+            if r.get("status") != "ok":
+                print(f"{g.name} · Datentest: {r['status']}")
+                continue
+            print(f"{g.name} · Datentest: {r['anker']} × {r['partner']}: {r['vermutung']} → {r['ergebnis']}"
+                  + (f" ({r['bricht']})" if r["bricht"] else ""))
+        for r in Gegenpruefen(store, log, g.charakter).run():
+            if r.get("status") != "ok":
+                print(f"{g.name} · Gegenprüfen: {r['status']}")
+                continue
+            print(f"{g.name} · Gegenprüfen: {'Fangpaar ' if r['fang'] else ''}{r['anker']} × {r['partner']} → {r['urteil']}"
+                  f" (Richter {r['richter']}, p {r['p']})" + (f", Abbruch: {r['abbruch']}" if r["abbruch"] else ""))
         for r in Arbeitsraum(store, log, g.charakter, gedaechtnis=gd).run():
             if r.get("anker"):
                 print(f"{g.name} · Takt: {r['anker']} ({r['welt_a']}) × {r['partner']} ({r['welt_b']}) über {r['wie']}"
@@ -119,6 +142,12 @@ def cmd_gehirne() -> int:
                 print(f"{g.id} · {g.name}: {sum(c.values())} Werte in {len(c)} Reihen")
         finally:
             st.close()
+    return 0
+
+
+def cmd_messbuch() -> int:
+    from . import messbuch
+    print(messbuch.tabelle(messbuch.alle()))
     return 0
 
 
@@ -157,6 +186,7 @@ def main(argv=None) -> int:
     lb.add_argument("--gehirn", default="test-1-runde-1")
     lb.add_argument("-n", type=int, default=None)
     sub.add_parser("gehirne")
+    sub.add_parser("messbuch")
     e = sub.add_parser("events")
     e.add_argument("-n", type=int, default=30)
     a = p.parse_args(argv)
@@ -170,6 +200,8 @@ def main(argv=None) -> int:
         return cmd_leben(a.gehirn, a.n)
     if a.cmd == "gehirne":
         return cmd_gehirne()
+    if a.cmd == "messbuch":
+        return cmd_messbuch()
     return cmd_events(a.n)
 
 

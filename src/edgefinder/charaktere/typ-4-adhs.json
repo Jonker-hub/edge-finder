@@ -1,0 +1,32 @@
+{
+  "id": "typ-4-adhs",
+  "name": "Typ 4 · ADHS (Springer)",
+  "typ": "T4: wirkt im Arbeitsraum. Viele Kandidaten, schnelle Themenwechsel, heißer Zufall bei der Ankerwahl, kurze Vertiefungen.",
+  "hinweis": "Denkstil-Profil, keine Diagnose (docs/08). Startet als Kopie von Test 1 · Runde 1 (Stand 12.12.), gleiches Claude-Budget wie alle Typen (60/Tag); der Prüfer ist für alle gleich.",
+  "basis": "test-1-runde-1",
+  "start_von": "test-1-runde-1",
+  "gegenpruefen": {
+    "claude_pro_tag": 16
+  },
+  "datentest": {
+    "claude_pro_tag": 4
+  },
+  "neustart": 0.5,
+  "zufall": 0.1,
+  "vertiefung": {
+    "chance": 0.02,
+    "laenge": [
+      5,
+      15
+    ]
+  },
+  "arbeitsraum": {
+    "claude_pro_tag": 40,
+    "takte_pro_lauf": 3,
+    "temperatur": 1.0,
+    "plaetze": {
+      "biografie": 2,
+      "zufall": 3
+    }
+  }
+}

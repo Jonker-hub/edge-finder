@@ -1,0 +1,25 @@
+{
+  "id": "typ-3-mild-asperger",
+  "name": "Typ 3 · Mildes Asperger (Querdenker)",
+  "typ": "T3: wirkt bei der Wahl im Arbeitsraum. Wenig Konsens: wählt bevorzugt die ungewöhnlichste Verbindung (fremde Biografie-Welten, Zufallsgäste), selten die naheliegende über gemeinsame Begriffe.",
+  "hinweis": "Denkstil-Profil, keine Diagnose (docs/08). Startet als Kopie von Test 1 · Runde 1 (Stand 12.12.), gleiches Claude-Budget wie alle Typen (60/Tag); der Prüfer ist für alle gleich.",
+  "basis": "test-1-runde-1",
+  "start_von": "test-1-runde-1",
+  "gegenpruefen": {
+    "claude_pro_tag": 16
+  },
+  "datentest": {
+    "claude_pro_tag": 4
+  },
+  "arbeitsraum": {
+    "claude_pro_tag": 40,
+    "plaetze": {
+      "zufall": 2
+    },
+    "gewicht": {
+      "begriff": 0.5,
+      "biografie": 2.0,
+      "zufall": 3.0
+    }
+  }
+}

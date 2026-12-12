@@ -9,6 +9,7 @@ Stand 04.12.2026 · Entscheidung Jonah: neues Gehirn mit leerem Gedächtnis, Sta
 | gehirn-0 | Vorbereitung | Bisheriger Stand seit 30.11.: Pegel, Strom, CS2-Kisten, Detektoren | `data/edgefinder.db` |
 | test-1-runde-1 | Test 1 · Runde 1 | Startet leer und wächst über einen künstlichen Lebenslauf auf | `data/gehirne/test-1-runde-1/` |
 | test-1-runde-2 | Test 1 · Runde 2 | Gleicher Lebenslauf, eigene Zufälle: zeigt, wie stark der Zufall das Wissen prägt | `data/gehirne/test-1-runde-2/` |
+| typ-1 … typ-6 | Gehirntypen | Kopie von Runde 1 (12.12.), je ein Denkstil-Profil, gleiches Budget (docs/08) | `data/gehirne/typ-*/` |
 
 Jedes Gehirn mit Lebenslauf liest in einem eigenen Prozess, alle gleichzeitig. Neues Gehirn = neue Datei in `src/edgefinder/charaktere/`.
 
@@ -111,6 +112,28 @@ Datei `src/edgefinder/stations/arbeitsraum.py`. Läuft nach dem Gedächtnis mit,
 
 Noch nicht drin (besprochen, nicht freigegeben): Bedeutungsnähe über ein kleines lokales Modell (Ollama, ~300 MB).
 
+## Ringlinie im 15-Minuten-Lauf (v0.28)
+
+Je Gehirn nach Eingang, Überraschung, Gedächtnis rückwärts: **Datentest → Gegenprüfen → Arbeitsraum**, damit Fertiges zuerst weiterkommt. Claude-Budget je Gehirn und Tag in Töpfen (`stations/budget.py`): Arbeitsraum 120, Gegenprüfen 60, Datentest 20 (Gehirntypen: 40 / 16 / 4).
+
+## Station Gegenprüfen (gebaut, v0.28)
+
+Datei `src/edgefinder/stations/gegenpruefen.py`. Je Lauf ein Gedanke (erst Treffer, dann Ahnungen, neueste zuerst), jeder genau einmal.
+1. **Ankläger + Verteidiger** (Haiku, ein Aufruf): Gegenbeweise zuerst, 2–4 Gegenthesen nach Thiel (schlägt an: ja / teilweise / nein), Merkmal für Merkmal mit Gegenstück, Zusatzannahmen, stärkstes Argument dafür, Prüfpunkte.
+2. **Abbruchregel**, steht vor dem Richter fest: zentrales Merkmal ohne Gegenstück oder mehr als 2 Zusatzannahmen → passt nicht.
+3. **Richter** (Sonnet, anderes Modell als der Erzeuger): blind, Weltnamen ersetzt, Absätze in zufälliger Reihenfolge; passt / teilweise / passt nicht + Wahrscheinlichkeit.
+4. **Fangpaare** (15 % der Fälle): zwei zufällige Absätze mit erfundener Verbindung; nimmt der Richter an, zählt das als Fangfehler.
+5. **Quoten** im Stationsgedächtnis (`quoten`); sagt der Richter bei 20+ Fällen über 80 % Ja, Warnung im Log.
+Ergebnis in Tabelle `pruefungen`; passt → Datentest, teilweise → Abstellgleis, passt nicht → Irrtumsliste. Teilweise anschlagende Gegenthesen werden Prüfpunkte für den Datentest.
+
+## Station Datentest (gebaut, v0.28)
+
+Dateien `stations/datentest.py`, Rechnung `stations/vorlauftest.py`, neue freie Quelle `sources/seitenaufrufe.py` (Wikipedia-Seitenaufrufe je Artikel und Tag, ab 2023).
+1. **Erst die Vermutung** (Sonnet): ein Satz „A läuft B voraus“; erst danach Daten (Seitenaufrufe oder Reihen von Gehirn 0), Takt und Versatz. Nicht ehrlich prüfbar → so festgehalten.
+2. **Prüfer = Rechnung, kein Gehirntyp:** log-Änderungen je Takt; gemessen wird nur, was A über den eigenen Vorwert von B hinaus erklärt; p-Wert gegen 400 zyklisch verschobene Reihen (Zufallsvermutungen); erste zwei Drittel Entdeckung (p < 0,05, richtige Richtung), letztes Drittel versiegelt und genau einmal geöffnet (p < 0,1, gleiche Richtung, Schrumpfung wird notiert). Suchlauf über andere Versätze nur zur Einordnung.
+3. **Ergebnis** in Tabelle `datentests`: bestanden → Vorhersage festgeschrieben, Ereignis zum Lernen; sonst Irrtumsliste mit „wo bricht die Kette“.
+Offen: „Schon bekannt?“-Suche (Stufe 1), echte Vorhersagen abwarten und auswerten.
+
 ## Nächste Station
 
-Gegenprüfen: die 7 Sicherungen auf Treffer anwenden.
+Lernen: im Bauplan nur grob beschrieben (welche Variante/welcher Typ Treffer hatte, mehr Zeit geben; Regeln aus der Irrtumsliste). Bleibt offen, bis das Messbuch genug Datentests hat.

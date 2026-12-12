@@ -90,7 +90,7 @@ Kein Rohr, durch das ein einzelner Gedanke läuft, sondern ein Raum, in dem **ne
 6. **Abbruchregel vorher** (Vorbild Pre-mortem): z. B. ein zentraler Teil ohne Gegenstück oder mehr als zwei Zusatzannahmen → Schluss.
 7. **Nein ist normal:** Ablehnungsquote wird gemessen; sagt der Richter fast immer Ja, ist das ein Warnsignal.
 
-**Urteil, nur grob:** passt → Teil 2 · teilweise / zu wenig → geparkt, kommt wieder, wenn eine neue Info die Lücke füllt · passt nicht → Irrtumsliste, kein zweiter Versuch mit demselben Paar.
+**Status:** gebaut v0.28 (docs/10). **Urteil, nur grob:** passt → Teil 2 · teilweise / zu wenig → geparkt, kommt wieder, wenn eine neue Info die Lücke füllt · passt nicht → Irrtumsliste, kein zweiter Versuch mit demselben Paar.
 
 **Teil 2 – Datentest.**
 - **Prüfer**, streng und getrennt, kein Gehirntyp.
@@ -99,7 +99,7 @@ Kein Rohr, durch das ein einzelner Gedanke läuft, sondern ein Raum, in dem **ne
 - **Schon bekannt?** Kurze Suche als Filter (Stufe 1: findet Google es sofort, ist es kein Vorsprung).
 - Danach echte Vorhersage festschreiben und abwarten.
 - **Raus geht:** bestanden → Lernen · durchgefallen → **Irrtumsliste** mit „wo bricht die Kette“.
-- **Status:** spezifiziert.
+- **Status:** gebaut v0.28 (Seitenaufrufe + Reihen von Gehirn 0; „Schon bekannt?“ und Abwarten offen).
 
 ### 6 Lernen (Vorbild Dopamin/Striatum)
 - Merkt, welche Variante, welcher Gehirntyp und welche Biografie Treffer hatte, und gibt ihnen mehr Zeit.

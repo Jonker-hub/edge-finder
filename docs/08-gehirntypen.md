@@ -31,3 +31,18 @@ Wichtig: Wir bauen **Denkstil-Profile** nach, keine Diagnosen und keine Menschen
 ## Testplan
 
 Alle fünf Inseln bekommen dieselben Anomalien. Gemessen wird je Insel: Anzahl Hypothesen, Neuheit, Trefferquote im Backtest, Anteil bestätigter Edges. Erwartung (zu prüfen): T4 viele Ideen, niedrige Quote; T2/T3 wenige Ideen, höhere Neuheit; T1 solide, wenig neu.
+
+## Umsetzung (v0.28, 12.12.2026)
+
+Jeder Typ ist ein eigenes Gehirn im Mehr-Gehirn-System (`src/edgefinder/charaktere/typ-*.json`). Alle starten als **Kopie von Test 1 · Runde 1** (Stand 12.12., gleiches Gedächtnis), haben **dasselbe Claude-Budget** (Arbeitsraum 40, Gegenprüfen 16, Datentest 4 je Tag) und **denselben Prüfer** (Gegenprüfen, Datentest sind kein Gehirntyp). Unterschiede nur in den Stellschrauben ihrer Station:
+
+| Gehirn | Wirkt in | Stellschrauben (gegen Normal) |
+|---|---|---|
+| typ-1-normal | – | alles wie Runde 1 (Vergleichsarm) |
+| typ-2-asperger (Spezialist) | Erinnerung | Vertiefung 12 % statt 4 %, 30–80 Artikel tief; Zufall 2 %; Anker kühl (Temperatur 0,3); Partner über gemeinsame Begriffe ×3, Zufallsgast ×0,5 |
+| typ-3-mild-asperger (Querdenker) | Arbeitsraum, Wahl | 2 Zufallsgäste; Gewicht Zufall ×3, Biografie ×2, gemeinsame Begriffe ×0,5 (das Ungewöhnliche gewinnt) |
+| typ-4-adhs (Springer) | Arbeitsraum, Sammeln | 3 Takte je Lauf (gleiches Tagesbudget), Anker heiß (Temperatur 1,0), 2 Biografie- + 3 Zufallsplätze; Eingang springt (Neustart 50 %), kurze Vertiefungen |
+| typ-5-ads (Streuner) | Eingang, am Anfang | 30 % zufällige Artikel nebenbei, langsamer Wechsel (Neustart 10 %), kaum Vertiefung |
+| typ-6-kette | nacheinander | ADS im Eingang → Asperger-Vertiefung → ADHS-Plätze → Querdenker-Gewichte |
+
+**Messbuch:** `python3 -m edgefinder messbuch` (auch nach jedem 15-Minuten-Lauf in `data/messbuch.json`): je Gehirn Takte, Treffer, Ahnungen, Neuheit (Weltenpaar zum ersten Mal), Duplikatquote, Gegenprüfen (passt / teilweise / passt nicht, Abbrüche, Richter-Note), Fangpaare, Datentests und die Filterkaskade Takte → Treffer+Ahnung → passt → bestanden. Endpunkt wie Bauplan v1.4: bestandene Vorlauftests je 100 Takte.

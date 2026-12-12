@@ -10,3 +10,5 @@ data/llm_status.json
 data/browser-profil/
 data/konten.json
 data/.konten.lock
+data/konten_tab.json
+data/messbuch.json
