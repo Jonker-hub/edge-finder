@@ -1,14 +1,16 @@
 """Reddit und X über das Agenten-Google-Konto (jokom33ger@gmail.com) im Agenten-Chrome (~/Agent/chrome).
 Einmal von Hand angemeldet mit „Reddit und X anmelden.command“ (dort „Mit Google fortfahren“).
 
-Läuft das Agenten-Chrome (Port 9222), liest der Eingang darüber in einem eigenen Tab. Sonst öffnet er
-dasselbe Profil kurz unsichtbar. Kein API-Schlüssel, kein Geld, sparsam.
+Der Eingang liest über das Agenten-Chrome (Port 9222) in einem eigenen Tab. Läuft es nicht, startet er es
+selbst mit ~/Agent/chrome-starten.command (unsichtbar/headless blocken Reddit und X). Kein API-Schlüssel, kein Geld.
 Nur ein Prozess zugleich; ist das Profil belegt (anderes Gehirn liest gerade), kommt nichts.
 """
 from __future__ import annotations
 
 import fcntl
 import json
+import subprocess
+import time
 import random
 import re
 import urllib.parse
@@ -22,6 +24,7 @@ from . import lexikon
 PROFIL = Path.home() / "Agent" / "chrome"
 MARKE = config.DATA_DIR / "konten.json"
 CDP = "http://127.0.0.1:9222"
+STARTER = Path.home() / "Agent" / "chrome-starten.command"
 
 
 def angemeldet(dienst: str) -> bool:
@@ -42,6 +45,20 @@ def _cdp_laeuft() -> bool:
         return False
 
 
+def _chrome_bereit() -> bool:
+    """Agenten-Chrome erreichbar machen; startet es bei Bedarf (bis 30 s warten)."""
+    if _cdp_laeuft():
+        return True
+    if not STARTER.exists():
+        return False
+    subprocess.run(["bash", str(STARTER)], timeout=30, check=False)
+    for _ in range(30):
+        if _cdp_laeuft():
+            return True
+        time.sleep(1)
+    return False
+
+
 @contextmanager
 def _browser():
     """Browser-Kontext mit dem angemeldeten Agenten-Profil, oder None, wenn belegt."""
@@ -55,23 +72,16 @@ def _browser():
     from playwright.sync_api import sync_playwright
     try:
         with sync_playwright() as p:
-            if _cdp_laeuft():
-                b = p.chromium.connect_over_cdp(CDP)
-                ctx = b.contexts[0]
-                offen = list(ctx.pages)
-                try:
-                    yield ctx
-                finally:
-                    for pg in ctx.pages:  # nur eigene Tabs schließen
-                        if pg not in offen:
-                            pg.close()
-            else:
-                ctx = p.chromium.launch_persistent_context(str(PROFIL), headless=True, channel="chrome",
-                                                           locale="de-DE", viewport={"width": 1280, "height": 1600})
-                try:
-                    yield ctx
-                finally:
-                    ctx.close()
+            if not _chrome_bereit():
+                raise RuntimeError("Agenten-Chrome startet nicht (Port 9222)")
+            ctx = p.chromium.connect_over_cdp(CDP).contexts[0]
+            offen = list(ctx.pages)
+            try:
+                yield ctx
+            finally:
+                for pg in ctx.pages:  # nur eigene Tabs schließen
+                    if pg not in offen:
+                        pg.close()
     finally:
         fcntl.flock(lock, fcntl.LOCK_UN)
         lock.close()
