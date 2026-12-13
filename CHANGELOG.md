@@ -10,6 +10,11 @@ Alte Stände abrufen: `git show <commit>:<pfad>`, z. B. `git show 66339e1:experi
 
 
 
+## v0.29 – 2026-12-13
+- Neue Quellen mit echten Menschen (sources/gemeinschaften.py, Wunsch Jonah 13.12.): 4chan live über die offizielle Lese-API (22 jugendfreie Fach-Boards, kein /pol/, /b/, NSFW; 1 Anfrage/s über alle Gehirne per Sperrdatei), 4chan-Archiv vor der KI-Zeit (Desuarchive, Beiträge bis Ende 2021), PubMed-Abstracts (Medizin/Biologie).
+- 12 weitere offene Discourse-Fachforen: Home Assistant, iNaturalist, ethresear.ch, Ethereum Magicians, Uniswap-Governance, Datamethods, Stan, Arduino, Level1Techs, Hugging Face, Obsidian, NixOS.
+- Mix: Jugend +4chan; Student +4chan, 4chan-Archiv, PubMed, mehr Foren; Erwachsen +4chan 5 %, Archiv 4 %, PubMed 5 %, Foren 7 % (OpenAlex und HN etwas weniger).
+- Geprüft und nicht frei (archived.moe, 4plebs, warosu, Lobsters-Suche, Tildes, Bogleheads-Suche, CourtListener, EPO, Europe PMC, Habr …): Liste mit Grund in docs/05-datenquellen.md.
 ## v0.28 – 2026-12-12
 - Station Gegenprüfen (stations/gegenpruefen.py): jeder Treffer und jede Ahnung durch die sieben Sicherungen: Gegenthesen nach Thiel (teilweise anschlagende werden Prüfpunkte), Merkmal für Merkmal, Gegenbeweise zuerst, Ankläger+Verteidiger (Haiku) und blinder Richter (Sonnet, Weltnamen verborgen, Reihenfolge zufällig), Fangpaare (15 %), Abbruchregel vorab (zentrales Merkmal ohne Gegenstück oder > 2 Zusatzannahmen), Ja-Quote mit Warnung. passt → Datentest, teilweise → Abstellgleis, passt nicht → Irrtumsliste.
 - Station Datentest (stations/datentest.py, Rechnung in stations/vorlauftest.py): Gedanke mit „passt“ wird erst als Vermutung formuliert, erst danach wählt Claude (Sonnet) freie Daten, Takt und Versatz (G8): Wikipedia-Seitenaufrufe (sources/seitenaufrufe.py, neu) oder Reihen von Gehirn 0. Prüfer = reine Rechnung: log-Änderungen, eigene Vergangenheit der Zielreihe abgezogen, Zufallsvergleich über verschobene Reihen, versiegeltes letztes Drittel einmal geöffnet. Bestanden → Vorhersage festgeschrieben; sonst Irrtumsliste mit „wo bricht die Kette“.

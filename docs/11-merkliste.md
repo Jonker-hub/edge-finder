@@ -5,7 +5,7 @@ Stand 12.12.2026. Abarbeiten von oben nach unten, Reihenfolge entscheidet Jonah.
 ## Jetzt
 - [x] Welten nach Inhalt statt Lesefaden (10.12., v0.24)
 - [x] Claude-Limit hoch (200 je Gehirn und Tag, über den Tag verteilt) (10.12., v0.24)
-- [~] Viele Quellen in den Eingang, alle Niveaus (10.12., „am wichtigsten“): v0.25 Wikibooks, Wikiversity, OpenAlex, arXiv, Hacker News, Stack Exchange, Lemmy, Mastodon (Bluesky raus, 403); v0.25.1 Tagesschau (aktuell), offene Discourse-Fachforen; offen: Telegram
+- [~] Viele Quellen in den Eingang, alle Niveaus (10.12., „am wichtigsten“): v0.25 Wikibooks, Wikiversity, OpenAlex, arXiv, Hacker News, Stack Exchange, Lemmy, Mastodon (Bluesky raus, 403); v0.25.1 Tagesschau (aktuell), offene Discourse-Fachforen; v0.29 (13.12.) 4chan live + Archiv vor 2022, PubMed, 17 Fachforen; offen: Telegram, Wikipedia-Diskussionsseiten (wenn Wikipedia-Drosselung gelöst)
 - [x] Reddit und X über ein eigenes Konto, das Jonah bereitstellt, per Browser (10.12.; angemeldet 12.12., liest seit v0.27 im Hintergrund ohne Fokusklau); Discord-Ersatz: offene Gemeinschaften (Lemmy läuft)
 
 ## Danach (Stationen)

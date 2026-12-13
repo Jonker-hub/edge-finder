@@ -12,3 +12,4 @@ data/konten.json
 data/.konten.lock
 data/konten_tab.json
 data/messbuch.json
+data/.takt-*

@@ -15,7 +15,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 
 from .. import net
-from . import konten, lexikon
+from . import gemeinschaften, konten, lexikon
 
 TAG = re.compile(r"<[^>]+>")
 
@@ -169,8 +169,13 @@ def tagesschau(q: str, rnd: random.Random) -> dict | None:
 
 
 # Offene Discourse-Foren: Fach-Gemeinschaften, öffentlich lesbar, Suche als JSON
+# v0.29: mehr Fachgebiete (Haustechnik, Natur, Krypto/Finanzen, Medizin-Statistik, Elektronik, Hardware, KI)
 DISCOURSE = ["https://discuss.python.org", "https://discourse.julialang.org",
-             "https://community.openstreetmap.org", "https://forums.fast.ai", "https://discourse.mozilla.org"]
+             "https://community.openstreetmap.org", "https://forums.fast.ai", "https://discourse.mozilla.org",
+             "https://community.home-assistant.io", "https://forum.inaturalist.org", "https://ethresear.ch",
+             "https://ethereum-magicians.org", "https://gov.uniswap.org", "https://discourse.datamethods.org",
+             "https://discourse.mc-stan.org", "https://forum.arduino.cc", "https://forum.level1techs.com",
+             "https://discuss.huggingface.co", "https://forum.obsidian.md", "https://discourse.nixos.org"]
 
 
 def discourse(q: str, rnd: random.Random) -> dict | None:
@@ -191,19 +196,21 @@ def discourse(q: str, rnd: random.Random) -> dict | None:
 QUELLEN = {"wikibooks": wikibooks, "wikiversity": wikiversity, "openalex": openalex, "arxiv": arxiv,
            "hackernews": hackernews, "stackexchange": stackexchange, "lemmy": lemmy, "mastodon": mastodon,
            "bluesky": bluesky, "tagesschau": tagesschau, "discourse": discourse,
-           "reddit": konten.reddit, "x": konten.x}
+           "reddit": konten.reddit, "x": konten.x, **gemeinschaften.QUELLEN}
 
 # Anteil je Lesestufe (Rest: Klexikon bzw. Wikipedia). Im Charakter überschreibbar („quellenmix“).
 MIX = {
     "kind": {},
     "schueler": {"wikibooks": 0.10},
-    "jugend": {"wikibooks": 0.10, "hackernews": 0.05, "lemmy": 0.05, "tagesschau": 0.04},
+    "jugend": {"wikibooks": 0.10, "hackernews": 0.05, "lemmy": 0.05, "tagesschau": 0.04, "4chan": 0.03},
     "student": {"wikibooks": 0.08, "wikiversity": 0.05, "openalex": 0.08, "arxiv": 0.04, "stackexchange": 0.06,
-                "hackernews": 0.05, "lemmy": 0.05, "tagesschau": 0.04, "discourse": 0.03, "reddit": 0.04, "x": 0.02},
+                "hackernews": 0.05, "lemmy": 0.05, "tagesschau": 0.04, "discourse": 0.05, "reddit": 0.04, "x": 0.02,
+                "4chan": 0.03, "4chan-archiv": 0.02, "pubmed": 0.03},
     # Bluesky seit 10.12. aus dem Mix: öffentliche Suche antwortet mit 403
-    "erwachsen": {"openalex": 0.12, "arxiv": 0.05, "stackexchange": 0.07, "hackernews": 0.10, "lemmy": 0.07,
+    # v0.29: 4chan (live + Archiv vor 2022), PubMed, mehr Fachforen; OpenAlex und HN etwas weniger
+    "erwachsen": {"openalex": 0.08, "arxiv": 0.05, "stackexchange": 0.07, "hackernews": 0.07, "lemmy": 0.07,
                   "mastodon": 0.04, "wikibooks": 0.03, "wikiversity": 0.02, "tagesschau": 0.06,
-                  "discourse": 0.04, "reddit": 0.05, "x": 0.03},
+                  "discourse": 0.07, "reddit": 0.05, "x": 0.03, "4chan": 0.05, "4chan-archiv": 0.04, "pubmed": 0.05},
 }
 
 

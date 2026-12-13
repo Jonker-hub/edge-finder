@@ -160,5 +160,26 @@ class GehirntypenTest(unittest.TestCase):
             st.close()
 
 
+class GemeinschaftenTest(unittest.TestCase):
+    def test_4chan_faden_gesaeubert_nur_fachboards(self):
+        from edgefinder.sources import gemeinschaften as g
+        self.assertNotIn("pol", g.BOARDS)
+        self.assertNotIn("b", g.BOARDS)
+        katalog = [{"threads": [{"no": 7, "sub": "Inventory cycles", "com": "Why do <b>inventories</b> swing?", "replies": 9}]}]
+        faden = {"posts": [{"com": "Why do inventories swing?<br>&gt;&gt;123 because"},
+                           {"com": "&gt;&gt;7<br>" + "Retailers overorder after a shortage and then cut orders hard. " * 3}]}
+        with mock.patch.object(g, "_takt", lambda *a: None), \
+                mock.patch.object(g.lexikon, "englisch", lambda q: "inventory"), \
+                mock.patch("edgefinder.net.get_json", side_effect=[katalog, faden]):
+            a = g.viererchan("Lager", random.Random(1))
+        self.assertEqual(a["faden"], "passend")
+        self.assertNotIn(">>", a["text"])
+        self.assertIn("Retailers overorder", a["text"])
+        from edgefinder.sources import vielfalt
+        for q in ("4chan", "4chan-archiv", "pubmed"):
+            self.assertIn(q, vielfalt.QUELLEN)
+        self.assertLess(sum(vielfalt.MIX["erwachsen"].values()), 1.0)
+
+
 if __name__ == "__main__":
     unittest.main()
